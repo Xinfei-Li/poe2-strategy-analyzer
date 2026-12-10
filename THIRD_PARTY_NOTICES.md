@@ -11,7 +11,7 @@ Python dependencies are installed separately by pip, with their upstream license
 | Dependency | License | Upstream |
 |---|---|---|
 | attrs | MIT | https://github.com/python-attrs/attrs |
-| greenlet | MIT / Python-2.0 | https://github.com/python-greenlet/greenlet |
+| greenlet | MIT AND PSF-2.0 | https://github.com/python-greenlet/greenlet |
 | Jinja2 | BSD-3-Clause | https://github.com/pallets/jinja |
 | jsonschema | MIT | https://github.com/python-jsonschema/jsonschema |
 | jsonschema-specifications | MIT | https://github.com/python-jsonschema/jsonschema-specifications |

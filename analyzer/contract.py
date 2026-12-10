@@ -2,6 +2,8 @@ from datetime import datetime, timezone
 from decimal import Decimal
 import json
 from pathlib import Path
+import re
+from urllib.parse import urlsplit
 
 from jsonschema import Draft202012Validator, FormatChecker, validators
 
@@ -21,8 +23,34 @@ def reject_constant(_value):
 
 
 def read_json(path):
-    return json.loads(Path(path).read_text(encoding="utf-8-sig"),
-                      parse_float=Decimal, parse_constant=reject_constant)
+    try:
+        return json.loads(Path(path).read_text(encoding="utf-8-sig"),
+                          parse_float=Decimal, parse_constant=reject_constant)
+    except RecursionError:
+        raise ContractError("invalid_json") from None
+
+
+def valid_source_url(value):
+    """A source is an absolute HTTP(S) URL, never a credential or local path."""
+    if not isinstance(value, str) or not value or any(c.isspace() or ord(c) < 32 or ord(c) == 127 for c in value):
+        return False
+    if re.search(r"[^A-Za-z0-9\-._~:/?#\[\]@!$&'()*+,;=%]", value) or re.search(r"%(?![0-9a-fA-F]{2})", value):
+        return False
+    try:
+        parts = urlsplit(value)
+        return bool(parts.scheme in ("http", "https") and parts.hostname
+                    and parts.username is None and parts.password is None
+                    and (parts.port is None or 0 < parts.port <= 65535))
+    except ValueError:
+        return False
+
+
+SOURCE_FORMATS = FormatChecker()
+
+
+@SOURCE_FORMATS.checks("uri")
+def source_uri_format(value):
+    return not isinstance(value, str) or valid_source_url(value)
 
 
 def require(condition, code):
@@ -49,9 +77,9 @@ TYPE_CHECKER = Draft202012Validator.TYPE_CHECKER.redefine(
     ),
 )
 StrategyValidator = validators.extend(Draft202012Validator, type_checker=TYPE_CHECKER)
-VALIDATOR = StrategyValidator(SCHEMA, format_checker=FormatChecker())
+VALIDATOR = StrategyValidator(SCHEMA, format_checker=SOURCE_FORMATS)
 LEGACY_VALIDATOR = StrategyValidator(
-    read_json(ROOT / "specs/strategy-1.0.0.schema.json"), format_checker=FormatChecker()
+    read_json(ROOT / "specs/strategy-1.0.0.schema.json"), format_checker=SOURCE_FORMATS
 )
 REGISTRY = read_json(ROOT / "specs/demo-registry.json")
 
@@ -195,6 +223,8 @@ def validate_economy(economy, game, known_facts):
     for index, item in enumerate(economy["items"]):
         price = item["price"]
         if price:
+            require(price["sourceUrl"] is None or valid_source_url(price["sourceUrl"]),
+                    f"economy.items[{index}].price.sourceUrl: invalid_source_url")
             require(all(price[key] == game[key] for key in ("patch", "league", "realm")),
                     f"economy.items[{index}].price: incompatible_price_context")
 

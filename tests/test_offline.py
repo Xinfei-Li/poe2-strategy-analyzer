@@ -37,6 +37,41 @@ class OfflineReleaseTests(unittest.TestCase):
             self.assertEqual(self.command("example", "--out", source).returncode, 1)
             self.assertEqual(source.read_bytes(), before)
 
+    def test_deep_json_reports_user_error(self):
+        with TemporaryDirectory() as tmp:
+            source = Path(tmp) / "deep.json"
+            source.write_text("[" * 100_000 + "0" + "]" * 100_000, encoding="utf-8")
+            result = self.command("validate", source)
+            self.assertEqual(result.returncode, 1)
+            self.assertEqual(result.stderr.strip(), "ERROR: invalid_json")
+
+    def test_source_urls_validate_and_cannot_create_estimates(self):
+        from analyzer.contract import ContractError
+        from analyzer.economy import estimate
+        from copy import deepcopy
+        valid = read_json(ROOT / "fixtures/economy-complete.json")
+        for url in ("https://example.invalid/price?id=1", "http://example.invalid/price"):
+            data = deepcopy(valid)
+            data["economy"]["items"][0]["price"]["sourceUrl"] = url
+            self.assertIsNotNone(estimate(validate(data)["economy"])["netRegular"])
+        for url in ("not a url at all", "file:///local/price", "https://", "https://user:password@example.invalid", "https://example.invalid:bad", "https://example.invalid/%ZZ", "https://example.invalid/<price>", "https://exa|mple.invalid"):
+            with self.subTest(url=url), TemporaryDirectory() as tmp:
+                data = deepcopy(valid)
+                data["economy"]["items"][0]["price"]["sourceUrl"] = url
+                with self.assertRaises(ContractError):
+                    validate(data)
+                self.assertIsNone(estimate(data["economy"])["netRegular"])
+                source = Path(tmp) / "invalid-url.json"
+                from analyzer.review import strategy_json
+                source.write_text(strategy_json(data), encoding="utf-8")
+                result = self.command("validate", source)
+                self.assertEqual(result.returncode, 1)
+                self.assertIn("sourceUrl", result.stderr)
+        data = deepcopy(valid)
+        data["attribution"]["sourceUrl"] = "not a url"
+        with self.assertRaises(ContractError):
+            validate(data)
+
     def test_nine_text_watermarks_and_offline_manifest(self):
         with TemporaryDirectory() as tmp:
             destination = Path(tmp) / "nine"

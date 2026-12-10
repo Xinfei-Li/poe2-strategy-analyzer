@@ -10,4 +10,4 @@
 
 水印统一为左侧 `Made with GitHub · PoE2 Strategy Analyzer`，右侧 `by 墨客 Mok3`，没有图标。手机上可以先看全图，再缩放查看原图细节。
 
-[完整字段说明](https://github.com/Xinfei-Li/poe2-strategy-analyzer/blob/main/QUICKSTART.md) · [回到主页](Home.md)
+[完整字段说明](https://github.com/Xinfei-Li/poe2-strategy-analyzer/blob/main/QUICKSTART.md) · [回到主页](https://github.com/Xinfei-Li/poe2-strategy-analyzer/wiki/Home)

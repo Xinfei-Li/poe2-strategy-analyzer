@@ -1,4 +1,5 @@
 from decimal import Decimal, localcontext
+from .contract import valid_source_url
 
 
 def estimate(economy):
@@ -12,7 +13,7 @@ def estimate(economy):
             price = row["price"]
             if (row.get("requiresComparable") and not (price and price.get("attributes") and price.get("comparableRange"))
                     or price is None or price["unitPrice"] is None or not price["rateToDivine"]
-                    or not price["sourceUrl"] or price["valuedAt"] is None):
+                    or not valid_source_url(price["sourceUrl"]) or price["valuedAt"] is None):
                 unpriced.append(row["label"])
                 continue
             valued_categories.add(row['category'])
