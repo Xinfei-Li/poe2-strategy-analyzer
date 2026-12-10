@@ -1,0 +1,277 @@
+from datetime import datetime, timezone
+from decimal import Decimal
+from hashlib import sha256
+from importlib.metadata import version
+import json
+import math
+from pathlib import Path
+import platform
+import struct
+from tempfile import TemporaryDirectory
+
+from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
+from playwright.sync_api import sync_playwright
+
+from .contract import ContractError, LANGUAGES, ROOT, read_json, require
+
+TEMPLATES = {
+    "standard-full": (1080, "template.standard"),
+    "compact-strategy": (1080, "template.compact"),
+    "atlas-large": (1440, "template.atlas"),
+}
+MAX_HEIGHT = 12_000
+MAX_PIXELS = 17_280_000
+PUBLIC_VERSION = "1.0.0"
+RENDERER_VERSION = "1.2.1"
+PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
+
+ENV = Environment(loader=FileSystemLoader(ROOT / "templates"),
+                  autoescape=select_autoescape(("html", "svg")),
+                  undefined=StrictUndefined, trim_blocks=True, lstrip_blocks=True)
+ENV.filters["index_by_id"] = lambda nodes: {node["id"]: node for node in nodes}
+
+
+def allocation_detail(tree):
+    selected = {node["id"] for node in tree["nodes"] if node["rank"]}
+    if not selected:
+        return None
+    nearby = set(selected)
+    for a, b in tree["edges"]:
+        if a in selected or b in selected:
+            nearby.update((a, b))
+    nodes = [node for node in tree["nodes"] if node["id"] in nearby]
+    if len(nodes) == len(tree["nodes"]):
+        return None
+    xs, ys = ([node[axis] for node in nodes] for axis in ("x", "y"))
+    bounds = (min(xs) - 32, min(ys) - 32, max(xs) - min(xs) + 64, max(ys) - min(ys) + 64)
+    return {"nodes": nodes, "edges": [(a, b) for a, b in tree["edges"] if a in nearby and b in nearby],
+            "bounds": " ".join(map(str, bounds))}
+
+
+ENV.filters["allocation_detail"] = allocation_detail
+
+
+def excerpt(text):
+    if len(text) <= 154:
+        return text
+    return text[:153].rstrip() + "…"
+
+
+ENV.filters["excerpt"] = excerpt
+
+
+def get_locales():
+    locales = {locale: read_json(ROOT / f"locales/{locale}.json") for locale in LANGUAGES}
+    keys = set().union(*(messages.keys() for messages in locales.values()))
+    for locale, messages in locales.items():
+        for key in sorted(keys):
+            text = messages.get(key)
+            require(isinstance(text, str) and text.strip(), f"missing_translation ({locale}, {key})")
+    return locales
+
+
+def format_number(value):
+    if value and Decimal(format(value, ".2f")) == 0:
+        return "<0.01" if value > 0 else ">−0.01"
+    return format(value, ",.2f").rstrip("0").rstrip(".")
+
+
+def render_html(data, template_name, locale, messages):
+    def t(key, **values):
+        if key not in messages:
+            raise ContractError(f"missing_translation ({locale}, {key})")
+        return messages[key].format(**values)
+
+    def date(value):
+        day = datetime.fromisoformat(value).date()
+        if locale == "en":
+            month = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+            return f"{month[day.month - 1]} {day.day}, {day.year}"
+        return day.strftime("%Y/%m/%d")
+
+    return ENV.get_template(f"{template_name}.html").render(
+        data=data, template_name=template_name, template_label=TEMPLATES[template_name][1],
+        locale=locale, t=t, date=date, number=format_number,
+    )
+
+
+MEASURE = r"""
+() => {
+  const by = selector => document.querySelector(selector);
+  const box = element => element.getBoundingClientRect();
+  const body = box(document.body);
+  const footer = box(by('.watermark'));
+  const left = box(by('.watermark-project'));
+  const right = box(by('.watermark-author'));
+  const baselines = [...document.querySelectorAll('.watermark .baseline')].map(node => box(node).bottom);
+  const content = [...document.querySelectorAll('.hero *, main *, .output-meta *')];
+  const nodes = [...document.querySelectorAll('.graph .node')];
+  const digits = [...document.querySelectorAll('.graph text')].map(node =>
+    parseFloat(getComputedStyle(node).fontSize) * node.getScreenCTM().a
+  );
+  const within = (rect, outer) => rect.left >= outer.left - 1 && rect.right <= outer.right + 1 &&
+    rect.top >= outer.top - 1 && rect.bottom <= outer.bottom + 1;
+  const lines = element => {
+    const text = document.createRange();
+    text.selectNodeContents(element.firstChild);
+    return [...text.getClientRects()];
+  };
+  const leftLines = lines(by('.watermark-project'));
+  const rightLines = lines(by('.watermark-author'));
+  const title = by('h1');
+  const range = document.createRange();
+  range.selectNodeContents(title);
+  const titleLines = [...range.getClientRects()];
+  const titleFits = titleLines.every(line => within(line, box(title)));
+  return {
+    height: document.documentElement.scrollHeight,
+    width: document.documentElement.scrollWidth,
+    watermark: {
+      baselineDelta: Math.abs(baselines[0] - baselines[1]),
+      height: footer.height, leftInset: left.left, rightInset: body.right - right.right,
+      gap: right.left - left.right,
+      leftText: by('.watermark-project').textContent.trim(),
+      rightText: by('.watermark-author').textContent.trim(),
+      textOnly: by('.watermark').querySelectorAll('svg,img,picture,canvas').length === 0,
+      singleLine: leftLines.length === 1 && rightLines.length === 1,
+      fits: within(left, footer) && within(right, footer) && within(footer, body),
+    },
+    titleLines: titleLines.length, titleFits,
+    contentFits: titleFits && content.every(node => within(box(node), body)) &&
+      nodes.every(node => within(box(node), box(node.closest('svg')))),
+    minNodeFontPx: digits.length ? Math.min(...digits) : null,
+  };
+}
+"""
+
+
+def layout(page, width):
+    measures = page.evaluate(MEASURE)
+    height = math.ceil(measures["height"])
+    require(measures["width"] == width and measures["contentFits"], "layout_overflow")
+    require(0 < height <= MAX_HEIGHT and width * height <= MAX_PIXELS,
+            f"layout_overflow ({width}x{height}, maxHeight={MAX_HEIGHT}, maxPixels={MAX_PIXELS})")
+    footer = measures["watermark"]
+    require(footer["fits"] and footer["textOnly"] and footer["singleLine"]
+            and footer["leftText"] == "Made with GitHub · PoE2 Strategy Analyzer"
+            and footer["rightText"] == "by 墨客 Mok3" and footer["baselineDelta"] <= 1
+            and footer["gap"] >= 24 and footer["height"] <= 84
+            and footer["leftInset"] == footer["rightInset"] == 40, "watermark_geometry")
+    minimum = measures["minNodeFontPx"]
+    require(minimum is None or minimum >= 22, "node_text_too_small")
+    return height, measures
+
+
+def sha(path):
+    return sha256(path.read_bytes()).hexdigest()
+
+
+def public_json_text(data):
+    def encode(value):
+        if isinstance(value, Decimal):
+            return str(value)
+        raise TypeError(f"Unsupported JSON type {type(value).__name__}")
+
+    return json.dumps(data, indent=2, ensure_ascii=False, default=encode, allow_nan=False)
+
+
+def write_json(path, data):
+    path.write_text(public_json_text(data) + "\n", encoding="utf-8")
+
+
+def png_size(path):
+    with path.open("rb") as stream:
+        header = stream.read(24)
+    require(len(header) == 24 and header[:8] == PNG_SIGNATURE and header[12:16] == b"IHDR",
+            "invalid_png")
+    return struct.unpack(">II", header[16:24])
+
+
+def draw(page, stage, data, template, locale, messages, width):
+    html = render_html(data, template, locale, messages)
+    page.set_viewport_size({"width": width, "height": 720})
+    page.set_content(html, wait_until="load")
+    page.evaluate("document.fonts.ready")
+    height, measures = layout(page, width)
+    page.set_viewport_size({"width": width, "height": height})
+    require(layout(page, width)[0] == height, "unstable_layout")
+    path = stage / f"{template}.{locale}.png"
+    page.screenshot(path=path, animations="disabled", timeout=30_000)
+    require(png_size(path) == (width, height), "unexpected_png_dimensions")
+    return {
+        "file": path.name, "template": template, "locale": locale, "width": width,
+        "height": height, "sha256": sha(path), "layout": measures,
+    }
+
+
+def checkpoint_draw(page, stage, checkpoint, data, template, locale, messages, width):
+    import shutil
+    if checkpoint is None:
+        return draw(page, stage, data, template, locale, messages, width)
+    checkpoint = checkpoint / RENDERER_VERSION
+    checkpoint.mkdir(parents=True, exist_ok=True)
+    stem = f"{template}.{locale}"
+    saved = checkpoint / stem
+    if not saved.exists():
+        with TemporaryDirectory(dir=checkpoint) as tmp:
+            tile = Path(tmp) / "tile"
+            tile.mkdir()
+            row = draw(page, tile, data, template, locale, messages, width)
+            write_json(tile / "row.json", row)
+            try:
+                tile.rename(saved)
+            except OSError:
+                if not saved.is_dir():
+                    raise
+    row = json.loads((saved / "row.json").read_bytes())
+    name = stem + ".png"
+    require(row["file"] == name and row["template"] == template and row["locale"] == locale
+            and row["width"] == width and sha(saved / name) == row["sha256"],
+            "render_checkpoint_invalid")
+    shutil.copyfile(saved / name, stage / name)
+    return row
+
+
+def export(data, output, templates, languages, width_override=None, *, checkpoint=None, private_preview=False):
+    output = Path(output).resolve()
+    require(not output.exists(), "output_directory_exists")
+    locales = get_locales()
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(prefix=".poe2-", dir=output.parent) as temp:
+        stage = Path(temp) / "result"
+        stage.mkdir()
+        with sync_playwright() as worker:
+            browser = worker.chromium.launch(headless=True, args=["--disable-background-networking"])
+            context = browser.new_context(offline=True, device_scale_factor=1, service_workers="block")
+            network = []
+            context.on("request", lambda request: network.append(request.url))
+            context.route("**/*", lambda route: route.abort())
+            page = context.new_page()
+            outputs = [
+                checkpoint_draw(page, stage, checkpoint, data, template, locale, locales[locale],
+                     width_override or TEMPLATES[template][0])
+                for template in templates
+                for locale in languages
+            ]
+            require(not network, "unexpected_resource_request")
+            browser_version = browser.version
+            browser.close()
+        if private_preview:
+            write_json(stage / "preview.private.json", {"status":"private_preview", "outputs":outputs})
+            stage.rename(output)
+            return len(outputs)
+        public_file = stage / "strategy.public.json"
+        write_json(public_file, {"publicVersion": PUBLIC_VERSION, **data})
+        write_json(stage / "manifest.json", {
+            "rendererVersion": RENDERER_VERSION, "strategySchemaVersion": data["schemaVersion"],
+            "registryVersion": data["registryVersion"], "demo": data["demo"],
+            "reviewStatus": data["reviewStatus"], "analysisCalls": 0, "networkRequests": len(network),
+            "exportedAt": datetime.now(timezone.utc).isoformat(),
+            "environment": {"python": platform.python_version(), "chromium": browser_version,
+                            "playwright": version("playwright"), "platform": platform.system()},
+            "publicStrategy": {"file": public_file.name, "sha256": sha(public_file)},
+            "outputs": outputs,
+        })
+        require(not output.exists(), "output_directory_exists")
+        stage.rename(output)
+    return len(outputs)

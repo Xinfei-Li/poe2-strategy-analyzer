@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="{{ locale }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+  <title>{{ data.title[locale] }} · {{ t(template_label) }}</title>
+  <style>{% include 'style.css' %}{% include 'shared/watermark.css' %}</style>
+</head>
+<body class="{{ template_name }}">
+  <header class="hero">
+    <div class="eyebrow">{% if template_name == 'standard-full' %}PATH OF EXILE II <span>/</span>{% endif %}{{ t(template_label) }} <span>·</span> {{ t('strategy.' ~ data.strategyType) }}</div>
+    <h1>{{ data.title[locale] }}</h1>
+    <div class="hero-details">
+      <span>{{ t('author') }} <strong>{{ data.author }}</strong></span>
+      <span>{{ t('patch') }} <strong>{{ data.game.patch[locale] }}</strong></span>
+      <span>{{ t('league') }} <strong>{{ data.game.league[locale] }}</strong></span>
+      <span>{{ t('realm') }} <strong>{{ data.game.realm[locale] }}</strong></span>
+    </div>
+    {% if data.demo %}<p class="demo">{{ t('data_demo') }}</p>{% endif %}
+  </header>
+  <main>{% block modules %}{% endblock %}</main>
+  <div class="output-meta">
+    <span>{{ t('generated') }} {{ date(data.generatedAt) }}</span>
+    {% if data.sourcePublishedAt %}<span>{{ t('published') }} {{ date(data.sourcePublishedAt) }}</span>{% endif %}
+    <span>{{ t(data.reviewStatus) }}</span>
+  </div>
+  {% include 'shared/watermark.html' %}
+</body>
+</html>

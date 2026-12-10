@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% from 'components.html' import master, trees, setup, notes with context %}
+{% block modules %}
+  {{ master(data.master) }}
+  {{ trees(data.trees) }}
+  <div class="setup-grid">{% for key, entry in data.setups.items() %}{{ setup(key, entry, true) }}{% endfor %}</div>
+  {{ notes('highlights', data.highlights) }}
+  {% include 'economy.html' %}
+  {{ notes('cautions', data.cautions) }}
+{% endblock %}

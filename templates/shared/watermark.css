@@ -1,0 +1,3 @@
+.watermark { display:flex; flex-flow:row nowrap; justify-content:space-between; align-items:baseline; gap:24px; padding:24px 40px; color:#c8c3b5; font:28px/1.25 "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; box-sizing:border-box; }
+.watermark-project { white-space:nowrap; flex:0 0 auto; }
+.watermark-author { white-space:nowrap; flex:0 0 auto; margin-left:auto; }

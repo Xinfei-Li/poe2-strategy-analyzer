@@ -1,0 +1,115 @@
+{% macro tags(values) %}
+  {% if values %}<div class="tags">{% for value in values %}<span class="{{ value }}">{{ t(value) }}</span>{% endfor %}</div>{% endif %}
+{% endmacro %}
+
+{% macro master(module) %}
+  {% if module.status != 'not_applicable' %}
+    <section class="card master">
+      <header class="section-head">
+        <h2>{{ t('master') }}</h2>
+        {% if module.options %}
+          <span class="selection-count">{{ t('master_count', selected=module.options | selectattr('selected') | list | length, total=module.options | length) }}</span>
+        {% endif %}
+      </header>
+      {% if module.options %}
+        <ul class="master-grid">
+          {% for option in module.options %}
+            <li class="master-slot{{ ' picked' if option.selected else '' }}">
+              <span class="selection-mark" aria-hidden="true">{{ '◆' if option.selected else '◇' }}</span>
+              <span>{{ option.label[locale] }}</span>
+              {% if template_name == 'standard-full' %}<small>{{ t('selected' if option.selected else 'unselected') }}</small>{% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="quiet">{{ t(module.status) }}</p>
+      {% endif %}
+      {% if template_name == 'standard-full' and module.facts %}
+        <div class="selection-details"><h3>{{ t('selection_notes') }}</h3>{{ facts(module.facts) }}</div>
+      {% else %}{{ tags(module.tags) }}{% endif %}
+    </section>
+  {% endif %}
+{% endmacro %}
+
+{% macro trees(entries) %}
+  {% set applicable = entries | rejectattr('status', 'equalto', 'not_applicable') | list %}
+  {% if applicable or template_name == 'atlas-large' %}
+    <section class="card tree-section">
+      <header class="section-head"><h2>{{ t('passives') }}</h2></header>
+      {% for tree in applicable %}
+        <section class="tree">
+          <header class="tree-head">
+            <h3>{{ t('atlas') if tree.kind == 'atlas' else tree.mechanic[locale] }}</h3>
+            {{ tags(tree.tags) }}
+          </header>
+          {% if tree.nodes %}
+            {{ diagram(tree, tree.nodes, tree.edges, '0 0 640 300') }}
+            {% if template_name == 'standard-full' and tree.kind == 'atlas' %}
+              {% set area = tree | allocation_detail %}
+              {% if area %}
+                <div class="detail"><h3>{{ t('allocation_detail') }}</h3>
+                {{ diagram(tree, area.nodes, area.edges, area.bounds) }}</div>
+              {% endif %}
+            {% endif %}
+          {% else %}
+            <p class="quiet">{{ t(tree.status) }}</p>
+          {% endif %}
+        </section>
+      {% else %}
+        <p class="quiet">{{ t('not_applicable') }}</p>
+      {% endfor %}
+      {% if applicable | selectattr('nodes') | list %}
+        <div class="legend"><span>{{ t('tree_legend') }}</span>
+          {% for key in ('selected','unselected','locked','unknown') %}<span><i class="{{ key }}"></i>{{ t(key) }}</span>{% endfor %}
+        </div>
+      {% endif %}
+    </section>
+  {% endif %}
+{% endmacro %}
+
+{% macro notes(title, entries) %}
+  {% if entries %}
+    <section class="card">
+      <header class="section-head"><h2>{{ t(title) }}</h2></header>
+      {{ facts(entries, ordered=(title == 'highlights')) }}
+    </section>
+  {% endif %}
+{% endmacro %}
+
+{% macro facts(entries, condensed=false, ordered=false) %}
+  {% set tag = 'ol' if ordered else 'ul' %}
+  {% if entries %}<{{ tag }} class="facts">
+    {% for fact in entries %}
+      <li>
+        <p>{{ fact.text[locale] | excerpt if condensed else fact.text[locale] }}</p>
+        {{ tags([fact.provenance]) }}
+      </li>
+    {% endfor %}
+  </{{ tag }}>{% endif %}
+{% endmacro %}
+
+{% macro setup(title, entry, verbose) %}
+  {% if entry.status != 'not_applicable' %}
+    <section class="card setup">
+      <header class="section-head"><h2>{{ t(title) }}</h2></header>
+      {% if entry.status != 'provided' %}<p class="quiet">{{ t(entry.status) }}</p>{% endif %}
+      {{ facts(entry.facts, not verbose) }}
+    </section>
+  {% endif %}
+{% endmacro %}
+
+{% macro diagram(tree, graph_nodes, edges, bounds) %}
+<svg class="graph" viewBox="{{ bounds }}" role="img" aria-label="{{ t('atlas') if tree.kind == 'atlas' else tree.mechanic[locale] }}">
+              {% set nodes = graph_nodes | index_by_id %}
+              {% for a, b in edges %}
+                <line x1="{{ nodes[a].x }}" y1="{{ nodes[a].y }}" x2="{{ nodes[b].x }}" y2="{{ nodes[b].y }}"
+                      class="{{ 'active-edge' if nodes[a].rank and nodes[b].rank else '' }}"/>
+              {% endfor %}
+              {% for node in graph_nodes %}
+                <g class="node {{ node.state }}" transform="translate({{ node.x }} {{ node.y }})">
+                  <circle r="17"/><circle class="node-fill" r="13"/>
+                  {% if node.rank %}<text text-anchor="middle" dy=".34em">{{ node.rank | int }}</text>{% endif %}
+                </g>
+              {% endfor %}
+            </svg>
+{% endmacro %}

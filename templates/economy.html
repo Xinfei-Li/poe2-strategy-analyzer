@@ -1,0 +1,35 @@
+{% set economy = data.economy %}
+<section class="card economy">
+  <header class="section-head"><h2>{{ t('economy') }}</h2></header>
+  {% if economy.basis == 'not_provided' and not economy.authorClaim and not economy.hasRows %}
+    <p class="quiet">{{ t('not_provided') }}</p>
+  {% else %}
+    <p class="quiet">{{ t('economy_hint') }}</p>
+    {% if economy.authorClaim %}<p><strong>{{ t('author_reported') }}</strong> · {{ economy.authorClaim[locale] }}</p>{% endif %}
+    {% if economy.hasRows %}
+      <div class="tags">
+        <span>{{ t(economy.basis) }}</span>
+        {% if economy.marketValued and economy.basis != 'market_estimate' %}<span>{{ t('market_estimate') }}</span>{% endif %}
+      </div>
+      <dl class="metrics">
+      {% for key, value in (
+          ('regular_subtotal',economy.regularSubtotal), ('jackpot_subtotal',economy.jackpotSubtotal),
+          ('unclassified_subtotal',economy.unclassifiedSubtotal),
+          ('known_costs',economy.knownCosts), ('net_regular',economy.netRegular),
+          ('net_jackpot',economy.netWithJackpot), ('hourly_regular',economy.hourlyRegular),
+          ('hourly_jackpot',economy.hourlyWithJackpot), ('per_run_regular',economy.perRunRegular),
+          ('per_run_jackpot',economy.perRunWithJackpot)) if value is not none %}
+        <div><dt>{{ t(key) }}</dt><dd>{{ t('amount', value=number(value)) }}</dd></div>
+      {% endfor %}
+      </dl>
+      {% if economy.historicalRevaluation %}<p>{{ t('historical_revaluation') }}</p>{% endif %}
+      {% if economy.valuedAt %}<p class="quiet">{{ t('valued_at') }} · {% for timestamp in economy.valuedAt %}{{ date(timestamp) }}{{ ' · ' if not loop.last }}{% endfor %}</p>{% endif %}
+      {% if not economy.completeCosts %}<p>{{ t('cost_missing') }}{% for label in economy.unknownCosts %} · {{ label[locale] }}{% endfor %}</p>{% endif %}
+      {% if economy.unpriced %}<p>{{ t('unpriced') }}{% for label in economy.unpriced %} · {{ label[locale] }}{% endfor %}</p>{% endif %}
+      {% if economy.durationHours %}<p>{{ t('duration') }} · {{ t('hours', value=number(economy.durationHours)) }}<br>{{ t('timing_scope') }} · {{ economy.timingScope[locale] }}</p>
+      {% else %}<p>{{ t('duration_missing') }}</p>{% endif %}
+      <p>{{ t('failed_runs') }} · {{ number(economy.failedRuns) if economy.failedRuns is not none else t('not_provided') }}</p>
+      {% if economy.runCount %}<p>{{ t('run_count') }} · {{ number(economy.runCount) }}</p>{% endif %}
+    {% endif %}
+  {% endif %}
+</section>
