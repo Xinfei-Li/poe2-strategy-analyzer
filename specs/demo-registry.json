@@ -1,0 +1,481 @@
+{
+  "context": {
+    "id": "poe2",
+    "patch": "DEMO-NOT-LIVE",
+    "league": "demo-league",
+    "realm": "demo-realm",
+    "registryVersion": "demo-1"
+  },
+  "display": {
+    "patch": {
+      "zh-CN": "演示版本",
+      "zh-TW": "示範版本",
+      "en": "Demo patch"
+    },
+    "league": {
+      "zh-CN": "合成赛季",
+      "zh-TW": "合成賽季",
+      "en": "Synthetic league"
+    },
+    "realm": {
+      "zh-CN": "演示服",
+      "zh-TW": "示範服",
+      "en": "Demo realm"
+    }
+  },
+  "masters": {
+    "demo-master-1": {
+      "zh-CN": "示例大师 1",
+      "zh-TW": "範例大師 1",
+      "en": "Demo master 1"
+    },
+    "demo-master-2": {
+      "zh-CN": "示例大师 2",
+      "zh-TW": "範例大師 2",
+      "en": "Demo master 2"
+    },
+    "demo-master-3": {
+      "zh-CN": "示例大师 3",
+      "zh-TW": "範例大師 3",
+      "en": "Demo master 3"
+    },
+    "demo-master-4": {
+      "zh-CN": "示例大师 4",
+      "zh-TW": "範例大師 4",
+      "en": "Demo master 4"
+    },
+    "demo-master-5": {
+      "zh-CN": "示例大师 5",
+      "zh-TW": "範例大師 5",
+      "en": "Demo master 5"
+    },
+    "demo-master-6": {
+      "zh-CN": "示例大师 6",
+      "zh-TW": "範例大師 6",
+      "en": "Demo master 6"
+    },
+    "demo-master-7": {
+      "zh-CN": "示例大师 7",
+      "zh-TW": "範例大師 7",
+      "en": "Demo master 7"
+    },
+    "demo-master-8": {
+      "zh-CN": "示例大师 8",
+      "zh-TW": "範例大師 8",
+      "en": "Demo master 8"
+    },
+    "demo-master-9": {
+      "zh-CN": "示例大师 9",
+      "zh-TW": "範例大師 9",
+      "en": "Demo master 9"
+    },
+    "demo-master-10": {
+      "zh-CN": "示例大师 10",
+      "zh-TW": "範例大師 10",
+      "en": "Demo master 10"
+    },
+    "demo-master-11": {
+      "zh-CN": "示例大师 11",
+      "zh-TW": "範例大師 11",
+      "en": "Demo master 11"
+    },
+    "demo-master-12": {
+      "zh-CN": "示例大师 12",
+      "zh-TW": "範例大師 12",
+      "en": "Demo master 12"
+    }
+  },
+  "mechanics": {
+    "demo-mechanic-a": {
+      "zh-CN": "合成玩法甲",
+      "zh-TW": "合成玩法甲",
+      "en": "Demo mechanic A"
+    },
+    "demo-mechanic-b": {
+      "zh-CN": "合成玩法乙",
+      "zh-TW": "合成玩法乙",
+      "en": "Demo mechanic B"
+    }
+  },
+  "trees": {
+    "demo-tree-0": {
+      "kind": "atlas",
+      "mechanicId": null,
+      "budget": 5,
+      "start": "demo-node-0",
+      "nodes": [
+        {
+          "id": "demo-node-0",
+          "x": 320,
+          "y": 150,
+          "maxRank": 2,
+          "state": "unselected"
+        },
+        {
+          "id": "demo-node-0-1",
+          "x": 230,
+          "y": 150,
+          "maxRank": 1,
+          "state": "unselected"
+        },
+        {
+          "id": "demo-node-0-2",
+          "x": 135,
+          "y": 82,
+          "maxRank": 1,
+          "state": "unselected"
+        },
+        {
+          "id": "demo-node-0-3",
+          "x": 135,
+          "y": 218,
+          "maxRank": 1,
+          "state": "unselected"
+        },
+        {
+          "id": "demo-node-0-4",
+          "x": 410,
+          "y": 150,
+          "maxRank": 1,
+          "state": "unselected"
+        },
+        {
+          "id": "demo-node-0-5",
+          "x": 505,
+          "y": 82,
+          "maxRank": 1,
+          "state": "unselected"
+        },
+        {
+          "id": "demo-node-0-6",
+          "x": 505,
+          "y": 218,
+          "maxRank": 1,
+          "state": "unselected"
+        },
+        {
+          "id": "demo-node-0-7",
+          "x": 42,
+          "y": 82,
+          "maxRank": 1,
+          "state": "unselected"
+        },
+        {
+          "id": "demo-node-0-8",
+          "x": 42,
+          "y": 218,
+          "maxRank": 1,
+          "state": "unselected"
+        },
+        {
+          "id": "demo-node-0-9",
+          "x": 598,
+          "y": 82,
+          "maxRank": 1,
+          "state": "unknown"
+        },
+        {
+          "id": "demo-node-0-10",
+          "x": 598,
+          "y": 218,
+          "maxRank": 1,
+          "state": "locked"
+        }
+      ],
+      "edges": [
+        [
+          "demo-node-0",
+          "demo-node-0-1"
+        ],
+        [
+          "demo-node-0-1",
+          "demo-node-0-2"
+        ],
+        [
+          "demo-node-0-1",
+          "demo-node-0-3"
+        ],
+        [
+          "demo-node-0",
+          "demo-node-0-4"
+        ],
+        [
+          "demo-node-0-4",
+          "demo-node-0-5"
+        ],
+        [
+          "demo-node-0-4",
+          "demo-node-0-6"
+        ],
+        [
+          "demo-node-0-2",
+          "demo-node-0-7"
+        ],
+        [
+          "demo-node-0-3",
+          "demo-node-0-8"
+        ],
+        [
+          "demo-node-0-5",
+          "demo-node-0-9"
+        ],
+        [
+          "demo-node-0-6",
+          "demo-node-0-10"
+        ],
+        [
+          "demo-node-0-2",
+          "demo-node-0-3"
+        ],
+        [
+          "demo-node-0-5",
+          "demo-node-0-6"
+        ]
+      ]
+    },
+    "demo-tree-1": {
+      "kind": "mechanic",
+      "mechanicId": "demo-mechanic-a",
+      "budget": 5,
+      "start": "demo-node-1",
+      "nodes": [
+        {
+          "id": "demo-node-1",
+          "x": 160,
+          "y": 152,
+          "maxRank": 2,
+          "state": "unselected"
+        },
+        {
+          "id": "demo-node-1-1",
+          "x": 255,
+          "y": 152,
+          "maxRank": 1,
+          "state": "unselected"
+        },
+        {
+          "id": "demo-node-1-2",
+          "x": 350,
+          "y": 78,
+          "maxRank": 1,
+          "state": "unselected"
+        },
+        {
+          "id": "demo-node-1-3",
+          "x": 350,
+          "y": 226,
+          "maxRank": 1,
+          "state": "unselected"
+        },
+        {
+          "id": "demo-node-1-4",
+          "x": 448,
+          "y": 78,
+          "maxRank": 1,
+          "state": "unselected"
+        },
+        {
+          "id": "demo-node-1-5",
+          "x": 448,
+          "y": 226,
+          "maxRank": 1,
+          "state": "unselected"
+        },
+        {
+          "id": "demo-node-1-6",
+          "x": 547,
+          "y": 45,
+          "maxRank": 1,
+          "state": "unselected"
+        },
+        {
+          "id": "demo-node-1-7",
+          "x": 547,
+          "y": 110,
+          "maxRank": 1,
+          "state": "unselected"
+        },
+        {
+          "id": "demo-node-1-8",
+          "x": 547,
+          "y": 193,
+          "maxRank": 1,
+          "state": "unknown"
+        },
+        {
+          "id": "demo-node-1-9",
+          "x": 547,
+          "y": 256,
+          "maxRank": 1,
+          "state": "locked"
+        }
+      ],
+      "edges": [
+        [
+          "demo-node-1",
+          "demo-node-1-1"
+        ],
+        [
+          "demo-node-1-1",
+          "demo-node-1-2"
+        ],
+        [
+          "demo-node-1-1",
+          "demo-node-1-3"
+        ],
+        [
+          "demo-node-1-2",
+          "demo-node-1-4"
+        ],
+        [
+          "demo-node-1-3",
+          "demo-node-1-5"
+        ],
+        [
+          "demo-node-1-4",
+          "demo-node-1-6"
+        ],
+        [
+          "demo-node-1-4",
+          "demo-node-1-7"
+        ],
+        [
+          "demo-node-1-5",
+          "demo-node-1-8"
+        ],
+        [
+          "demo-node-1-5",
+          "demo-node-1-9"
+        ],
+        [
+          "demo-node-1-2",
+          "demo-node-1-3"
+        ]
+      ]
+    },
+    "demo-tree-2": {
+      "kind": "mechanic",
+      "mechanicId": "demo-mechanic-b",
+      "budget": 5,
+      "start": "demo-node-2",
+      "nodes": [
+        {
+          "id": "demo-node-2",
+          "x": 320,
+          "y": 225,
+          "maxRank": 2,
+          "state": "unselected"
+        },
+        {
+          "id": "demo-node-2-1",
+          "x": 320,
+          "y": 150,
+          "maxRank": 1,
+          "state": "unselected"
+        },
+        {
+          "id": "demo-node-2-2",
+          "x": 220,
+          "y": 105,
+          "maxRank": 1,
+          "state": "unselected"
+        },
+        {
+          "id": "demo-node-2-3",
+          "x": 420,
+          "y": 105,
+          "maxRank": 1,
+          "state": "unselected"
+        },
+        {
+          "id": "demo-node-2-4",
+          "x": 120,
+          "y": 60,
+          "maxRank": 1,
+          "state": "unselected"
+        },
+        {
+          "id": "demo-node-2-5",
+          "x": 520,
+          "y": 60,
+          "maxRank": 1,
+          "state": "unselected"
+        },
+        {
+          "id": "demo-node-2-6",
+          "x": 120,
+          "y": 150,
+          "maxRank": 1,
+          "state": "unselected"
+        },
+        {
+          "id": "demo-node-2-7",
+          "x": 520,
+          "y": 150,
+          "maxRank": 1,
+          "state": "unselected"
+        },
+        {
+          "id": "demo-node-2-8",
+          "x": 220,
+          "y": 245,
+          "maxRank": 1,
+          "state": "unknown"
+        },
+        {
+          "id": "demo-node-2-9",
+          "x": 420,
+          "y": 245,
+          "maxRank": 1,
+          "state": "locked"
+        }
+      ],
+      "edges": [
+        [
+          "demo-node-2",
+          "demo-node-2-1"
+        ],
+        [
+          "demo-node-2-1",
+          "demo-node-2-2"
+        ],
+        [
+          "demo-node-2-1",
+          "demo-node-2-3"
+        ],
+        [
+          "demo-node-2-2",
+          "demo-node-2-4"
+        ],
+        [
+          "demo-node-2-3",
+          "demo-node-2-5"
+        ],
+        [
+          "demo-node-2-2",
+          "demo-node-2-6"
+        ],
+        [
+          "demo-node-2-3",
+          "demo-node-2-7"
+        ],
+        [
+          "demo-node-2",
+          "demo-node-2-8"
+        ],
+        [
+          "demo-node-2",
+          "demo-node-2-9"
+        ],
+        [
+          "demo-node-2-6",
+          "demo-node-2-8"
+        ],
+        [
+          "demo-node-2-7",
+          "demo-node-2-9"
+        ]
+      ]
+    }
+  }
+}

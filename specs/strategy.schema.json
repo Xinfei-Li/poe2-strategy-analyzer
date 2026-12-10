@@ -1,0 +1,917 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": "1.1.0"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "demo": {
+      "type": "boolean"
+    },
+    "game": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "const": "poe2"
+        },
+        "patch": {
+          "type": "string",
+          "minLength": 1
+        },
+        "league": {
+          "type": "string",
+          "minLength": 1
+        },
+        "realm": {
+          "type": "string",
+          "minLength": 1
+        },
+        "registryVersion": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "patch",
+        "league",
+        "realm",
+        "registryVersion"
+      ]
+    },
+    "title": {
+      "$ref": "#/$defs/localized"
+    },
+    "attribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "author": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceUrl": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        }
+      },
+      "required": [
+        "author",
+        "sourceUrl"
+      ]
+    },
+    "sourcePublishedAt": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "generatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "strategyType": {
+      "enum": [
+        "mapping",
+        "bossing",
+        "season-only",
+        "ticket-farming",
+        "sailing",
+        "hybrid"
+      ]
+    },
+    "mechanics": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/fact"
+      }
+    },
+    "modules": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "master": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "provided",
+                "not_provided",
+                "not_applicable",
+                "conflicting"
+              ]
+            },
+            "optionIds": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "selectedIds": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "factIds": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "status",
+            "optionIds",
+            "selectedIds",
+            "factIds"
+          ],
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "provided"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "optionIds": {
+                    "minItems": 12,
+                    "maxItems": 12
+                  },
+                  "selectedIds": {
+                    "minItems": 4,
+                    "maxItems": 4
+                  }
+                }
+              },
+              "else": {
+                "properties": {
+                  "optionIds": {
+                    "maxItems": 0
+                  },
+                  "selectedIds": {
+                    "maxItems": 0
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "trees": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/tree"
+          }
+        },
+        "tablets": {
+          "$ref": "#/$defs/setup"
+        },
+        "maps": {
+          "$ref": "#/$defs/setup"
+        },
+        "boss": {
+          "$ref": "#/$defs/setup"
+        },
+        "build": {
+          "$ref": "#/$defs/setup"
+        },
+        "highlights": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "cautions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "master",
+        "trees",
+        "tablets",
+        "maps",
+        "boss",
+        "build",
+        "highlights",
+        "cautions"
+      ]
+    },
+    "economy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "basis": {
+          "enum": [
+            "not_provided",
+            "author_reported",
+            "observed",
+            "market_estimate",
+            "sold"
+          ]
+        },
+        "coverage": {
+          "enum": [
+            "none",
+            "partial",
+            "complete"
+          ]
+        },
+        "costsComplete": {
+          "type": "boolean"
+        },
+        "durationHours": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "runCount": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "timingScope": {
+          "$ref": "#/$defs/localized"
+        },
+        "authorClaim": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/localized"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/item"
+          }
+        },
+        "costs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/cost"
+          }
+        },
+        "failedRuns": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "requiredCostIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "historicalRevaluation": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "basis",
+        "coverage",
+        "costsComplete",
+        "durationHours",
+        "runCount",
+        "timingScope",
+        "authorClaim",
+        "items",
+        "costs"
+      ],
+      "if": {
+        "properties": {
+          "costsComplete": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "costs": {
+            "items": {
+              "anyOf": [
+                {
+                  "properties": {
+                    "amountDivine": {
+                      "type": "number"
+                    }
+                  }
+                },
+                {
+                  "required": [
+                    "allocation"
+                  ],
+                  "properties": {
+                    "allocation": {
+                      "type": "object"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "enum": [
+            "auto",
+            "manual"
+          ]
+        },
+        "humanStatus": {
+          "enum": [
+            "not_reviewed",
+            "approved",
+            "rejected"
+          ]
+        },
+        "reviewer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reviewedAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "dataHash": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "mode",
+        "humanStatus",
+        "reviewer",
+        "reviewedAt",
+        "dataHash"
+      ],
+      "if": {
+        "properties": {
+          "humanStatus": {
+            "enum": [
+              "approved",
+              "rejected"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "mode": {
+            "const": "manual"
+          },
+          "reviewer": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "reviewedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "dataHash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "reviewer": {
+            "type": "null"
+          },
+          "reviewedAt": {
+            "type": "null"
+          },
+          "dataHash": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    "internal": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "evidenceText": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "privatePaths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "modelRecords": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "\\S"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "source",
+              "locator"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "source": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "locator": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "demo",
+    "game",
+    "title",
+    "attribution",
+    "sourcePublishedAt",
+    "generatedAt",
+    "strategyType",
+    "mechanics",
+    "facts",
+    "modules",
+    "economy",
+    "review"
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:poe2-strategy-analyzer:strategy:1.1.0",
+  "$defs": {
+    "localized": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "zh-CN": {
+          "type": "string",
+          "minLength": 1
+        },
+        "zh-TW": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "zh-CN",
+        "zh-TW",
+        "en"
+      ]
+    },
+    "fact": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "$ref": "#/$defs/localized"
+        },
+        "provenance": {
+          "enum": [
+            "source_confirmed",
+            "author_supplement",
+            "ai_inferred",
+            "default_recommendation",
+            "not_provided",
+            "conflicting"
+          ]
+        },
+        "confidence": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "evidenceIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "text",
+        "provenance",
+        "confidence",
+        "evidenceIds"
+      ]
+    },
+    "selection": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "nodeId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rank": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "factId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "nodeId",
+        "rank",
+        "factId"
+      ]
+    },
+    "tree": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "atlas",
+            "mechanic"
+          ]
+        },
+        "mechanicId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "enum": [
+            "provided",
+            "not_provided",
+            "not_applicable",
+            "conflicting"
+          ]
+        },
+        "treeId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "selections": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/selection"
+          }
+        },
+        "factIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "mechanicId",
+        "status",
+        "treeId",
+        "version",
+        "selections",
+        "factIds"
+      ],
+      "if": {
+        "properties": {
+          "status": {
+            "const": "provided"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "treeId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "treeId": {
+            "type": "null"
+          },
+          "version": {
+            "type": "null"
+          },
+          "selections": {
+            "maxItems": 0
+          }
+        }
+      }
+    },
+    "setup": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "provided",
+            "not_provided",
+            "not_applicable",
+            "conflicting"
+          ]
+        },
+        "factIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "status",
+        "factIds"
+      ]
+    },
+    "price": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "currency": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unitPrice": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "rateToDivine": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "valuedAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "sourceUrl": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "league": {
+          "type": "string",
+          "minLength": 1
+        },
+        "realm": {
+          "type": "string",
+          "minLength": 1
+        },
+        "patch": {
+          "type": "string",
+          "minLength": 1
+        },
+        "attributes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "comparableRange": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "required": [
+        "currency",
+        "unitPrice",
+        "rateToDivine",
+        "valuedAt",
+        "sourceUrl",
+        "league",
+        "realm",
+        "patch"
+      ]
+    },
+    "item": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "$ref": "#/$defs/localized"
+        },
+        "quantity": {
+          "type": "number",
+          "minimum": 0
+        },
+        "category": {
+          "enum": [
+            "regular",
+            "jackpot",
+            "unclassified"
+          ]
+        },
+        "price": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/price"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "factId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "classificationReason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "requiresComparable": {
+          "type": "boolean"
+        },
+        "observationId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "quantity",
+        "category",
+        "price",
+        "factId"
+      ]
+    },
+    "cost": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "$ref": "#/$defs/localized"
+        },
+        "amountDivine": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "allocationNote": {
+          "$ref": "#/$defs/localized"
+        },
+        "factId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "allocation": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "purchaseDivine": {
+              "type": "number",
+              "minimum": 0
+            },
+            "totalUses": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "sampleUses": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "purchaseDivine",
+            "totalUses",
+            "sampleUses"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "amountDivine",
+        "allocationNote",
+        "factId"
+      ]
+    }
+  }
+}

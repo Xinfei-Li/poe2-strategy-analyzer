@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools==80.7.1", "wheel==0.45.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "poe2-strategy-analyzer"
+version = "1.2.1"
+description = "Offline JSON validation and multilingual PoE2 infographic rendering"
+readme = "README.md"
+authors = [{ name = "墨客 Mok3" }]
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+requires-python = ">=3.13,<3.14"
+dynamic = ["dependencies"]
+
+[project.scripts]
+poe2-strategy = "analyzer.__main__:main"
+
+[tool.setuptools]
+packages = ["analyzer", "analyzer.assets"]
+include-package-data = false
+
+[tool.setuptools.package-dir]
+"analyzer.assets" = "."
+
+[tool.setuptools.package-data]
+"analyzer.assets" = [
+    "specs/strategy.schema.json", "specs/strategy-1.0.0.schema.json", "specs/demo-registry.json",
+    "fixtures/mapping.json", "fixtures/bossing.json", "fixtures/missing-information.json",
+    "fixtures/economy-complete.json", "fixtures/economy-missing-cost.json",
+    "fixtures/invalid/duplicate-master.json", "fixtures/invalid/excess-master.json",
+    "fixtures/invalid/missing-translation.json",
+    "templates/standard-full.html", "templates/compact-strategy.html", "templates/atlas-large.html",
+    "templates/base.html", "templates/components.html", "templates/economy.html", "templates/style.css",
+    "templates/shared/watermark.html", "templates/shared/watermark.css",
+    "locales/en.json", "locales/zh-CN.json", "locales/zh-TW.json",
+    "THIRD_PARTY_NOTICES.md", "requirements.txt",
+]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}

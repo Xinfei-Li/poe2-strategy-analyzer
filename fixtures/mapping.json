@@ -1,0 +1,217 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "demo-mapping",
+  "demo": true,
+  "game": {
+    "id": "poe2",
+    "patch": "DEMO-NOT-LIVE",
+    "league": "demo-league",
+    "realm": "demo-realm",
+    "registryVersion": "demo-1"
+  },
+  "title": {
+    "zh-CN": "合成多玩法示例",
+    "zh-TW": "合成多玩法範例",
+    "en": "Synthetic multi-mechanic example"
+  },
+  "attribution": {
+    "author": "Demo author",
+    "sourceUrl": null
+  },
+  "sourcePublishedAt": null,
+  "generatedAt": "2026-12-04T12:00:00+08:00",
+  "strategyType": "mapping",
+  "mechanics": [
+    "demo-mechanic-a",
+    "demo-mechanic-b"
+  ],
+  "facts": [
+    {
+      "id": "f1",
+      "text": {
+        "zh-CN": "示例大师选择，非真实攻略",
+        "zh-TW": "範例大師選擇，非真實攻略",
+        "en": "Demo master selection, not a real guide"
+      },
+      "provenance": "source_confirmed",
+      "confidence": null,
+      "evidenceIds": []
+    },
+    {
+      "id": "f2",
+      "text": {
+        "zh-CN": "示例节点配置",
+        "zh-TW": "範例節點配置",
+        "en": "Demo node allocation"
+      },
+      "provenance": "source_confirmed",
+      "confidence": null,
+      "evidenceIds": []
+    },
+    {
+      "id": "f3",
+      "text": {
+        "zh-CN": "碑牌成本未提供",
+        "zh-TW": "碑牌成本未提供",
+        "en": "Tablet cost not provided"
+      },
+      "provenance": "not_provided",
+      "confidence": null,
+      "evidenceIds": []
+    },
+    {
+      "id": "f4",
+      "text": {
+        "zh-CN": "优先处理示例目标",
+        "zh-TW": "優先處理範例目標",
+        "en": "Prioritize the example target"
+      },
+      "provenance": "source_confirmed",
+      "confidence": null,
+      "evidenceIds": []
+    },
+    {
+      "id": "f5",
+      "text": {
+        "zh-CN": "此数据仅用于布局测试",
+        "zh-TW": "此資料僅用於版面測試",
+        "en": "Layout test data only"
+      },
+      "provenance": "default_recommendation",
+      "confidence": null,
+      "evidenceIds": []
+    }
+  ],
+  "modules": {
+    "master": {
+      "status": "provided",
+      "optionIds": [
+        "demo-master-1",
+        "demo-master-2",
+        "demo-master-3",
+        "demo-master-4",
+        "demo-master-5",
+        "demo-master-6",
+        "demo-master-7",
+        "demo-master-8",
+        "demo-master-9",
+        "demo-master-10",
+        "demo-master-11",
+        "demo-master-12"
+      ],
+      "selectedIds": [
+        "demo-master-1",
+        "demo-master-4",
+        "demo-master-7",
+        "demo-master-10"
+      ],
+      "factIds": [
+        "f1"
+      ]
+    },
+    "trees": [
+      {
+        "id": "tree-0",
+        "kind": "atlas",
+        "mechanicId": null,
+        "status": "provided",
+        "treeId": "demo-tree-0",
+        "version": "demo-1",
+        "selections": [
+          {
+            "nodeId": "demo-node-0",
+            "rank": 1,
+            "factId": "f2"
+          }
+        ],
+        "factIds": [
+          "f2"
+        ]
+      },
+      {
+        "id": "tree-1",
+        "kind": "mechanic",
+        "mechanicId": "demo-mechanic-a",
+        "status": "provided",
+        "treeId": "demo-tree-1",
+        "version": "demo-1",
+        "selections": [
+          {
+            "nodeId": "demo-node-1",
+            "rank": 1,
+            "factId": "f2"
+          }
+        ],
+        "factIds": [
+          "f2"
+        ]
+      },
+      {
+        "id": "tree-2",
+        "kind": "mechanic",
+        "mechanicId": "demo-mechanic-b",
+        "status": "provided",
+        "treeId": "demo-tree-2",
+        "version": "demo-1",
+        "selections": [
+          {
+            "nodeId": "demo-node-2",
+            "rank": 1,
+            "factId": "f2"
+          }
+        ],
+        "factIds": [
+          "f2"
+        ]
+      }
+    ],
+    "tablets": {
+      "status": "not_provided",
+      "factIds": [
+        "f3"
+      ]
+    },
+    "maps": {
+      "status": "provided",
+      "factIds": [
+        "f4"
+      ]
+    },
+    "boss": {
+      "status": "not_applicable",
+      "factIds": []
+    },
+    "build": {
+      "status": "not_provided",
+      "factIds": []
+    },
+    "highlights": [
+      "f4"
+    ],
+    "cautions": [
+      "f5"
+    ]
+  },
+  "economy": {
+    "basis": "not_provided",
+    "coverage": "none",
+    "costsComplete": false,
+    "durationHours": null,
+    "runCount": null,
+    "timingScope": {
+      "zh-CN": "未提供",
+      "zh-TW": "未提供",
+      "en": "Not provided"
+    },
+    "authorClaim": null,
+    "items": [],
+    "costs": []
+  },
+  "review": {
+    "mode": "auto",
+    "humanStatus": "not_reviewed",
+    "reviewer": null,
+    "reviewedAt": null,
+    "dataHash": null
+  }
+}

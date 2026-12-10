@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% from 'components.html' import setup, trees with context %}
+{% block modules %}
+  {% if data.strategyType == 'bossing' %}
+    {{ setup('maps', data.setups.maps, false) }}
+    {{ setup('boss', data.setups.boss, false) }}
+  {% endif %}
+  {{ trees(data.trees) }}
+{% endblock %}

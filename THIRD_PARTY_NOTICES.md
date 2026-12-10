@@ -1,0 +1,27 @@
+# Third-party notices
+
+The project code, templates, synthetic registry and examples are original project materials under [MIT](LICENSE), copyright 墨客 Mok3. No game artwork, screenshots, real guides, node tables, external fonts or brand icons are included.
+
+The footer is plain text: `Made with GitHub · PoE2 Strategy Analyzer` on the left and `by 墨客 Mok3` on the right. GitHub is a trademark of GitHub, Inc.; the text identifies the development hosting service and does not imply sponsorship or endorsement. There is no GitHub logo or Octicons artwork in this distribution. The former icon distribution / standalone-image logo permission gate does not apply to this text-only package. This does not grant rights to third-party trademarks. See [GitHub trademark policy](https://docs.github.com/en/site-policy/content-removal-policies/github-trademark-policy); no endorsement or trademark license is asserted.
+
+Path of Exile is a trademark of Grinding Gear Games. This is an independent community tool, not an official product. The bundled data is synthetic and is not a current game database.
+
+Python dependencies are installed separately by pip, with their upstream license files and notices. The pinned runtime versions are in [requirements.txt](requirements.txt):
+
+| Dependency | License | Upstream |
+|---|---|---|
+| attrs | MIT | https://github.com/python-attrs/attrs |
+| greenlet | MIT AND PSF-2.0 | https://github.com/python-greenlet/greenlet |
+| Jinja2 | BSD-3-Clause | https://github.com/pallets/jinja |
+| jsonschema | MIT | https://github.com/python-jsonschema/jsonschema |
+| jsonschema-specifications | MIT | https://github.com/python-jsonschema/jsonschema-specifications |
+| MarkupSafe | BSD-3-Clause | https://github.com/pallets/markupsafe |
+| Playwright | Apache-2.0 | https://github.com/microsoft/playwright-python |
+| pyee | MIT | https://github.com/jfhbrook/pyee |
+| referencing | MIT | https://github.com/python-jsonschema/referencing |
+| rfc3339-validator | MIT | https://github.com/naimetti/rfc3339-validator |
+| rpds-py | MIT | https://github.com/crate-py/rpds |
+| six | MIT | https://github.com/benjaminp/six |
+| typing_extensions | PSF-2.0 | https://github.com/python/typing_extensions |
+
+Chromium is downloaded separately by Playwright and retains the Chromium project's BSD-style license and third-party notices in that installation. It is not bundled in the source ZIP or project wheel. System fonts are used from the user's operating system and are not redistributed. The build uses setuptools (MIT) and wheel (MIT), separately installed build tools.

@@ -1,0 +1,96 @@
+import json
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+import unittest
+
+from analyzer.contract import ROOT, read_json, validate
+from analyzer.public import public_strategy
+from analyzer.render import export, LANGUAGES, TEMPLATES
+
+
+class OfflineReleaseTests(unittest.TestCase):
+    def command(self, *args):
+        return subprocess.run([sys.executable, "-m", "analyzer", *map(str, args)],
+                              capture_output=True, encoding="utf-8")
+
+    def test_public_help_and_removed_commands(self):
+        result = self.command("--help")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("Offline JSON", result.stdout)
+        self.assertIn("example,validate,migrate,export-public,render", result.stdout)
+        for command in ("analyze", "capture", "assist", "extract-plan", "job-run", "preview"):
+            result = self.command(command)
+            self.assertEqual(result.returncode, 2, result.stderr)
+            self.assertIn("invalid choice", result.stderr)
+
+    def test_example_edits_and_no_overwrite(self):
+        with TemporaryDirectory() as tmp:
+            source = Path(tmp) / "mine.json"
+            self.assertEqual(self.command("example", "--out", source).returncode, 0)
+            raw = json.loads(source.read_text(encoding="utf-8"))
+            raw["title"] = {"zh-CN":"我的离线攻略", "zh-TW":"我的離線攻略", "en":"My offline strategy"}
+            source.write_text(json.dumps(raw, ensure_ascii=False), encoding="utf-8")
+            before = source.read_bytes()
+            self.assertEqual(self.command("validate", source).returncode, 0)
+            self.assertEqual(self.command("example", "--out", source).returncode, 1)
+            self.assertEqual(source.read_bytes(), before)
+
+    def test_deep_json_reports_user_error(self):
+        with TemporaryDirectory() as tmp:
+            source = Path(tmp) / "deep.json"
+            source.write_text("[" * 100_000 + "0" + "]" * 100_000, encoding="utf-8")
+            result = self.command("validate", source)
+            self.assertEqual(result.returncode, 1)
+            self.assertEqual(result.stderr.strip(), "ERROR: invalid_json")
+
+    def test_source_urls_validate_and_cannot_create_estimates(self):
+        from analyzer.contract import ContractError
+        from analyzer.economy import estimate
+        from copy import deepcopy
+        valid = read_json(ROOT / "fixtures/economy-complete.json")
+        for url in ("https://example.invalid/price?id=1", "http://example.invalid/price"):
+            data = deepcopy(valid)
+            data["economy"]["items"][0]["price"]["sourceUrl"] = url
+            self.assertIsNotNone(estimate(validate(data)["economy"])["netRegular"])
+        for url in ("not a url at all", "file:///local/price", "https://", "https://user:password@example.invalid", "https://example.invalid:bad", "https://example.invalid/%ZZ", "https://example.invalid/<price>", "https://exa|mple.invalid"):
+            with self.subTest(url=url), TemporaryDirectory() as tmp:
+                data = deepcopy(valid)
+                data["economy"]["items"][0]["price"]["sourceUrl"] = url
+                with self.assertRaises(ContractError):
+                    validate(data)
+                self.assertIsNone(estimate(data["economy"])["netRegular"])
+                source = Path(tmp) / "invalid-url.json"
+                from analyzer.review import strategy_json
+                source.write_text(strategy_json(data), encoding="utf-8")
+                result = self.command("validate", source)
+                self.assertEqual(result.returncode, 1)
+                self.assertIn("sourceUrl", result.stderr)
+        data = deepcopy(valid)
+        data["attribution"]["sourceUrl"] = "not a url"
+        with self.assertRaises(ContractError):
+            validate(data)
+
+    def test_nine_text_watermarks_and_offline_manifest(self):
+        with TemporaryDirectory() as tmp:
+            destination = Path(tmp) / "nine"
+            data = public_strategy(validate(read_json(ROOT / "fixtures/mapping.json")))
+            self.assertEqual(export(data, destination, TEMPLATES, LANGUAGES), 9)
+            manifest = json.loads((destination / "manifest.json").read_text(encoding="utf-8"))
+            self.assertEqual(manifest["networkRequests"], 0)
+            self.assertEqual(manifest["analysisCalls"], 0)
+            for row in manifest["outputs"]:
+                with self.subTest(file=row["file"]):
+                    footer = row["layout"]["watermark"]
+                    self.assertEqual(footer["leftText"], "Made with GitHub · PoE2 Strategy Analyzer")
+                    self.assertEqual(footer["rightText"], "by 墨客 Mok3")
+                    self.assertTrue(footer["textOnly"] and footer["singleLine"] and footer["fits"])
+                    self.assertEqual(footer["leftInset"], 40)
+                    self.assertEqual(footer["rightInset"], 40)
+                    self.assertLessEqual(footer["baselineDelta"], 1)
+                    self.assertGreaterEqual(footer["gap"], 24)
+
+
+if __name__ == "__main__":
+    unittest.main()

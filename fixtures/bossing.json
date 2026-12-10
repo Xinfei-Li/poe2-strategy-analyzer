@@ -1,0 +1,137 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "demo-bossing",
+  "demo": true,
+  "game": {
+    "id": "poe2",
+    "patch": "DEMO-NOT-LIVE",
+    "league": "demo-league",
+    "realm": "demo-realm",
+    "registryVersion": "demo-1"
+  },
+  "title": {
+    "zh-CN": "合成门票攻坚示例",
+    "zh-TW": "合成門票攻堅範例",
+    "en": "Synthetic ticket bossing example"
+  },
+  "attribution": {
+    "author": "Demo author",
+    "sourceUrl": null
+  },
+  "sourcePublishedAt": null,
+  "generatedAt": "2026-12-04T12:00:00+08:00",
+  "strategyType": "bossing",
+  "mechanics": [],
+  "facts": [
+    {
+      "id": "f1",
+      "text": {
+        "zh-CN": "示例大师选择，非真实攻略",
+        "zh-TW": "範例大師選擇，非真實攻略",
+        "en": "Demo master selection, not a real guide"
+      },
+      "provenance": "source_confirmed",
+      "confidence": null,
+      "evidenceIds": []
+    },
+    {
+      "id": "f2",
+      "text": {
+        "zh-CN": "示例节点配置",
+        "zh-TW": "範例節點配置",
+        "en": "Demo node allocation"
+      },
+      "provenance": "source_confirmed",
+      "confidence": null,
+      "evidenceIds": []
+    },
+    {
+      "id": "f3",
+      "text": {
+        "zh-CN": "碑牌成本未提供",
+        "zh-TW": "碑牌成本未提供",
+        "en": "Tablet cost not provided"
+      },
+      "provenance": "not_provided",
+      "confidence": null,
+      "evidenceIds": []
+    },
+    {
+      "id": "f4",
+      "text": {
+        "zh-CN": "使用一张合成门票进入首领战。",
+        "zh-TW": "使用一張合成門票進入首領戰。",
+        "en": "Use one synthetic ticket to enter the boss encounter."
+      },
+      "provenance": "source_confirmed",
+      "confidence": null,
+      "evidenceIds": []
+    },
+    {
+      "id": "f5",
+      "text": {
+        "zh-CN": "此数据仅用于布局测试",
+        "zh-TW": "此資料僅用於版面測試",
+        "en": "Layout test data only"
+      },
+      "provenance": "default_recommendation",
+      "confidence": null,
+      "evidenceIds": []
+    }
+  ],
+  "modules": {
+    "master": {
+      "status": "not_applicable",
+      "optionIds": [],
+      "selectedIds": [],
+      "factIds": []
+    },
+    "trees": [],
+    "tablets": {
+      "status": "not_applicable",
+      "factIds": []
+    },
+    "maps": {
+      "status": "not_applicable",
+      "factIds": []
+    },
+    "boss": {
+      "status": "provided",
+      "factIds": [
+        "f4"
+      ]
+    },
+    "build": {
+      "status": "not_provided",
+      "factIds": []
+    },
+    "highlights": [
+      "f4"
+    ],
+    "cautions": [
+      "f5"
+    ]
+  },
+  "economy": {
+    "basis": "not_provided",
+    "coverage": "none",
+    "costsComplete": false,
+    "durationHours": null,
+    "runCount": null,
+    "timingScope": {
+      "zh-CN": "未提供",
+      "zh-TW": "未提供",
+      "en": "Not provided"
+    },
+    "authorClaim": null,
+    "items": [],
+    "costs": []
+  },
+  "review": {
+    "mode": "auto",
+    "humanStatus": "not_reviewed",
+    "reviewer": null,
+    "reviewedAt": null,
+    "dataHash": null
+  }
+}
