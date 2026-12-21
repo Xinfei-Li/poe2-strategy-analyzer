@@ -1,0 +1,16 @@
+# 版本升级手册
+
+1. 核对客户端版本、赛季、服别和点数界面。保留原包，新增 registry/游戏版本/包名.json，在 registry/index.json 增加唯一 game、相对 file、demoOnly 和服别译名。区分游戏 patch 与数据修订 registryVersion。只有确认规则一致的服别才共用数据。
+2. 在包里填写 display、masters、masterLimit、tabletIds、mechanics 与 trees。每棵树单独记录 kind、mechanicId、budget、label 和 nodes。每个节点核对 id、maxRank、简繁 label。结构变动才调整 specs/strategy.schema.json、analyzer/contract.py 和 analyzer/public.py。模板入口为 templates/atlas.html，辞条在 locales/，英文暂缓。
+3. 按主树上下区域共同节点拼接位置，逐一核对子树入口、面板行列和悬浮提示。截图分配不代表攻略。比对 [简中大师](https://poe2db.tw/cn/Atlas_Masters) 与 [繁中大师](https://poe2db.tw/tw/Atlas_Masters) 的图标标识及名称，检查再分发许可，仅记录必要事实。图标标识为本项目引用键。从[简中树](https://poe2db.tw/data/atlas-skill-tree/1.0/data_cn.json)及[繁中树](https://poe2db.tw/data/atlas-skill-tree/1.0/data_tw.json)按 skill 对齐。以 root.out 各起点为 start，按 connections 分连通分量并记录 edges，去掉免费起点和 AtlasUnique 特殊点后比对预算。缺少某语言时省略对应 label 键，图上保留 ID。勿把旧版演示树套入新包。
+4. 用新包更新 fixtures/atlas.json 和 tests/test_atlas.py。将新增资源登记进 PUBLIC_FILES.json、MANIFEST.in 和 pyproject.toml 的包数据。保留 0.x 样本回归。
+5. 运行以下命令，再从安装后的环境复跑。核对两张图的节点、未知状态、项目译文、长文本和水印，检查清单中的网络请求为零。
+
+```powershell
+python -m unittest discover -s tests -v
+python -m analyzer validate fixtures/mapping.json
+python -m analyzer render fixtures/atlas.json --out detailed
+python -m pip wheel . --no-deps --wheel-dir dist
+```
+
+当前 1.0 包登记主树与六棵子树共 269 个可选节点及连线，面板名称按公开资料配对。赛季、碑牌清单、贾多面板点数及国服与台服规则一致性仍待核实。0.x 包仅保留旧合成演示。

@@ -17,6 +17,7 @@
       <span>{{ t('league') }} <strong>{{ data.game.league[locale] }}</strong></span>
       <span>{{ t('realm') }} <strong>{{ data.game.realm[locale] }}</strong></span>
     </div>
+    {% if data.projectTranslation %}<p class="translation">{{ t("project_translation") }}</p>{% endif %}
     {% if data.demo %}<p class="demo">{{ t('data_demo') }}</p>{% endif %}
   </header>
   <main>{% block modules %}{% endblock %}</main>

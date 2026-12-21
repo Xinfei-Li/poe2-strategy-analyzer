@@ -33,6 +33,6 @@ jobs:
               ['-m', 'analyzer', '--help'],
               ['-m', 'analyzer', 'example', '--out', 'mine.json'],
               ['-m', 'analyzer', 'validate', 'mine.json'],
-              ['-m', 'analyzer', 'render', 'mine.json', '--out', 'nine'],
+              ['-m', 'analyzer', 'render', 'mine.json', '--out', 'detailed'],
           ]:
               subprocess.run([str(python), *args], cwd=work, check=True)

@@ -1,6 +1,8 @@
 # Third-party notices
 
-The project code, templates, synthetic registry and examples are original project materials under [MIT](LICENSE), copyright 墨客 Mok3. No game artwork, screenshots, real guides, node tables, external fonts or brand icons are included.
+The project code, templates, synthetic registry and examples are original project materials under [MIT](LICENSE), copyright 墨客 Mok3. No game artwork, screenshots, real guides, external fonts or brand icons are included.
+
+The 1.0 registry uses game identifiers, adjacency, and localized names from the [PoE2DB Atlas viewer](https://poe2db.tw/tw/atlas-skill-tree/) and [Atlas Masters](https://poe2db.tw/tw/Atlas_Masters). Source URLs are listed in the data pack. Game names and third-party material remain the property of their respective owners and are outside the project's MIT grant.
 
 The footer is plain text: `Made with GitHub · PoE2 Strategy Analyzer` on the left and `by 墨客 Mok3` on the right. GitHub is a trademark of GitHub, Inc.; the text identifies the development hosting service and does not imply sponsorship or endorsement. There is no GitHub logo or Octicons artwork in this distribution. The former icon distribution / standalone-image logo permission gate does not apply to this text-only package. This does not grant rights to third-party trademarks. See [GitHub trademark policy](https://docs.github.com/en/site-policy/content-removal-policies/github-trademark-policy); no endorsement or trademark license is asserted.
 

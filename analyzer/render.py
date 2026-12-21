@@ -16,8 +16,6 @@ from .contract import ContractError, LANGUAGES, ROOT, read_json, require
 
 TEMPLATES = {
     "standard-full": (1080, "template.standard"),
-    "compact-strategy": (1080, "template.compact"),
-    "atlas-large": (1440, "template.atlas"),
 }
 MAX_HEIGHT = 12_000
 MAX_PIXELS = 17_280_000

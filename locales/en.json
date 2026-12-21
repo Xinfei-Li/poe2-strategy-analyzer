@@ -1,7 +1,5 @@
 {
   "template.standard": "Full strategy guide",
-  "template.compact": "Compact strategy",
-  "template.atlas": "Large passive trees",
   "master": "Master Specialisation",
   "atlas": "Atlas Passives",
   "mechanics": "League Mechanics",
@@ -92,5 +90,9 @@
   "role.cost": "Cost",
   "private_preview": "Private draft preview",
   "core_configuration_unknown": "Core configuration not established",
-  "shared_configuration": "Uses the configuration shown above"
+  "shared_configuration": "Uses the configuration shown above",
+  "pending_node": "Unverified",
+  "runes": "Runes",
+  "subtree": "Subtree",
+  "allocation": "Selected nodes in input order"
 }

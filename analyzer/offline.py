@@ -30,30 +30,32 @@ def main(argv=None):
     parser = argparse.ArgumentParser(
         prog="poe2-strategy",
         description="Offline JSON validation and PNG rendering. No accounts or AI keys required.",
-        epilog="Supports strategy schema 1.0.0/1.1.0 and the bundled synthetic demo registry. "
+        epilog="Supports strategy schema 1.0.0/1.1.0 and bundled game registries. "
                "No link, video or image analysis is included. See QUICKSTART.md for editable fields.",
     )
     commands = parser.add_subparsers(dest="command", required=True)
     example = commands.add_parser("example", help="Copy a bundled synthetic JSON to edit")
-    example.add_argument("--name", choices=("mapping", "bossing", "missing-information"), default="mapping")
+    example.add_argument("--name", choices=("atlas", "mapping", "bossing", "missing-information"), default="atlas")
     example.add_argument("--out", type=Path, required=True)
     commands.add_parser("validate", help="Check a user-authored strategy JSON").add_argument("input", type=Path)
     for name, help_text in (("migrate", "Upgrade legacy strategy JSON"),
                             ("export-public", "Export only public display fields"),
-                            ("render", "Generate PNGs with three templates and three languages")):
+                            ("render", "Generate PNGs with one detailed template in Simplified and Traditional Chinese")):
         command = commands.add_parser(name, help=help_text)
         command.add_argument("input", type=Path)
         command.add_argument("--out", type=Path, required=True)
         if name in ("export-public", "render"):
             command.add_argument("--languages", nargs="+", choices=[*LANGUAGES, "all"], default=["all"])
         if name == "render":
-            command.add_argument("--templates", nargs="+", choices=[*TEMPLATES, "all"], default=["all"])
+            command.add_argument("--templates", nargs="+", help=argparse.SUPPRESS)
             command.add_argument("--width", type=int, choices=[1080, 1440], help="Override canvas width")
     args = parser.parse_args(argv)
+    if getattr(args, "templates", None):
+        parser.error("--templates is retired. Remove it to render standard-full.")
     try:
         if args.command == "example":
             write_new(args.out, (ROOT / "fixtures" / f"{args.name}.json").read_text(encoding="utf-8").rstrip())
-            print("OK: synthetic example copied; edit all three language fields before rendering")
+            print("OK: synthetic example copied; edit both Chinese language fields before rendering")
             return 0
         raw = read_json(args.input)
         if args.command == "migrate" and isinstance(raw, dict) and raw.get("schemaVersion") == "1.0.0":
@@ -66,7 +68,7 @@ def main(argv=None):
                 return 0
         data = validate(raw)
         if args.command == "validate":
-            print("OK: strategy validated against the synthetic demo registry")
+            print("OK: strategy validated against the bundled registry")
         elif args.command == "migrate":
             write_new(args.out, strategy_json(data))
             print(f"OK: schemaVersion {raw['schemaVersion']} -> {data['schemaVersion']}")
@@ -78,8 +80,7 @@ def main(argv=None):
                 write_new(args.out, public_json_text({"publicVersion": PUBLIC_VERSION, **dto}))
                 print("OK: exported public JSON")
             else:
-                templates = TEMPLATES if "all" in args.templates else dict.fromkeys(args.templates)
-                count = export(dto, args.out, templates, languages, args.width)
+                count = export(dto, args.out, TEMPLATES, languages, args.width)
                 print(f"OK: generated {count} PNG files in {args.out}")
         return 0
     except ContractError as error:

@@ -81,7 +81,7 @@ class RenderTests(unittest.TestCase):
         raw["facts"][0]["evidenceIds"] = ["private-marker"]
         raw["attribution"]["sourceUrl"] = "https://internal.invalid/private-marker"
         raw["mechanics"].append("<unknown>")
-        raw["title"]["en"] = "<script>Title</script>"
+        raw["title"]["zh-CN"] = "<script>Title</script>"
         data = public_strategy(validate(raw))
         strings = get_locales()
         self.assertNotIn("private-marker", json.dumps(data, ensure_ascii=False, default=str))
@@ -92,33 +92,30 @@ class RenderTests(unittest.TestCase):
                     html = render_html(data, template, locale, strings[locale])
                     self.assertNotIn("private-marker", html)
                     self.assertEqual(html.count('class="watermark"'), 1)
-                    self.assertEqual(html.count('class="graph"'), 4 if template == "standard-full" else 3)
+                    self.assertEqual(html.count('class="graph"'), 4)
                     self.assertIn("&lt;unknown&gt;", html)
                     self.assertNotIn("<script>Title</script>", html)
-                    if template != "atlas-large":
-                        self.assertEqual(html.count('class="master-slot'), 12)
-                        self.assertEqual(html.count('class="master-slot picked"'), 4)
-                    else:
-                        self.assertNotIn("master-slot picked", html)
+                    self.assertEqual(html.count('class="master-slot'), 12)
+                    self.assertEqual(html.count('class="master-slot picked"'), 4)
 
         boss = public_strategy(validate(fixture("bossing")))
         for template in TEMPLATES:
-            html = render_html(boss, template, "en", strings["en"])
+            html = render_html(boss, template, "zh-CN", strings["zh-CN"])
             self.assertNotIn('class="graph"', html)
-            self.assertIn("Not Applicable" if template == "atlas-large" else "Boss setup", html)
+            self.assertIn(strings["zh-CN"]["boss"], html)
 
     def test_missing_locale_key_fails(self):
         raw = fixture()
-        messages = get_locales()["en"].copy()
+        messages = get_locales()["zh-CN"].copy()
         del messages["master"]
         with self.assertRaisesRegex(ContractError, "missing_translation"):
-            render_html(public_strategy(validate(raw)), "compact-strategy", "en", messages)
+            render_html(public_strategy(validate(raw)), "standard-full", "zh-CN", messages)
 
     def test_excessive_height_leaves_no_manifest(self):
         data = deepcopy(fixture())
-        data["facts"][3]["text"]["en"] = "Verbose content " * 9000
+        data["facts"][3]["text"]["zh-CN"] = "Verbose content " * 9000
         with TemporaryDirectory() as directory:
             output = Path(directory) / "overflow"
             with self.assertRaisesRegex(ContractError, "layout_overflow"):
-                export(public_strategy(validate(data)), output, ("standard-full",), ("en",))
+                export(public_strategy(validate(data)), output, ("standard-full",), ("zh-CN",))
             self.assertFalse(output.exists())

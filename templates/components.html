@@ -33,7 +33,9 @@
 
 {% macro trees(entries) %}
   {% set applicable = entries | rejectattr('status', 'equalto', 'not_applicable') | list %}
-  {% if applicable or template_name == 'atlas-large' %}
+  {% if applicable and data.vertical %}
+    {% include 'atlas.html' %}
+  {% elif applicable %}
     <section class="card tree-section">
       <header class="section-head"><h2>{{ t('passives') }}</h2></header>
       {% for tree in applicable %}
@@ -55,8 +57,6 @@
             <p class="quiet">{{ t(tree.status) }}</p>
           {% endif %}
         </section>
-      {% else %}
-        <p class="quiet">{{ t('not_applicable') }}</p>
       {% endfor %}
       {% if applicable | selectattr('nodes') | list %}
         <div class="legend"><span>{{ t('tree_legend') }}</span>
@@ -93,6 +93,7 @@
     <section class="card setup">
       <header class="section-head"><h2>{{ t(title) }}</h2></header>
       {% if entry.status != 'provided' %}<p class="quiet">{{ t(entry.status) }}</p>{% endif %}
+      {% for label in entry.labels | default([]) %}<p>{{ label[locale] }}</p>{% endfor %}
       {{ facts(entry.facts, not verbose) }}
     </section>
   {% endif %}

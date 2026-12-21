@@ -31,7 +31,7 @@ class PublicCliTests(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             source, upgraded = (Path(tmp) / name for name in ("custom.json", "upgraded.json"))
             raw = json.loads((ROOT / "fixtures/mapping.json").read_text(encoding="utf-8"))
-            raw["title"]["en"] = "Custom legacy strategy"
+            raw["title"]["zh-CN"] = "Custom legacy strategy"
             raw["economy"]["durationHours"] = 123456
             source.write_text(json.dumps(raw).replace("123456", "3.123456789012345678901"),
                               encoding="utf-8")
@@ -50,7 +50,7 @@ class PublicCliTests(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             source, out = (Path(tmp) / name for name in ("edited.json", "public.json"))
             data = json.loads((ROOT / "fixtures/missing-information.json").read_text(encoding="utf-8"))
-            data["title"]["en"] = "Edited public title"
+            data["title"]["zh-CN"] = "Edited public title"
             data["internal"]["evidence"] = {"DEMO_PRIVATE_ID": {"source": "test", "locator": "line 1"}}
             data["facts"][0]["evidenceIds"] = ["DEMO_PRIVATE_ID"]
             data["attribution"]["sourceUrl"] = "https://example.invalid/DEMO_PRIVATE_URL"
@@ -61,4 +61,4 @@ class PublicCliTests(unittest.TestCase):
             dto = json.loads(result)
             self.assertNotIn("internal", dto)
             self.assertEqual(dto["master"]["options"], [])
-            self.assertEqual(dto["title"]["en"], "Edited public title")
+            self.assertEqual(dto["title"]["zh-CN"], "Edited public title")

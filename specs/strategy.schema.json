@@ -158,18 +158,6 @@
                   }
                 }
               },
-              "then": {
-                "properties": {
-                  "optionIds": {
-                    "minItems": 12,
-                    "maxItems": 12
-                  },
-                  "selectedIds": {
-                    "minItems": 4,
-                    "maxItems": 4
-                  }
-                }
-              },
               "else": {
                 "properties": {
                   "optionIds": {
@@ -190,7 +178,36 @@
           }
         },
         "tablets": {
-          "$ref": "#/$defs/setup"
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "provided",
+                "not_provided",
+                "not_applicable",
+                "conflicting"
+              ]
+            },
+            "factIds": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "tabletIds": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "status",
+            "factIds"
+          ]
         },
         "maps": {
           "$ref": "#/$defs/setup"
@@ -488,6 +505,9 @@
           }
         }
       }
+    },
+    "projectTranslation": {
+      "type": "boolean"
     }
   },
   "required": [
@@ -528,8 +548,7 @@
       },
       "required": [
         "zh-CN",
-        "zh-TW",
-        "en"
+        "zh-TW"
       ]
     },
     "fact": {
@@ -612,7 +631,8 @@
         "kind": {
           "enum": [
             "atlas",
-            "mechanic"
+            "mechanic",
+            "rune"
           ]
         },
         "mechanicId": {
@@ -653,6 +673,12 @@
             "type": "string",
             "minLength": 1
           }
+        },
+        "activity": {
+          "$ref": "#/$defs/localized"
+        },
+        "condition": {
+          "$ref": "#/$defs/localized"
         }
       },
       "required": [

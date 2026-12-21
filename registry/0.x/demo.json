@@ -1,11 +1,4 @@
 {
-  "context": {
-    "id": "poe2",
-    "patch": "DEMO-NOT-LIVE",
-    "league": "demo-league",
-    "realm": "demo-realm",
-    "registryVersion": "demo-1"
-  },
   "display": {
     "patch": {
       "zh-CN": "演示版本",
@@ -477,5 +470,8 @@
         ]
       ]
     }
-  }
+  },
+  "masterLimit": 4,
+  "tabletIds": {},
+  "layout": "legacy"
 }

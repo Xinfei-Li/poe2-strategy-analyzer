@@ -1,0 +1,31 @@
+<section class="card tree-section">
+  <header class="section-head"><h2>{{ t('passives') }}</h2><span>{{ t('allocation') }}</span></header>
+  <div class="allocations">
+    {% for main in [true, false] %}
+      {% set group = applicable | selectattr("kind", "equalto", "atlas") | list if main else applicable | rejectattr("kind", "equalto", "atlas") | list %}
+      {% if group %}
+        <div class="{{ 'trunk' if main else 'branches' }}">
+          {% for tree in group %}
+            <section class="allocation">
+              <header class="tree-head">
+                <h3>{% if tree.kind == 'rune' %}{{ t('runes') }} · {% endif %}{{ tree.mechanic[locale] if tree.mechanic is defined and tree.mechanic else t('atlas') }}</h3>
+                {% if tree.nodes %}<strong>{{ tree.spent }} / {{ tree.budget }}</strong>{% endif %}
+              </header>
+              {% if tree.activity is defined and tree.activity %}<p>{{ tree.activity[locale] }} · {{ tree.condition[locale] }}</p>{% endif %}
+              {% if tree.nodes %}
+                <ol>
+                  {% for node in tree.nodes %}
+                    <li><b>{{ loop.index }}</b><span>{{ node.label[locale] if node.label[locale] else '#' ~ node.id ~ ' · ' ~ t('pending_node') }}{% if node.rank > 1 %} × {{ node.rank }}{% endif %}</span></li>
+                  {% endfor %}
+                </ol>
+              {% else %}
+                <p class="quiet">{{ t('unknown' if tree.status == 'not_provided' else tree.status) }}</p>
+              {% endif %}
+              {{ tags(tree.tags) }}
+            </section>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>

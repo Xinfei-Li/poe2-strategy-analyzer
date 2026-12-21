@@ -72,11 +72,11 @@ class OfflineReleaseTests(unittest.TestCase):
         with self.assertRaises(ContractError):
             validate(data)
 
-    def test_nine_text_watermarks_and_offline_manifest(self):
+    def test_two_text_watermarks_and_offline_manifest(self):
         with TemporaryDirectory() as tmp:
-            destination = Path(tmp) / "nine"
+            destination = Path(tmp) / "two"
             data = public_strategy(validate(read_json(ROOT / "fixtures/mapping.json")))
-            self.assertEqual(export(data, destination, TEMPLATES, LANGUAGES), 9)
+            self.assertEqual(export(data, destination, TEMPLATES, LANGUAGES), 2)
             manifest = json.loads((destination / "manifest.json").read_text(encoding="utf-8"))
             self.assertEqual(manifest["networkRequests"], 0)
             self.assertEqual(manifest["analysisCalls"], 0)

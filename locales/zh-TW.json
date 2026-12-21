@@ -1,7 +1,5 @@
 {
   "template.standard": "完整攻略圖",
-  "template.compact": "極簡策略圖",
-  "template.atlas": "大天賦圖",
   "master": "大師天賦",
   "atlas": "輿圖天賦",
   "mechanics": "賽季玩法",
@@ -92,5 +90,9 @@
   "role.cost": "成本",
   "private_preview": "私有草稿預覽",
   "core_configuration_unknown": "核心配置待確認",
-  "shared_configuration": "沿用上方同名配置"
+  "shared_configuration": "沿用上方同名配置",
+  "pending_node": "待核實",
+  "runes": "符文面板",
+  "subtree": "子樹",
+  "allocation": "已選節點 · 順序示意"
 }
