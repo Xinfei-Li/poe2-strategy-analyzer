@@ -224,3 +224,9 @@ ol.facts li::marker { color: var(--gold); font-weight: 700; }
 .rune-board span { display: grid; place-items: center; text-align: center; min-height: 74px;
   padding: 4px 2px; font-size: 20px; text-wrap: balance; background: #232420; color: #a7a79e; border: 1px solid #484944; }
 .rune-board span.lit { color: #ffe1a4; background: #45331b; border: 2px solid #e3b769; font-weight: bold; }
+
+.allocation.observed { grid-column: 1 / -1; }
+.observed .facts { margin-top: 16px; }
+.observed .rune-board { max-width: 440px; margin: 10px auto; }
+ .standard-full .atlas-chart .facts:not(ol) li { display: block; font-size: 23px; }
+.standard-full .atlas-chart .facts .tags { margin-top: 6px; }

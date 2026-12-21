@@ -61,6 +61,9 @@
             "null"
           ],
           "format": "uri"
+        },
+        "sourceLabel": {
+          "$ref": "#/$defs/localized"
         }
       },
       "required": [
@@ -511,6 +514,17 @@
     },
     "demoRealms": {
       "$ref": "#/$defs/localized"
+    },
+    "projectTranslationLocales": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "zh-CN",
+          "zh-TW"
+        ]
+      },
+      "uniqueItems": true,
+      "minItems": 1
     }
   },
   "required": [
@@ -682,6 +696,18 @@
         },
         "condition": {
           "$ref": "#/$defs/localized"
+        },
+        "partial": {
+          "type": "boolean"
+        },
+        "observedSlots": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "uniqueItems": true,
+          "minItems": 1
         }
       },
       "required": [

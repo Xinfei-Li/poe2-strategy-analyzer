@@ -94,5 +94,7 @@
   "pending_node": "Unverified",
   "runes": "Runes",
   "subtree": "Subtree",
-  "allocation": "Gold indicates allocated nodes"
+  "allocation": "Gold indicates allocated nodes",
+  "observations": "Observed choices",
+  "partial_tree": "Partial record"
 }

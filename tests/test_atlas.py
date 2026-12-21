@@ -18,6 +18,37 @@ class AtlasTests(unittest.TestCase):
         return render_html(public_strategy(validate(self.data)), "standard-full",
                            locale, get_locales()[locale])
 
+    def test_partial_observations(self):
+        self.data.pop("demoRealms")
+        self.data.update(demo=False, projectTranslationLocales=["zh-CN"])
+        self.data["game"]["realm"] = "unconfirmed"
+        self.data["attribution"]["sourceLabel"] = {"zh-CN": "示例来源", "zh-TW": "範例來源"}
+        self.trees[0].update(partial=True, factIds=["f2", "f4"],
+                             selections=[dict(nodeId="46509", rank=1, factId="f2")])
+        self.trees[:] = self.trees[:1]
+        self.data["mechanics"] = []
+        html = self.html()
+        self.assertIn("项目译文", html)
+        self.assertIn("示例来源", html)
+        self.assertNotIn("專案譯文", self.html("zh-TW"))
+        self.assertIn("总点数未知", html)
+        self.assertIn("万古激化", html)
+        self.assertNotIn("敕令余波", html)
+        self.assertEqual(html.count('class="atlas-dot lit"'), 1)
+        self.assertNotIn('class="lit"/>', html)
+        self.trees[0].pop("partial")
+        with self.assertRaisesRegex(ContractError, "disconnected_selection"):
+            validate(self.data)
+
+    def test_grid_observation(self):
+        panel = self.trees[-1]
+        panel["observedSlots"] = [2, 8]
+        self.assertIn('<span class="lit">8</span>', self.html())
+        for invalid in ([1], [1, 13], [2, 2]):
+            panel["observedSlots"] = invalid
+            with self.assertRaises(ContractError):
+                validate(self.data)
+
     def test_retired_options(self):
         self.assertEqual(list(TEMPLATES), ["standard-full"])
         for name in ("all", "compact-strategy", "atlas-large"):

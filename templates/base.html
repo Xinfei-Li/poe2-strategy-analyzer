@@ -12,12 +12,13 @@
     <div class="eyebrow">{% if template_name == 'standard-full' %}PATH OF EXILE II <span>/</span>{% endif %}{{ t(template_label) }} <span>·</span> {{ t('strategy.' ~ data.strategyType) }}</div>
     <h1>{{ data.title[locale] }}</h1>
     <div class="hero-details">
-      <span>{{ t('author') }} <strong>{{ data.author }}</strong></span>
+      {% if data.sourceLabel %}<span>{{ data.sourceLabel[locale] }}</span>
+      {% else %}<span>{{ t('author') }} <strong>{{ data.author }}</strong></span>{% endif %}
       <span>{{ t('patch') }} <strong>{{ data.game.patch[locale] }}</strong></span>
       <span>{{ t('league') }} <strong>{{ data.game.league[locale] }}</strong></span>
       <span>{{ t('realm') }} <strong>{{ data.game.realm[locale] }}</strong></span>
     </div>
-    {% if data.projectTranslation %}<p class="translation">{{ t("project_translation") }}</p>{% endif %}
+    {% if data.projectTranslation or locale in data.projectTranslationLocales %}<p class="translation">{{ t("project_translation") }}</p>{% endif %}
     {% if data.demo %}<p class="demo">{{ t('data_demo') }}</p>{% endif %}
   </header>
   <main>{% block modules %}{% endblock %}</main>

@@ -39,5 +39,20 @@
       "zh-TW": "台服"
     },
     "demoOnly": false
+  },
+  {
+    "game": {
+      "id": "poe2",
+      "patch": "1.0",
+      "league": "unconfirmed",
+      "realm": "unconfirmed",
+      "registryVersion": "atlas-1"
+    },
+    "file": "1.0/atlas.json",
+    "realmLabel": {
+      "zh-CN": "待核实",
+      "zh-TW": "待核實"
+    },
+    "demoOnly": false
   }
 ]

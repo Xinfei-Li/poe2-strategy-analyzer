@@ -19,3 +19,10 @@ modules.trees 数组的一项如下。f2 必须在 facts 中存在。
 - 1.0 大师符文通过 rune 填写，旧大师选择模块设 not_applicable。已登记的裂隙石板可用 tablets.status=provided 和 tabletIds=["BreachAugment"]。未核实的碑牌用 tablets.factIds 描述已知事实，暂不填 tabletIds。
 
 默认输出 standard-full 简繁两张 PNG、strategy.public.json 和 manifest.json。内部证据和来源 URL 不进入公开字段，展示文字仍需自行脱敏。
+
+## 局部记录
+
+当服别未经确认时可将 1.0 包的 realm 设为 unconfirmed。只标记部分语言为项目译文时，在顶层指定 projectTranslationLocales 数组，例如 ["zh-CN"]。署名无法确定时，可用 attribution.sourceLabel 的简繁对象显示公开来源，避免误认作者。
+
+- 主树仅能核对零散选项时，设置 partial=true，selections 只填实际观察到的选项，factIds 列出相关事实。图中不推断路径或总点数，灰色代表未核实。仅讲解的节点写入事实，注明是否点亮待核实，不放入 selections。
+- 符文名与亮格分别可辨、对应关系未核实时，使用 observedSlots 数组，按从左至右、从上至下从 1 编号。亮格数须与 selections 数一致。用 factIds 分别说明选项来源。两种局部记录均使用 provided 状态，保留节点 ID 和预算校验。

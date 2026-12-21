@@ -12,7 +12,7 @@ def select_languages(value, languages):
     return value
 
 
-def atlas_diagram(graph, selections):
+def atlas_diagram(graph, selections, tree):
     """Preserve registry geometry and assign matching map and legend numbers."""
     nodes = [
         {"id": node["id"], "selected": node["id"] in selections,
@@ -21,21 +21,24 @@ def atlas_diagram(graph, selections):
         for node in graph["nodes"]
     ]
     if graph["kind"] == "rune":
+        if "observedSlots" in tree:
+            return {"slots": [{"position": i, "selected": i in tree["observedSlots"]}
+                              for i in range(1, len(nodes) + 1)]}
         return {"slots": nodes}
 
     nodes.sort(key=lambda node: (node["y"], node["x"]))
-    legend = [node for node in nodes if node.get("major") or node["selected"]]
+    legend = [node for node in nodes if node["selected"] or (node.get("major") and not tree.get("partial"))]
     for number, node in enumerate(legend, 1):
         node["number"] = number
 
     x, y = graph["origin"]
-    nodes.append({"id": graph["start"], "x": x, "y": y, "selected": True, "start": True})
+    nodes.append({"id": graph["start"], "x": x, "y": y, "selected": not tree.get("partial"), "start": True})
     bounds = []
     for axis in ("x", "y"):
         coords = [node[axis] for node in nodes]
         bounds.append((min(coords) - 135, max(coords) - min(coords) + 270))
     (left, width), (top, height) = bounds
-    return {"points": nodes, "edges": graph["edges"], "legend": legend,
+    return {"partial": tree.get("partial", False), "points": nodes, "edges": graph["edges"], "legend": legend,
             "viewBox": f"{left} {top} {width} {height}"}
 
 
@@ -73,7 +76,13 @@ def public_strategy(data):
             trees.append({
                 "kind": tree["kind"], "mechanic": graph["label"], "status": tree["status"],
                 "tags": tags(refs), "activity": tree.get("activity"), "condition": tree.get("condition"),
-                "diagram": atlas_diagram(graph, selections),
+                "diagram": atlas_diagram(graph, selections, tree),
+                "partial": tree.get("partial", False),
+                "notes": [facts[item["factId"]] for item in selections.values()]
+                         if tree.get("partial") else [],
+                "details": [facts[ref] for ref in tree["factIds"]
+                            if not tree.get("partial") or ref not in {i["factId"] for i in selections.values()}]
+                           if tree.get("partial") or tree.get("observedSlots") else [],
                 "spent": sum(item["rank"] for item in selections.values()), "budget": graph["budget"],
                 "nodes": [{"id": key, "label": labels.get(key), "rank": item["rank"]}
                           for key, item in selections.items()],
@@ -109,6 +118,7 @@ def public_strategy(data):
     ]
     return {
         "schemaVersion": data["schemaVersion"], "demo": data["demo"], "title": data["title"],
+        "sourceLabel": data["attribution"].get("sourceLabel"),
         "author": data["attribution"]["author"], "sourcePublishedAt": data["sourcePublishedAt"],
         "generatedAt": data["generatedAt"], "strategyType": data["strategyType"],
         "registryVersion": data["game"]["registryVersion"], "game": registry["display"],
@@ -119,6 +129,7 @@ def public_strategy(data):
             "options": [{"label": registry["masters"][option], "selected": option in master["selectedIds"]}
                         for option in registry["masters"] if option in master["optionIds"]],
         },
+        "projectTranslationLocales": data.get("projectTranslationLocales", []),
         "vertical": vertical, "projectTranslation": data.get("projectTranslation", False),
         "trees": trees, "setups": setups,
         "highlights": [facts[ref] for ref in modules["highlights"]],
