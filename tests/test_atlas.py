@@ -40,6 +40,14 @@ class AtlasTests(unittest.TestCase):
         with self.assertRaisesRegex(ContractError, "disconnected_selection"):
             validate(self.data)
 
+    def test_observations_follow_legend_order(self):
+        self.trees[0]["partial"] = True
+        self.trees[0]["selections"][0]["factId"] = "f1"
+        self.trees[0]["factIds"].append("f1")
+        tree = public_strategy(validate(self.data))["trees"][0]
+        index = [p["id"] for p in tree["diagram"]["legend"]].index("10745")
+        self.assertEqual(tree["notes"][index]["text"], self.data["facts"][0]["text"])
+
     def test_grid_observation(self):
         panel = self.trees[-1]
         panel["observedSlots"] = [2, 8]

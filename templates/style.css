@@ -228,5 +228,6 @@ ol.facts li::marker { color: var(--gold); font-weight: 700; }
 .allocation.observed { grid-column: 1 / -1; }
 .observed .facts { margin-top: 16px; }
 .observed .rune-board { max-width: 440px; margin: 10px auto; }
- .standard-full .atlas-chart .facts:not(ol) li { display: block; font-size: 23px; }
+ .standard-full .facts p { text-wrap: pretty; }
+.standard-full .atlas-chart .facts:not(ol) li { display: block; font-size: 23px; }
 .standard-full .atlas-chart .facts .tags { margin-top: 6px; }

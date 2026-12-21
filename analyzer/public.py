@@ -73,12 +73,13 @@ def public_strategy(data):
                 continue
             labels = {node["id"]: {lang: node["label"].get(lang, "") for lang in LANGUAGES}
                       for node in graph["nodes"]}
+            diagram = atlas_diagram(graph, selections, tree)
             trees.append({
                 "kind": tree["kind"], "mechanic": graph["label"], "status": tree["status"],
                 "tags": tags(refs), "activity": tree.get("activity"), "condition": tree.get("condition"),
-                "diagram": atlas_diagram(graph, selections, tree),
+                "diagram": diagram,
                 "partial": tree.get("partial", False),
-                "notes": [facts[item["factId"]] for item in selections.values()]
+                "notes": [facts[selections[node["id"]]["factId"]] for node in diagram["legend"]]
                          if tree.get("partial") else [],
                 "details": [facts[ref] for ref in tree["factIds"]
                             if not tree.get("partial") or ref not in {i["factId"] for i in selections.values()}]
