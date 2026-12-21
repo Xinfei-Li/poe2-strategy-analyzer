@@ -1,31 +1,61 @@
+{% macro label(node) -%}
+  {{ node.label[locale] or '#' ~ node.id ~ ' · ' ~ t('pending_node') }}
+{%- endmacro %}
+
+{% macro chart(diagram, tree_kind) %}
+  {% set points = diagram.points | index_by_id %}
+  <div class="atlas-chart">
+    <svg class="atlas-map" viewBox="{{ diagram.viewBox }}" role="img" aria-label="{{ t('passives') }}">
+      {% for a, b in diagram.edges %}
+        <line x1="{{ points[a].x }}" y1="{{ points[a].y }}" x2="{{ points[b].x }}" y2="{{ points[b].y }}"
+              class="{{ 'lit' if points[a].selected and points[b].selected else 'dim' }}"/>
+      {% endfor %}
+      {% for point in diagram.points %}
+        <g class="atlas-dot{{ ' lit' if point.selected else '' }}" transform="translate({{ point.x }} {{ point.y }})">
+          {% if point.start is defined %}
+            <circle r="64"/><path d="M0 -43 L34 0 0 43 -34 0Z"/>
+          {% elif point.number is defined %}
+            <circle r="{{ 85 if tree_kind == 'atlas' else 75 }}"/>
+            <text text-anchor="middle" dy=".34em">{{ point.number }}</text>
+          {% else %}
+            <circle r="40"/>
+          {% endif %}
+        </g>
+      {% endfor %}
+    </svg>
+    <ol class="node-key">
+      {% for point in diagram.legend %}
+        <li class="{{ 'lit' if point.selected else 'dim' }}"><b>{{ point.number }}</b>{{ label(point) }}</li>
+      {% endfor %}
+    </ol>
+  </div>
+{% endmacro %}
+
 <section class="card tree-section">
   <header class="section-head"><h2>{{ t('passives') }}</h2><span>{{ t('allocation') }}</span></header>
   <div class="allocations">
-    {% for main in [true, false] %}
-      {% set group = applicable | selectattr("kind", "equalto", "atlas") | list if main else applicable | rejectattr("kind", "equalto", "atlas") | list %}
-      {% if group %}
-        <div class="{{ 'trunk' if main else 'branches' }}">
-          {% for tree in group %}
-            <section class="allocation">
-              <header class="tree-head">
-                <h3>{% if tree.kind == 'rune' %}{{ t('runes') }} · {% endif %}{{ tree.mechanic[locale] if tree.mechanic is defined and tree.mechanic else t('atlas') }}</h3>
-                {% if tree.nodes %}<strong>{{ tree.spent }} / {{ tree.budget }}</strong>{% endif %}
-              </header>
-              {% if tree.activity is defined and tree.activity %}<p>{{ tree.activity[locale] }} · {{ tree.condition[locale] }}</p>{% endif %}
-              {% if tree.nodes %}
-                <ol>
-                  {% for node in tree.nodes %}
-                    <li><b>{{ loop.index }}</b><span>{{ node.label[locale] if node.label[locale] else '#' ~ node.id ~ ' · ' ~ t('pending_node') }}{% if node.rank > 1 %} × {{ node.rank }}{% endif %}</span></li>
-                  {% endfor %}
-                </ol>
-              {% else %}
-                <p class="quiet">{{ t('unknown' if tree.status == 'not_provided' else tree.status) }}</p>
-              {% endif %}
-              {{ tags(tree.tags) }}
-            </section>
-          {% endfor %}
-        </div>
-      {% endif %}
+    {% for kind in ['atlas', 'mechanic', 'rune'] %}
+      {% for tree in applicable | selectattr('kind', 'equalto', kind) %}
+        <section class="allocation {{ kind }}">
+          <header class="tree-head">
+            <h3>{{ tree.mechanic[locale] if tree.mechanic is defined and tree.mechanic else t('atlas') }}</h3>
+            {% if tree.nodes %}<strong>{{ tree.spent }} / {{ tree.budget }}</strong>{% endif %}
+          </header>
+          {% if tree.activity is defined and tree.activity %}<p>{{ tree.activity[locale] }} · {{ tree.condition[locale] }}</p>{% endif %}
+          {% if not tree.nodes %}
+            <p class="quiet">{{ t('unknown' if tree.status == 'not_provided' else tree.status) }}</p>
+          {% elif kind == 'rune' %}
+            <div class="rune-board" aria-label="{{ t('runes') }}">
+              {% for slot in tree.diagram.slots %}
+                <span class="{{ 'lit' if slot.selected else 'dim' }}">{{ label(slot) }}</span>
+              {% endfor %}
+            </div>
+          {% else %}
+            {{ chart(tree.diagram, kind) }}
+          {% endif %}
+          {{ tags(tree.tags) }}
+        </section>
+      {% endfor %}
     {% endfor %}
   </div>
 </section>

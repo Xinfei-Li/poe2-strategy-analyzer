@@ -12,6 +12,33 @@ def select_languages(value, languages):
     return value
 
 
+def atlas_diagram(graph, selections):
+    """Preserve registry geometry and assign matching map and legend numbers."""
+    nodes = [
+        {"id": node["id"], "selected": node["id"] in selections,
+         **{key: node[key] for key in ("x", "y", "major") if key in node},
+         "label": {lang: node["label"].get(lang, "") for lang in LANGUAGES}}
+        for node in graph["nodes"]
+    ]
+    if graph["kind"] == "rune":
+        return {"slots": nodes}
+
+    nodes.sort(key=lambda node: (node["y"], node["x"]))
+    legend = [node for node in nodes if node.get("major") or node["selected"]]
+    for number, node in enumerate(legend, 1):
+        node["number"] = number
+
+    x, y = graph["origin"]
+    nodes.append({"id": graph["start"], "x": x, "y": y, "selected": True, "start": True})
+    bounds = []
+    for axis in ("x", "y"):
+        coords = [node[axis] for node in nodes]
+        bounds.append((min(coords) - 135, max(coords) - min(coords) + 270))
+    (left, width), (top, height) = bounds
+    return {"points": nodes, "edges": graph["edges"], "legend": legend,
+            "viewBox": f"{left} {top} {width} {height}"}
+
+
 def public_strategy(data):
     """Build the rendering DTO. Source URLs and evidence are intentionally absent."""
     registry = registry_for(data)
@@ -46,6 +73,7 @@ def public_strategy(data):
             trees.append({
                 "kind": tree["kind"], "mechanic": graph["label"], "status": tree["status"],
                 "tags": tags(refs), "activity": tree.get("activity"), "condition": tree.get("condition"),
+                "diagram": atlas_diagram(graph, selections),
                 "spent": sum(item["rank"] for item in selections.values()), "budget": graph["budget"],
                 "nodes": [{"id": key, "label": labels.get(key), "rank": item["rank"]}
                           for key, item in selections.items()],

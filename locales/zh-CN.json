@@ -94,5 +94,5 @@
   "pending_node": "待核实",
   "runes": "符文面板",
   "subtree": "子树",
-  "allocation": "已选节点 · 顺序示意"
+  "allocation": "暖金为已选 · 灰色为未选"
 }

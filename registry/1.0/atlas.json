@@ -65,527 +65,857 @@
         {
           "id": "717",
           "label": {
-            "zh-TW": "草原精通"
+            "zh-TW": "草原精通",
+            "zh-CN": "草原专精"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -320,
+          "y": -4245,
+          "major": true,
+          "source": "https://poe2db.tw/cn/Grass_Mastery"
         },
         {
           "id": "1242",
           "label": {
-            "zh-TW": "裝備精良的對手"
+            "zh-TW": "裝備精良的對手",
+            "zh-CN": "精良对手"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 988,
+          "y": -894,
+          "major": true,
+          "source": "https://poe2db.tw/cn/Well-equipped_Opponents"
         },
         {
           "id": "1621",
           "label": {
-            "zh-TW": "億萬年的宰制"
+            "zh-TW": "億萬年的宰制",
+            "zh-CN": "万古统治"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 664,
+          "y": -1565,
+          "source": "https://poe2db.tw/cn/Eons_of_Domination"
         },
         {
           "id": "1963",
           "label": {
-            "zh-TW": "同道流亡者"
+            "zh-TW": "同道流亡者",
+            "zh-CN": "流亡同道"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 819,
+          "y": -686,
+          "source": "https://poe2db.tw/cn/Fellow_Outcasts"
         },
         {
           "id": "2427",
           "label": {
-            "zh-TW": "水域精通"
+            "zh-TW": "水域精通",
+            "zh-CN": "水域专精"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -655,
+          "y": -4245,
+          "major": true,
+          "source": "https://poe2db.tw/cn/Water_Mastery"
         },
         {
           "id": "5401",
           "label": {
-            "zh-TW": "森林精通"
+            "zh-TW": "森林精通",
+            "zh-CN": "森林专精"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 994,
+          "y": -4245,
+          "major": true,
+          "source": "https://poe2db.tw/cn/Forest_Mastery"
         },
         {
           "id": "8064",
           "label": {
-            "zh-TW": "衣著華麗"
+            "zh-TW": "衣著華麗",
+            "zh-CN": "身着华服"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 813,
+          "y": -1069,
+          "source": "https://poe2db.tw/cn/Dressed_in_Fineries"
         },
         {
           "id": "8652",
           "label": {
-            "zh-TW": "匠人準則"
+            "zh-TW": "匠人準則",
+            "zh-CN": "工匠信条"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -980,
+          "y": -898,
+          "major": true,
+          "source": "https://poe2db.tw/cn/Craftsmans_Creed"
         },
         {
           "id": "9153",
           "label": {
-            "zh-TW": "珍貴貯藏箱"
+            "zh-TW": "珍貴貯藏箱",
+            "zh-CN": "珍贵秘藏"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -815,
+          "y": -686,
+          "source": "https://poe2db.tw/cn/Treasured_Caches"
         },
         {
           "id": "9447",
           "label": {
-            "zh-TW": "德爾溫的追蹤"
+            "zh-TW": "德爾溫的追蹤",
+            "zh-CN": "德尔文的追踪"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -166,
+          "y": -931,
+          "source": "https://poe2db.tw/cn/Delwyns_Tracking"
         },
         {
           "id": "9735",
           "label": {
-            "zh-TW": "沼澤嫻熟"
+            "zh-TW": "沼澤嫻熟",
+            "zh-CN": "沼泽行家"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 490,
+          "y": -1953,
+          "source": "https://poe2db.tw/cn/Swamp_Adept"
         },
         {
           "id": "10745",
           "label": {
-            "zh-TW": "戒律的餘波"
+            "zh-TW": "戒律的餘波",
+            "zh-CN": "敕令余波"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 171,
+          "y": -931,
+          "source": "https://poe2db.tw/cn/Edicts_Aftermath"
         },
         {
           "id": "13897",
           "label": {
-            "zh-TW": "浩劫覺醒"
+            "zh-TW": "浩劫覺醒",
+            "zh-CN": "灾变之后"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 659,
+          "y": -3863,
+          "source": "https://poe2db.tw/cn/Cataclysms_Wake"
         },
         {
           "id": "14472",
           "label": {
-            "zh-TW": "傳說對決"
+            "zh-TW": "傳說對決",
+            "zh-CN": "传说对决"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -443,
+          "y": -2976,
+          "major": true,
+          "source": "https://poe2db.tw/cn/Fabled_Showdown"
         },
         {
           "id": "14747",
           "label": {
-            "zh-TW": "森林嫻熟"
+            "zh-TW": "森林嫻熟",
+            "zh-CN": "森林行家"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 825,
+          "y": -1953,
+          "source": "https://poe2db.tw/cn/Forest_Adept"
         },
         {
           "id": "16378",
           "label": {
-            "zh-TW": "當地名人"
+            "zh-TW": "當地名人",
+            "zh-CN": "著名乡愿"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 994,
+          "y": -5009,
+          "source": "https://poe2db.tw/cn/Famous_Locals"
         },
         {
           "id": "16758",
           "label": {
-            "zh-TW": "前途旅程"
+            "zh-TW": "前途旅程",
+            "zh-CN": "前方旅途"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 664,
+          "y": -2717,
+          "major": true,
+          "source": "https://poe2db.tw/cn/The_Journey_Ahead"
         },
         {
           "id": "16895",
           "label": {
-            "zh-TW": "水域嫻熟"
+            "zh-TW": "水域嫻熟",
+            "zh-CN": "水域行家"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -486,
+          "y": -1953,
+          "source": "https://poe2db.tw/cn/Water_Adept"
         },
         {
           "id": "17073",
           "label": {
-            "zh-TW": "激化能量"
+            "zh-TW": "激化能量",
+            "zh-CN": "强化能量"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 324,
+          "y": -5009,
+          "source": "https://poe2db.tw/cn/Intensifying_Energies"
         },
         {
           "id": "17096",
           "label": {
-            "zh-TW": "山地嫻熟"
+            "zh-TW": "山地嫻熟",
+            "zh-CN": "山地行家"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -821,
+          "y": -1953,
+          "source": "https://poe2db.tw/cn/Mountain_Adept"
         },
         {
           "id": "20023",
           "label": {
-            "zh-TW": "聚集群眾"
+            "zh-TW": "聚集群眾",
+            "zh-CN": "乌合之众"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -657,
+          "y": -5009,
+          "source": "https://poe2db.tw/cn/Gathered_Masses"
         },
         {
           "id": "20254",
           "label": {
-            "zh-TW": "符文之主"
+            "zh-TW": "符文之主",
+            "zh-CN": "符文之主"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 659,
+          "y": -5009,
+          "source": "https://poe2db.tw/cn/Lord_of_the_Runes"
         },
         {
           "id": "21512",
           "label": {
-            "zh-TW": "突變怪物"
+            "zh-TW": "突變怪物",
+            "zh-CN": "变异怪物"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 495,
+          "y": -2329,
+          "source": "https://poe2db.tw/cn/Mutating_Monsters"
         },
         {
           "id": "23554",
           "label": {
-            "zh-TW": "神性之力"
+            "zh-TW": "神性之力",
+            "zh-CN": "神圣之力"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 2,
+          "y": -5520,
+          "source": "https://poe2db.tw/cn/Divine_Power"
         },
         {
           "id": "23851",
           "label": {
-            "zh-TW": "億萬年的汙染"
+            "zh-TW": "億萬年的汙染",
+            "zh-CN": "万古污染"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -660,
+          "y": -1565,
+          "source": "https://poe2db.tw/cn/Eons_of_Contamination"
         },
         {
           "id": "25768",
           "label": {
-            "zh-TW": "非凡聯盟"
+            "zh-TW": "非凡聯盟",
+            "zh-CN": "罕见联盟"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 994,
+          "y": -3099,
+          "source": "https://poe2db.tw/cn/Uncommon_Alliances"
         },
         {
           "id": "26077",
           "label": {
-            "zh-TW": "瑟雷的遺產"
+            "zh-TW": "瑟雷的遺產",
+            "zh-CN": "瑟尔的遗产"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 575,
+          "y": -798,
+          "source": "https://poe2db.tw/cn/Serles_Legacy"
         },
         {
           "id": "26531",
           "label": {
-            "zh-TW": "聖潔樹液"
+            "zh-TW": "聖潔樹液",
+            "zh-CN": "神圣树液"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -153,
+          "y": -5179,
+          "major": true,
+          "source": "https://poe2db.tw/cn/Sacred_Sap"
         },
         {
           "id": "26988",
           "label": {
-            "zh-TW": "晶化模塊"
+            "zh-TW": "晶化模塊",
+            "zh-CN": "水晶纹样"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 169,
+          "y": -3344,
+          "major": true,
+          "source": "https://poe2db.tw/cn/Crystalline_Patterns"
         },
         {
           "id": "28472",
           "label": {
-            "zh-TW": "民生安樂"
+            "zh-TW": "民生安樂",
+            "zh-CN": "民间安宁"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 659,
+          "y": -4627,
+          "source": "https://poe2db.tw/cn/Civil_Contentment"
         },
         {
           "id": "29194",
           "label": {
-            "zh-TW": "聖祖之力"
+            "zh-TW": "聖祖之力",
+            "zh-CN": "长老之力"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 659,
+          "y": -5391,
+          "source": "https://poe2db.tw/cn/Patriarchs_Power"
         },
         {
           "id": "30270",
           "label": {
-            "zh-TW": "法里登的歷史"
+            "zh-TW": "法里登的歷史",
+            "zh-CN": "法里顿历史"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 6,
+          "y": -4368,
+          "major": true,
+          "source": "https://poe2db.tw/cn/History_of_the_Faridun"
         },
         {
           "id": "32649",
           "label": {
-            "zh-TW": "領主界域"
+            "zh-TW": "領主界域",
+            "zh-CN": "霸主领域"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 659,
+          "y": -3481,
+          "major": true,
+          "source": "https://poe2db.tw/cn/Overlords_Domain"
         },
         {
           "id": "33009",
           "label": {
-            "zh-TW": "先行者勢力"
+            "zh-TW": "先行者勢力",
+            "zh-CN": "先驱的影响"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 993,
+          "y": -4627,
+          "source": "https://poe2db.tw/cn/Precursor_Influence"
         },
         {
           "id": "33910",
           "label": {
-            "zh-TW": "先行者尖塔"
+            "zh-TW": "先行者尖塔",
+            "zh-CN": "先驱尖塔"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -989,
+          "y": -4627,
+          "source": "https://poe2db.tw/cn/Spires_of_the_Precursors"
         },
         {
           "id": "35272",
           "label": {
-            "zh-TW": "淨化的恩賜"
+            "zh-TW": "淨化的恩賜",
+            "zh-CN": "净土馈赠"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -989,
+          "y": -3863,
+          "major": true,
+          "source": "https://poe2db.tw/cn/Gift_of_the_Cleansed"
         },
         {
           "id": "35292",
           "label": {
-            "zh-TW": "晶化生長"
+            "zh-TW": "晶化生長",
+            "zh-CN": "蔓生晶体"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 169,
+          "y": -3099,
+          "source": "https://poe2db.tw/cn/Crystalline_Overgrowth"
         },
         {
           "id": "35678",
           "label": {
-            "zh-TW": "神聖祝福"
+            "zh-TW": "神聖祝福",
+            "zh-CN": "神圣祝福"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -393,
+          "y": -1008,
+          "major": true,
+          "source": "https://poe2db.tw/cn/Divined_Blessing"
         },
         {
           "id": "36527",
           "label": {
-            "zh-TW": "領主影響"
+            "zh-TW": "領主影響",
+            "zh-CN": "霸主影响"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -655,
+          "y": -3481,
+          "major": true,
+          "source": "https://poe2db.tw/cn/Overlords_Influence"
         },
         {
           "id": "38378",
           "label": {
-            "zh-TW": "靈觸戰利品"
+            "zh-TW": "靈觸戰利品",
+            "zh-CN": "灵触战利品"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -322,
+          "y": -5009,
+          "source": "https://poe2db.tw/cn/Spirit-Touched_Spoils"
         },
         {
           "id": "39067",
           "label": {
-            "zh-TW": "民間動亂"
+            "zh-TW": "民間動亂",
+            "zh-CN": "民间动荡"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -655,
+          "y": -4627,
+          "source": "https://poe2db.tw/cn/Civil_Turmoil"
         },
         {
           "id": "39487",
           "label": {
-            "zh-TW": "未見河流"
+            "zh-TW": "未見河流",
+            "zh-CN": "隐秘之流"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -338,
+          "y": -1468,
+          "major": true,
+          "source": "https://poe2db.tw/cn/Unseen_Rivers"
         },
         {
           "id": "39795",
           "label": {
-            "zh-TW": "山地精通"
+            "zh-TW": "山地精通",
+            "zh-CN": "山地专精"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -990,
+          "y": -4245,
+          "major": true,
+          "source": "https://poe2db.tw/cn/Mountain_Mastery"
         },
         {
           "id": "40290",
           "label": {
-            "zh-TW": "共生保險箱"
+            "zh-TW": "共生保險箱",
+            "zh-CN": "共生保险箱"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -990,
+          "y": -3099,
+          "source": "https://poe2db.tw/cn/Symbiotic_Strongboxes"
         },
         {
           "id": "41094",
           "label": {
-            "zh-TW": "好奇魂靈"
+            "zh-TW": "好奇魂靈",
+            "zh-CN": "好奇万灵"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -655,
+          "y": -3099,
+          "source": "https://poe2db.tw/cn/Curious_Spirits"
         },
         {
           "id": "43159",
           "label": {
-            "zh-TW": "散落的聖物"
+            "zh-TW": "散落的聖物",
+            "zh-CN": "散落遗物"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -571,
+          "y": -798,
+          "source": "https://poe2db.tw/cn/Scattered_Relics"
         },
         {
           "id": "45387",
           "label": {
-            "zh-TW": "敗滅晶格"
+            "zh-TW": "敗滅晶格",
+            "zh-CN": "腐化晶格"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 155,
+          "y": -5179,
+          "major": true,
+          "source": "https://poe2db.tw/cn/Corrupted_Lattices"
         },
         {
           "id": "45795",
           "label": {
-            "zh-TW": "隨風而行"
+            "zh-TW": "隨風而行",
+            "zh-CN": "随风而行"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -165,
+          "y": -3344,
+          "major": true,
+          "source": "https://poe2db.tw/cn/On_the_Wind"
         },
         {
           "id": "45829",
           "label": {
-            "zh-TW": "先行者的歷史"
+            "zh-TW": "先行者的歷史",
+            "zh-CN": "先驱历史"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 2,
+          "y": -4627,
+          "major": true,
+          "source": "https://poe2db.tw/cn/History_of_the_Precursors"
         },
         {
           "id": "46509",
           "label": {
-            "zh-TW": "億萬年的惡化"
+            "zh-TW": "億萬年的惡化",
+            "zh-CN": "万古激化"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 2,
+          "y": -1565,
+          "source": "https://poe2db.tw/cn/Eons_of_Escalation"
         },
         {
           "id": "47296",
           "label": {
-            "zh-TW": "魔幻之光"
+            "zh-TW": "魔幻之光",
+            "zh-CN": "德莱契之光"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -165,
+          "y": -1295,
+          "source": "https://poe2db.tw/cn/Light_of_the_Dra%C3%ADocht"
         },
         {
           "id": "47355",
           "label": {
-            "zh-TW": "充能符文"
+            "zh-TW": "充能符文",
+            "zh-CN": "充能符文"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 571,
+          "y": -1181,
+          "source": "https://poe2db.tw/cn/Energised_Runes"
         },
         {
           "id": "47897",
           "label": {
-            "zh-TW": "維里迪的犧牲"
+            "zh-TW": "維里迪的犧牲",
+            "zh-CN": "维里迪的牺牲"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -165,
+          "y": -3099,
+          "source": "https://poe2db.tw/cn/Viridis_Sacrifice"
         },
         {
           "id": "49430",
           "label": {
-            "zh-TW": "沼澤精通"
+            "zh-TW": "沼澤精通",
+            "zh-CN": "沼泽专精"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 659,
+          "y": -4245,
+          "major": true,
+          "source": "https://poe2db.tw/cn/Swamp_Mastery"
         },
         {
           "id": "50672",
           "label": {
-            "zh-TW": "宿敵的寶藏"
+            "zh-TW": "宿敵的寶藏",
+            "zh-CN": "敌手秘藏"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -992,
+          "y": -5009,
+          "source": "https://poe2db.tw/cn/Adversarys_Hoard"
         },
         {
           "id": "52081",
           "label": {
-            "zh-TW": "療癒大地"
+            "zh-TW": "療癒大地",
+            "zh-CN": "治愈大地"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -655,
+          "y": -3863,
+          "source": "https://poe2db.tw/cn/Healing_the_Land"
         },
         {
           "id": "52474",
           "label": {
-            "zh-TW": "人群演變"
+            "zh-TW": "人群演變",
+            "zh-CN": "演化蜂群"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -660,
+          "y": -2717,
+          "major": true,
+          "source": "https://poe2db.tw/cn/Evolving_Throngs"
         },
         {
           "id": "53033",
           "label": {
-            "zh-TW": "多維格點"
+            "zh-TW": "多維格點",
+            "zh-CN": "多维晶格"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 169,
+          "y": -1295,
+          "source": "https://poe2db.tw/cn/Multi-Dimensional_Lattice"
         },
         {
           "id": "53343",
           "label": {
-            "zh-TW": "不規則石塊"
+            "zh-TW": "不規則石塊",
+            "zh-CN": "奇形之石"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 659,
+          "y": -3099,
+          "source": "https://poe2db.tw/cn/Irregular_Stones"
         },
         {
           "id": "53605",
           "label": {
-            "zh-TW": "沙漠嫻熟"
+            "zh-TW": "沙漠嫻熟",
+            "zh-CN": "沙漠行家"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 155,
+          "y": -1953,
+          "source": "https://poe2db.tw/cn/Desert_Adept"
         },
         {
           "id": "54111",
           "label": {
-            "zh-TW": "沙漠精通"
+            "zh-TW": "沙漠精通",
+            "zh-CN": "沙漠专精"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 324,
+          "y": -4245,
+          "major": true,
+          "source": "https://poe2db.tw/cn/Desert_Mastery"
         },
         {
           "id": "54245",
           "label": {
-            "zh-TW": "艾茲麥的歷史"
+            "zh-TW": "艾茲麥的歷史",
+            "zh-CN": "艾兹麦历史"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -181,
+          "y": -4810,
+          "major": true,
+          "source": "https://poe2db.tw/cn/History_of_the_Ezomytes"
         },
         {
           "id": "54341",
           "label": {
-            "zh-TW": "石上之血"
+            "zh-TW": "石上之血",
+            "zh-CN": "石上鲜血"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 399,
+          "y": -1009,
+          "major": true,
+          "source": "https://poe2db.tw/cn/Blood_on_the_Stones"
         },
         {
           "id": "55675",
           "label": {
-            "zh-TW": "所選之道"
+            "zh-TW": "所選之道",
+            "zh-CN": "选中之路"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 2,
+          "y": -3633,
+          "major": true,
+          "source": "https://poe2db.tw/cn/The_Chosen_Path"
         },
         {
           "id": "56321",
           "label": {
-            "zh-TW": "季節賜福"
+            "zh-TW": "季節賜福",
+            "zh-CN": "季节祝福"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -567,
+          "y": -1181,
+          "source": "https://poe2db.tw/cn/Seasonal_Blessing"
         },
         {
           "id": "56668",
           "label": {
-            "zh-TW": "聖母之力"
+            "zh-TW": "聖母之力",
+            "zh-CN": "主母之力"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -658,
+          "y": -5391,
+          "source": "https://poe2db.tw/cn/Matriarchs_Power"
         },
         {
           "id": "58273",
           "label": {
-            "zh-TW": "卓越之境"
+            "zh-TW": "卓越之境",
+            "zh-CN": "卓越之境"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 2,
+          "y": -3863,
+          "source": "https://poe2db.tw/cn/Environment_of_the_Exceptional"
         },
         {
           "id": "58856",
           "label": {
-            "zh-TW": "吟遊匠人"
+            "zh-TW": "吟遊匠人",
+            "zh-CN": "巴迪亚工艺"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -808,
+          "y": -1069,
+          "source": "https://poe2db.tw/cn/Bardiyan_Craftsmanship"
         },
         {
           "id": "59620",
           "label": {
-            "zh-TW": "適應性生物學"
+            "zh-TW": "適應性生物學",
+            "zh-CN": "适应生物学"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -491,
+          "y": -2329,
+          "source": "https://poe2db.tw/cn/Adaptive_Biology"
         },
         {
           "id": "62587",
           "label": {
-            "zh-TW": "腐化之心"
+            "zh-TW": "腐化之心",
+            "zh-CN": "腐化之心"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 993,
+          "y": -3863,
+          "major": true,
+          "source": "https://poe2db.tw/cn/Heart_of_Corruption"
         },
         {
           "id": "62781",
           "label": {
-            "zh-TW": "草原嫻熟"
+            "zh-TW": "草原嫻熟",
+            "zh-CN": "草原行家"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -151,
+          "y": -1953,
+          "source": "https://poe2db.tw/cn/Grass_Adept"
         },
         {
           "id": "63810",
           "label": {
-            "zh-TW": "精髓探測"
+            "zh-TW": "精髓探測",
+            "zh-CN": "精华探源"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 342,
+          "y": -1468,
+          "major": true,
+          "source": "https://poe2db.tw/cn/Essence_Dowsing"
         },
         {
           "id": "64253",
           "label": {
-            "zh-TW": "傳說之戰"
+            "zh-TW": "傳說之戰",
+            "zh-CN": "传奇决斗"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 993,
+          "y": -3344,
+          "major": true,
+          "source": "https://poe2db.tw/cn/Legendary_Duels"
         },
         {
           "id": "64675",
           "label": {
-            "zh-TW": "瓦爾的歷史"
+            "zh-TW": "瓦爾的歷史",
+            "zh-CN": "瓦尔历史"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 186,
+          "y": -4810,
+          "major": true,
+          "source": "https://poe2db.tw/cn/History_of_the_Vaal"
         },
         {
           "id": "64838",
           "label": {
-            "zh-TW": "死敵崛起"
+            "zh-TW": "死敵崛起",
+            "zh-CN": "宿敌崛起"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 2,
+          "y": -2717,
+          "major": true,
+          "source": "https://poe2db.tw/cn/Nemesis_Rising"
         }
       ],
       "label": {
@@ -990,6 +1320,10 @@
           "9735",
           "21512"
         ]
+      ],
+      "origin": [
+        2,
+        -467
       ]
     },
     "purple": {
@@ -1003,7 +1337,9 @@
             "zh-CN": "孕育赠礼数量",
             "zh-TW": "胎贈數量"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -3144,
+          "y": -615
         },
         {
           "id": "2691",
@@ -1011,7 +1347,9 @@
             "zh-CN": "孕育赠礼数量",
             "zh-TW": "胎贈數量"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -3523,
+          "y": -1622
         },
         {
           "id": "4050",
@@ -1019,7 +1357,9 @@
             "zh-CN": "虫巢之血数量",
             "zh-TW": "巢裔之血數量"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -3433,
+          "y": -1127
         },
         {
           "id": "4871",
@@ -1027,7 +1367,10 @@
             "zh-CN": "繁育计划",
             "zh-TW": "育種計畫"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -3938,
+          "y": -724,
+          "major": true
         },
         {
           "id": "7110",
@@ -1035,7 +1378,9 @@
             "zh-CN": "反应蜂籽",
             "zh-TW": "反應性巢種"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -3632,
+          "y": -1452
         },
         {
           "id": "12042",
@@ -1043,7 +1388,9 @@
             "zh-CN": "孕育赠礼数量",
             "zh-TW": "胎贈數量"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -2942,
+          "y": -735
         },
         {
           "id": "12119",
@@ -1051,7 +1398,9 @@
             "zh-CN": "孕育赠礼数量",
             "zh-TW": "胎贈數量"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -2586,
+          "y": -892
         },
         {
           "id": "13553",
@@ -1059,7 +1408,9 @@
             "zh-CN": "虫巢之血数量",
             "zh-TW": "巢裔之血數量"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -2893,
+          "y": -1368
         },
         {
           "id": "16962",
@@ -1067,7 +1418,9 @@
             "zh-CN": "锁链研究",
             "zh-TW": "枷鎖研習"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -3111,
+          "y": -1428
         },
         {
           "id": "17695",
@@ -1075,7 +1428,9 @@
             "zh-CN": "虫巢之血数量",
             "zh-TW": "巢裔之血數量"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -3564,
+          "y": -1209
         },
         {
           "id": "18365",
@@ -1083,7 +1438,9 @@
             "zh-CN": "虫巢之血数量",
             "zh-TW": "巢裔之血數量"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -3891,
+          "y": -417
         },
         {
           "id": "21252",
@@ -1091,7 +1448,9 @@
             "zh-CN": "多样控制",
             "zh-TW": "多樣控制"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -2829,
+          "y": -527
         },
         {
           "id": "24392",
@@ -1099,7 +1458,9 @@
             "zh-CN": "孕育赠礼数量",
             "zh-TW": "胎贈數量"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -3793,
+          "y": -975
         },
         {
           "id": "24620",
@@ -1107,7 +1468,10 @@
             "zh-CN": "唯一目的",
             "zh-TW": "唯一使命"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -3454,
+          "y": -1854,
+          "major": true
         },
         {
           "id": "24869",
@@ -1115,7 +1479,9 @@
             "zh-CN": "挑衅虫群",
             "zh-TW": "激惹巢群"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -3362,
+          "y": -1434
         },
         {
           "id": "24877",
@@ -1123,7 +1489,9 @@
             "zh-CN": "虫巢之血数量",
             "zh-TW": "巢裔之血數量"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -4176,
+          "y": -1394
         },
         {
           "id": "25547",
@@ -1131,7 +1499,9 @@
             "zh-CN": "虫巢之血数量",
             "zh-TW": "巢裔之血數量"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -3129,
+          "y": -351
         },
         {
           "id": "28090",
@@ -1139,7 +1509,9 @@
             "zh-CN": "孕育赠礼数量",
             "zh-TW": "胎贈數量"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -3991,
+          "y": -944
         },
         {
           "id": "28372",
@@ -1147,7 +1519,9 @@
             "zh-CN": "孕育赠礼数量",
             "zh-TW": "胎贈數量"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -4148,
+          "y": -789
         },
         {
           "id": "29245",
@@ -1155,7 +1529,9 @@
             "zh-CN": "增长财富",
             "zh-TW": "增長財富"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -2597,
+          "y": -1200
         },
         {
           "id": "29987",
@@ -1163,7 +1539,9 @@
             "zh-CN": "孕育赠礼数量",
             "zh-TW": "胎贈數量"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -3558,
+          "y": -592
         },
         {
           "id": "36793",
@@ -1171,7 +1549,9 @@
             "zh-CN": "精华转移",
             "zh-TW": "精髓移轉"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -4257,
+          "y": -962
         },
         {
           "id": "48183",
@@ -1179,7 +1559,9 @@
             "zh-CN": "狂乱侵袭",
             "zh-TW": "瘋狂入侵"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -3175,
+          "y": -902
         },
         {
           "id": "52664",
@@ -1187,7 +1569,9 @@
             "zh-CN": "虫巢之血数量",
             "zh-TW": "巢裔之血數量"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -3914,
+          "y": -1459
         },
         {
           "id": "52868",
@@ -1195,7 +1579,9 @@
             "zh-CN": "血肉之花",
             "zh-TW": "血肉之花"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -2965,
+          "y": -1729
         },
         {
           "id": "53248",
@@ -1203,7 +1589,9 @@
             "zh-CN": "精致设计",
             "zh-TW": "精緻設計"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -2843,
+          "y": -973
         },
         {
           "id": "53394",
@@ -1211,7 +1599,9 @@
             "zh-CN": "风险时刻",
             "zh-TW": "風險時刻"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -4142,
+          "y": -1161
         },
         {
           "id": "56019",
@@ -1219,7 +1609,9 @@
             "zh-CN": "虫巢之血数量",
             "zh-TW": "巢裔之血數量"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -3223,
+          "y": -1181
         },
         {
           "id": "57514",
@@ -1227,7 +1619,10 @@
             "zh-CN": "塑造锁链",
             "zh-TW": "鎖鏈塑形"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -4076,
+          "y": -1626,
+          "major": true
         },
         {
           "id": "63540",
@@ -1235,7 +1630,9 @@
             "zh-CN": "肿胀虫巢",
             "zh-TW": "腫脹巢穴"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -3447,
+          "y": -878
         },
         {
           "id": "63809",
@@ -1243,7 +1640,9 @@
             "zh-CN": "现实创伤",
             "zh-TW": "現實之殤"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -3860,
+          "y": -1198
         },
         {
           "id": "63846",
@@ -1251,7 +1650,10 @@
             "zh-CN": "撕开裂隙",
             "zh-TW": "撕開裂口"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -3793,
+          "y": -1733,
+          "major": true
         }
       ],
       "label": {
@@ -1388,6 +1790,10 @@
           "63809",
           "52664"
         ]
+      ],
+      "origin": [
+        -3492,
+        -282
       ]
     },
     "blue": {
@@ -1401,7 +1807,10 @@
             "zh-CN": "战略优势",
             "zh-TW": "戰略優勢"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 3687,
+          "y": -2446,
+          "major": true
         },
         {
           "id": "379",
@@ -1409,7 +1818,10 @@
             "zh-CN": "耕耘海洋",
             "zh-TW": "海洋栽培"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 3701,
+          "y": -3848,
+          "major": true
         },
         {
           "id": "2098",
@@ -1417,7 +1829,9 @@
             "zh-CN": "获得动力",
             "zh-TW": "站穩腳跟"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 2681,
+          "y": -2504
         },
         {
           "id": "5892",
@@ -1425,7 +1839,9 @@
             "zh-CN": "日志几率",
             "zh-TW": "日誌機率"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 2519,
+          "y": -2723
         },
         {
           "id": "9360",
@@ -1433,7 +1849,9 @@
             "zh-CN": "日志几率",
             "zh-TW": "日誌機率"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 3235,
+          "y": -2927
         },
         {
           "id": "9419",
@@ -1441,7 +1859,9 @@
             "zh-CN": "日志几率",
             "zh-TW": "日誌機率"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 4229,
+          "y": -2466
         },
         {
           "id": "11295",
@@ -1449,7 +1869,9 @@
             "zh-CN": "任务继续",
             "zh-TW": "任務繼續"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 3060,
+          "y": -3408
         },
         {
           "id": "11918",
@@ -1457,7 +1879,9 @@
             "zh-CN": "播撒种子",
             "zh-TW": "播種"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 4315,
+          "y": -2725
         },
         {
           "id": "12090",
@@ -1465,7 +1889,10 @@
             "zh-CN": "领土扩张",
             "zh-TW": "領土擴張"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 3309,
+          "y": -2585,
+          "major": true
         },
         {
           "id": "16035",
@@ -1473,7 +1900,9 @@
             "zh-CN": "隐秘野心",
             "zh-TW": "深埋野心"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 3876,
+          "y": -3619
         },
         {
           "id": "17995",
@@ -1481,7 +1910,9 @@
             "zh-CN": "日志几率",
             "zh-TW": "日誌機率"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 2978,
+          "y": -2459
         },
         {
           "id": "18339",
@@ -1489,7 +1920,9 @@
             "zh-CN": "日志几率",
             "zh-TW": "日誌機率"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 3404,
+          "y": -3336
         },
         {
           "id": "18733",
@@ -1497,7 +1930,9 @@
             "zh-CN": "日志几率",
             "zh-TW": "日誌機率"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 3549,
+          "y": -2797
         },
         {
           "id": "22997",
@@ -1505,7 +1940,9 @@
             "zh-CN": "日志几率",
             "zh-TW": "日誌機率"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 3568,
+          "y": -4081
         },
         {
           "id": "33248",
@@ -1513,7 +1950,9 @@
             "zh-CN": "碰碰运气？",
             "zh-TW": "好手氣"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 2769,
+          "y": -3220
         },
         {
           "id": "37138",
@@ -1521,7 +1960,9 @@
             "zh-CN": "日志几率",
             "zh-TW": "日誌機率"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 3746,
+          "y": -2994
         },
         {
           "id": "41292",
@@ -1529,7 +1970,9 @@
             "zh-CN": "直面过往",
             "zh-TW": "直面過往"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 3995,
+          "y": -2581
         },
         {
           "id": "42673",
@@ -1537,7 +1980,10 @@
             "zh-CN": "孤注一掷",
             "zh-TW": "孤注一擲"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 3338,
+          "y": -3963,
+          "major": true
         },
         {
           "id": "45535",
@@ -1545,7 +1991,9 @@
             "zh-CN": "日志几率",
             "zh-TW": "日誌機率"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 3115,
+          "y": -3691
         },
         {
           "id": "51877",
@@ -1553,7 +2001,10 @@
             "zh-CN": "精算投资",
             "zh-TW": "精算投資"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 2799,
+          "y": -2821,
+          "major": true
         },
         {
           "id": "52933",
@@ -1561,7 +2012,10 @@
             "zh-CN": "稳步发展",
             "zh-TW": "穩定開發"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 3981,
+          "y": -3271,
+          "major": true
         },
         {
           "id": "53148",
@@ -1569,7 +2023,9 @@
             "zh-CN": "日志几率",
             "zh-TW": "日誌機率"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 3674,
+          "y": -3264
         },
         {
           "id": "62418",
@@ -1577,7 +2033,9 @@
             "zh-CN": "日志几率",
             "zh-TW": "日誌機率"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 3207,
+          "y": -3139
         },
         {
           "id": "63183",
@@ -1585,7 +2043,9 @@
             "zh-CN": "日志几率",
             "zh-TW": "日誌機率"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 4206,
+          "y": -3019
         }
       ],
       "label": {
@@ -1690,6 +2150,10 @@
           "9419",
           "41292"
         ]
+      ],
+      "origin": [
+        3477,
+        -3066
       ]
     },
     "grey": {
@@ -1703,7 +2167,9 @@
             "zh-CN": "恢宏之镜几率",
             "zh-TW": "宏偉之鏡機率"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -2646,
+          "y": -3403
         },
         {
           "id": "2311",
@@ -1711,7 +2177,9 @@
             "zh-CN": "来啊！面对我！",
             "zh-TW": "來吧！面對我！"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -3803,
+          "y": -3343
         },
         {
           "id": "2479",
@@ -1719,7 +2187,9 @@
             "zh-CN": "恢宏之镜几率",
             "zh-TW": "宏偉之鏡機率"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -3312,
+          "y": -3546
         },
         {
           "id": "10544",
@@ -1727,7 +2197,9 @@
             "zh-CN": "恢宏之镜几率",
             "zh-TW": "宏偉之鏡機率"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -2647,
+          "y": -3954
         },
         {
           "id": "10793",
@@ -1735,7 +2207,9 @@
             "zh-CN": "恢宏之镜几率",
             "zh-TW": "宏偉之鏡機率"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -3636,
+          "y": -3214
         },
         {
           "id": "11083",
@@ -1743,7 +2217,9 @@
             "zh-CN": "你真觉得你自由了？",
             "zh-TW": "你以為你自由了嗎？"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -2459,
+          "y": -3628
         },
         {
           "id": "15334",
@@ -1751,7 +2227,9 @@
             "zh-CN": "恢宏之镜几率",
             "zh-TW": "宏偉之鏡機率"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -3323,
+          "y": -3214
         },
         {
           "id": "16491",
@@ -1759,7 +2237,9 @@
             "zh-CN": "恢宏之镜几率",
             "zh-TW": "宏偉之鏡機率"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -2393,
+          "y": -3256
         },
         {
           "id": "17779",
@@ -1767,7 +2247,9 @@
             "zh-CN": "恢宏之镜几率",
             "zh-TW": "宏偉之鏡機率"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -2906,
+          "y": -2925
         },
         {
           "id": "21420",
@@ -1775,7 +2257,10 @@
             "zh-CN": "噩梦循环",
             "zh-TW": "夢魘重現"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -3479,
+          "y": -3338,
+          "major": true
         },
         {
           "id": "22753",
@@ -1783,7 +2268,9 @@
             "zh-CN": "恢宏之镜几率",
             "zh-TW": "宏偉之鏡機率"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -4052,
+          "y": -2925
         },
         {
           "id": "25235",
@@ -1791,7 +2278,9 @@
             "zh-CN": "我知道你儿时的恐惧……",
             "zh-TW": "我知道你童年的恐懼……"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -2747,
+          "y": -3679
         },
         {
           "id": "25571",
@@ -1799,7 +2288,9 @@
             "zh-CN": "你再也吓不倒我了！",
             "zh-TW": "你再也嚇不到我了！"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -3607,
+          "y": -3732
         },
         {
           "id": "35619",
@@ -1807,7 +2298,9 @@
             "zh-CN": "恢宏之镜几率",
             "zh-TW": "宏偉之鏡機率"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -4311,
+          "y": -3954
         },
         {
           "id": "35968",
@@ -1815,7 +2308,9 @@
             "zh-CN": "你确定你想这么做？",
             "zh-TW": "你確定要那樣做嗎？"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -3352,
+          "y": -3732
         },
         {
           "id": "36773",
@@ -1823,7 +2318,9 @@
             "zh-CN": "恢宏之镜几率",
             "zh-TW": "宏偉之鏡機率"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -4312,
+          "y": -3403
         },
         {
           "id": "39508",
@@ -1831,7 +2328,9 @@
             "zh-CN": "无处可藏……",
             "zh-TW": "無處可藏……"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -2827,
+          "y": -3141
         },
         {
           "id": "41113",
@@ -1839,7 +2338,9 @@
             "zh-CN": "滚出我的脑袋！",
             "zh-TW": "從我的頭裡滾出去！"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -4246,
+          "y": -2899
         },
         {
           "id": "41958",
@@ -1847,7 +2348,9 @@
             "zh-CN": "我现在看清了你的真面目！",
             "zh-TW": "我現在看清你的本性了！"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -4500,
+          "y": -3628
         },
         {
           "id": "43672",
@@ -1855,7 +2358,9 @@
             "zh-CN": "这关于我……还是你？",
             "zh-TW": "這是關於我……還是你？"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -2856,
+          "y": -4146
         },
         {
           "id": "45796",
@@ -1863,7 +2368,9 @@
             "zh-CN": "恢宏之镜几率",
             "zh-TW": "宏偉之鏡機率"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -4565,
+          "y": -3256
         },
         {
           "id": "47144",
@@ -1871,7 +2378,9 @@
             "zh-CN": "我不再是孤身一人！",
             "zh-TW": "我不再孤身一人！"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -4212,
+          "y": -3679
         },
         {
           "id": "52982",
@@ -1879,7 +2388,9 @@
             "zh-CN": "恢宏之镜几率",
             "zh-TW": "宏偉之鏡機率"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -3716,
+          "y": -3019
         },
         {
           "id": "55157",
@@ -1887,7 +2398,9 @@
             "zh-CN": "恢宏之镜几率",
             "zh-TW": "宏偉之鏡機率"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -4023,
+          "y": -2608
         },
         {
           "id": "55251",
@@ -1895,7 +2408,9 @@
             "zh-CN": "苏醒也无法逃离这梦魇。",
             "zh-TW": "你不能就這樣醒來。"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -3156,
+          "y": -3343
         },
         {
           "id": "55418",
@@ -1903,7 +2418,9 @@
             "zh-CN": "这些恶魔，全都是你自己的……",
             "zh-TW": "這些惡魔是你的了..."
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -2712,
+          "y": -2899
         },
         {
           "id": "56053",
@@ -1911,7 +2428,9 @@
             "zh-CN": "恢宏之镜几率",
             "zh-TW": "宏偉之鏡機率"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -3242,
+          "y": -3019
         },
         {
           "id": "58666",
@@ -1919,7 +2438,9 @@
             "zh-CN": "镜子……那些镜子！",
             "zh-TW": "鏡子……鏡子！"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -4131,
+          "y": -3141
         },
         {
           "id": "61491",
@@ -1927,7 +2448,9 @@
             "zh-CN": "恢宏之镜几率",
             "zh-TW": "宏偉之鏡機率"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -2935,
+          "y": -2608
         },
         {
           "id": "62042",
@@ -1935,7 +2458,9 @@
             "zh-CN": "你就这点本事吗？",
             "zh-TW": "這就是你的能耐嗎？！"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -4102,
+          "y": -4146
         },
         {
           "id": "62149",
@@ -1943,7 +2468,9 @@
             "zh-CN": "恢宏之镜几率",
             "zh-TW": "宏偉之鏡機率"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -3647,
+          "y": -3546
         }
       ],
       "label": {
@@ -2080,6 +2607,10 @@
           "62149",
           "25571"
         ]
+      ],
+      "origin": [
+        -3479,
+        -2594
       ]
     },
     "red": {
@@ -2093,7 +2624,9 @@
             "zh-CN": "贡品增加",
             "zh-TW": "增加貢禮"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -3198,
+          "y": -5244
         },
         {
           "id": "7074",
@@ -2101,7 +2634,9 @@
             "zh-CN": "贡品增加",
             "zh-TW": "增加貢禮"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -2737,
+          "y": -5412
         },
         {
           "id": "7610",
@@ -2109,7 +2644,9 @@
             "zh-CN": "贡品增加",
             "zh-TW": "增加貢禮"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -4277,
+          "y": -6216
         },
         {
           "id": "10989",
@@ -2117,7 +2654,9 @@
             "zh-CN": "贡品增加",
             "zh-TW": "增加貢禮"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -2640,
+          "y": -5671
         },
         {
           "id": "13672",
@@ -2125,7 +2664,9 @@
             "zh-CN": "贡品增加",
             "zh-TW": "增加貢禮"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -3664,
+          "y": -5389
         },
         {
           "id": "14783",
@@ -2133,7 +2674,9 @@
             "zh-CN": "贡品增加",
             "zh-TW": "增加貢禮"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -4155,
+          "y": -5721
         },
         {
           "id": "15208",
@@ -2141,7 +2684,9 @@
             "zh-CN": "耐心的奉献",
             "zh-TW": "耐心奉獻"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -3989,
+          "y": -5973
         },
         {
           "id": "17452",
@@ -2149,7 +2694,9 @@
             "zh-CN": "王权宽恕",
             "zh-TW": "皇家氣度"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -2882,
+          "y": -6069
         },
         {
           "id": "18492",
@@ -2157,7 +2704,9 @@
             "zh-CN": "贡品增加",
             "zh-TW": "增加貢禮"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -2863,
+          "y": -5811
         },
         {
           "id": "20223",
@@ -2165,7 +2714,10 @@
             "zh-CN": "活力献祭",
             "zh-TW": "重振活力的獻祭"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -3716,
+          "y": -6068,
+          "major": true
         },
         {
           "id": "21690",
@@ -2173,7 +2725,9 @@
             "zh-CN": "贡品增加",
             "zh-TW": "增加貢禮"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -3989,
+          "y": -5797
         },
         {
           "id": "26375",
@@ -2181,7 +2735,9 @@
             "zh-CN": "召来未见之物",
             "zh-TW": "喚出隱匿之物"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -3482,
+          "y": -5784
         },
         {
           "id": "26782",
@@ -2189,7 +2745,9 @@
             "zh-CN": "贡品增加",
             "zh-TW": "增加貢禮"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -2686,
+          "y": -5929
         },
         {
           "id": "27231",
@@ -2197,7 +2755,9 @@
             "zh-CN": "贡品增加",
             "zh-TW": "增加貢禮"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -4228,
+          "y": -5412
         },
         {
           "id": "27588",
@@ -2205,7 +2765,9 @@
             "zh-CN": "双界的间隙",
             "zh-TW": "介於兩界"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -4394,
+          "y": -5972
         },
         {
           "id": "31048",
@@ -2213,7 +2775,9 @@
             "zh-CN": "贡品增加",
             "zh-TW": "增加貢禮"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -3764,
+          "y": -5244
         },
         {
           "id": "31156",
@@ -2221,7 +2785,9 @@
             "zh-CN": "贡品增加",
             "zh-TW": "增加貢禮"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -3481,
+          "y": -5088
         },
         {
           "id": "33010",
@@ -2229,7 +2795,9 @@
             "zh-CN": "贡品增加",
             "zh-TW": "增加貢禮"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -3716,
+          "y": -5843
         },
         {
           "id": "33554",
@@ -2237,7 +2805,9 @@
             "zh-CN": "远古仇怨",
             "zh-TW": "遠古宿怨"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -3962,
+          "y": -6372
         },
         {
           "id": "37467",
@@ -2245,7 +2815,9 @@
             "zh-CN": "贡品增加",
             "zh-TW": "增加貢禮"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -3250,
+          "y": -5841
         },
         {
           "id": "39561",
@@ -2253,7 +2825,10 @@
             "zh-CN": "旅者之灾",
             "zh-TW": "旅者之禮"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -3247,
+          "y": -5610,
+          "major": true
         },
         {
           "id": "40563",
@@ -2261,7 +2836,9 @@
             "zh-CN": "贡品增加",
             "zh-TW": "增加貢禮"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -3077,
+          "y": -5780
         },
         {
           "id": "41045",
@@ -2269,7 +2846,9 @@
             "zh-CN": "暗影重生",
             "zh-TW": "生於影中"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -3482,
+          "y": -5284
         },
         {
           "id": "43314",
@@ -2277,7 +2856,9 @@
             "zh-CN": "贡品增加",
             "zh-TW": "增加貢禮"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -3482,
+          "y": -5536
         },
         {
           "id": "50796",
@@ -2285,7 +2866,9 @@
             "zh-CN": "皇家什一税",
             "zh-TW": "皇家什一稅"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -2996,
+          "y": -5533
         },
         {
           "id": "50899",
@@ -2293,7 +2876,9 @@
             "zh-CN": "慷慨奉献",
             "zh-TW": "慷慨奉獻"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -4491,
+          "y": -5528
         },
         {
           "id": "56566",
@@ -2301,7 +2886,9 @@
             "zh-CN": "贡品增加",
             "zh-TW": "增加貢禮"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -3300,
+          "y": -5389
         },
         {
           "id": "57558",
@@ -2309,7 +2896,9 @@
             "zh-CN": "迷雾之嗣",
             "zh-TW": "來自迷霧"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -3716,
+          "y": -5611
         },
         {
           "id": "58461",
@@ -2317,7 +2906,9 @@
             "zh-CN": "无名者时刻",
             "zh-TW": "無名時刻"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -2870,
+          "y": -6325
         },
         {
           "id": "58867",
@@ -2325,7 +2916,9 @@
             "zh-CN": "弥漫黑暗",
             "zh-TW": "散播黑暗"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -3250,
+          "y": -6066
         },
         {
           "id": "60870",
@@ -2333,7 +2926,9 @@
             "zh-CN": "暗影集会",
             "zh-TW": "幽影集結"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -2517,
+          "y": -5954
         },
         {
           "id": "62548",
@@ -2341,7 +2936,9 @@
             "zh-CN": "诱惑供奉",
             "zh-TW": "誘人提案"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -3966,
+          "y": -5533
         },
         {
           "id": "62860",
@@ -2349,7 +2946,9 @@
             "zh-CN": "神秘仪式",
             "zh-TW": "神祕儀式"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -3077,
+          "y": -5956
         },
         {
           "id": "62996",
@@ -2357,7 +2956,9 @@
             "zh-CN": "绵延吟唱",
             "zh-TW": "詠唱不絕"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -2495,
+          "y": -5528
         },
         {
           "id": "63372",
@@ -2365,7 +2966,9 @@
             "zh-CN": "贡品增加",
             "zh-TW": "增加貢禮"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -4328,
+          "y": -5671
         },
         {
           "id": "64959",
@@ -2373,7 +2976,9 @@
             "zh-CN": "祈祷与誓约",
             "zh-TW": "祈禱和誓約"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": -4209,
+          "y": -5972
         }
       ],
       "label": {
@@ -2526,6 +3131,10 @@
           "7610",
           "33554"
         ]
+      ],
+      "origin": [
+        -3481,
+        -4840
       ]
     },
     "green": {
@@ -2539,7 +3148,10 @@
             "zh-CN": "力量平衡",
             "zh-TW": "力量平衡"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 3489,
+          "y": -6026,
+          "major": true
         },
         {
           "id": "3240",
@@ -2547,7 +3159,9 @@
             "zh-CN": "深度几率",
             "zh-TW": "無盡深淵機率"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 3274,
+          "y": -4826
         },
         {
           "id": "3570",
@@ -2555,7 +3169,9 @@
             "zh-CN": "接近地表",
             "zh-TW": "接近地表"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 3252,
+          "y": -5240
         },
         {
           "id": "4357",
@@ -2563,7 +3179,9 @@
             "zh-CN": "亡灵阴影",
             "zh-TW": "不死之影"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 4333,
+          "y": -5907
         },
         {
           "id": "4414",
@@ -2571,7 +3189,9 @@
             "zh-CN": "深度几率",
             "zh-TW": "無盡深淵機率"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 3489,
+          "y": -5812
         },
         {
           "id": "6847",
@@ -2579,7 +3199,9 @@
             "zh-CN": "来自深渊",
             "zh-TW": "來自地底"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 3919,
+          "y": -4826
         },
         {
           "id": "13563",
@@ -2587,7 +3209,9 @@
             "zh-CN": "深度几率",
             "zh-TW": "無盡深淵機率"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 3824,
+          "y": -5477
         },
         {
           "id": "13784",
@@ -2595,7 +3219,9 @@
             "zh-CN": "深度几率",
             "zh-TW": "深淵機率"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 4169,
+          "y": -5860
         },
         {
           "id": "15399",
@@ -2603,7 +3229,9 @@
             "zh-CN": "深度几率",
             "zh-TW": "深淵機率"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 3154,
+          "y": -5477
         },
         {
           "id": "15444",
@@ -2611,7 +3239,9 @@
             "zh-CN": "深度几率",
             "zh-TW": "無盡深淵機率"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 2644,
+          "y": -5534
         },
         {
           "id": "25005",
@@ -2619,7 +3249,9 @@
             "zh-CN": "异样憎恶",
             "zh-TW": "詭譎嫌忌"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 3726,
+          "y": -5240
         },
         {
           "id": "25339",
@@ -2627,7 +3259,9 @@
             "zh-CN": "无尽战争",
             "zh-TW": "無盡戰爭"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 3962,
+          "y": -6068
         },
         {
           "id": "25524",
@@ -2635,7 +3269,10 @@
             "zh-CN": "污秽宝藏",
             "zh-TW": "卑劣珍寶"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 3489,
+          "y": -5477,
+          "major": true
         },
         {
           "id": "26230",
@@ -2643,7 +3280,9 @@
             "zh-CN": "深度几率",
             "zh-TW": "無盡深淵機率"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 2851,
+          "y": -5034
         },
         {
           "id": "26306",
@@ -2651,7 +3290,9 @@
             "zh-CN": "黑暗血脉",
             "zh-TW": "暗血血統"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 3093,
+          "y": -6068
         },
         {
           "id": "28712",
@@ -2659,7 +3300,9 @@
             "zh-CN": "惊扰虫群",
             "zh-TW": "攪動蟲群"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 4169,
+          "y": -5658
         },
         {
           "id": "34344",
@@ -2667,7 +3310,9 @@
             "zh-CN": "深度几率",
             "zh-TW": "深淵機率"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 2854,
+          "y": -5827
         },
         {
           "id": "35469",
@@ -2675,7 +3320,10 @@
             "zh-CN": "深坑主宰",
             "zh-TW": "坑洞之主"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 2644,
+          "y": -5241,
+          "major": true
         },
         {
           "id": "35886",
@@ -2683,7 +3331,9 @@
             "zh-CN": "深度几率",
             "zh-TW": "無盡深淵機率"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 4126,
+          "y": -5034
         },
         {
           "id": "39054",
@@ -2691,7 +3341,9 @@
             "zh-CN": "深度几率",
             "zh-TW": "深淵機率"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 4169,
+          "y": -5405
         },
         {
           "id": "41515",
@@ -2699,7 +3351,9 @@
             "zh-CN": "腐烂骸骨",
             "zh-TW": "腐敗枯骨"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 3726,
+          "y": -5714
         },
         {
           "id": "43434",
@@ -2707,7 +3361,9 @@
             "zh-CN": "不洁影响",
             "zh-TW": "邪穢影響"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 3138,
+          "y": -6322
         },
         {
           "id": "43912",
@@ -2715,7 +3371,9 @@
             "zh-CN": "源之祝福",
             "zh-TW": "根源祝福"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 3919,
+          "y": -6322
         },
         {
           "id": "46056",
@@ -2723,7 +3381,9 @@
             "zh-CN": "蔓生裂隙",
             "zh-TW": "蔓延裂縫"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 2644,
+          "y": -5827
         },
         {
           "id": "48255",
@@ -2731,7 +3391,9 @@
             "zh-CN": "恐怖遗物",
             "zh-TW": "慘白遺物"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 3057,
+          "y": -4828
         },
         {
           "id": "49887",
@@ -2739,7 +3401,9 @@
             "zh-CN": "深度几率",
             "zh-TW": "深淵機率"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 3604,
+          "y": -5592
         },
         {
           "id": "53378",
@@ -2747,7 +3411,9 @@
             "zh-CN": "深度几率",
             "zh-TW": "深淵機率"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 3373,
+          "y": -6322
         },
         {
           "id": "53609",
@@ -2755,7 +3421,9 @@
             "zh-CN": "幽暗深处",
             "zh-TW": "黑暗深淵"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 4333,
+          "y": -5241
         },
         {
           "id": "57107",
@@ -2763,7 +3431,9 @@
             "zh-CN": "深度几率",
             "zh-TW": "無盡深淵機率"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 3704,
+          "y": -4826
         },
         {
           "id": "59654",
@@ -2771,7 +3441,9 @@
             "zh-CN": "深度几率",
             "zh-TW": "無盡深淵機率"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 3489,
+          "y": -5142
         },
         {
           "id": "59726",
@@ -2779,7 +3451,9 @@
             "zh-CN": "深度几率",
             "zh-TW": "無盡深淵機率"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 4333,
+          "y": -5534
         },
         {
           "id": "59874",
@@ -2787,7 +3461,9 @@
             "zh-CN": "邪恶武装",
             "zh-TW": "邪惡軍備"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 3608,
+          "y": -6322
         },
         {
           "id": "62471",
@@ -2795,7 +3471,9 @@
             "zh-CN": "深度几率",
             "zh-TW": "深淵機率"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 4126,
+          "y": -6114
         },
         {
           "id": "62943",
@@ -2803,7 +3481,9 @@
             "zh-CN": "深度几率",
             "zh-TW": "深淵機率"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 2851,
+          "y": -6034
         },
         {
           "id": "64878",
@@ -2811,7 +3491,9 @@
             "zh-CN": "深渊之怒",
             "zh-TW": "深淵之怒"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 3252,
+          "y": -5714
         }
       ],
       "label": {
@@ -2960,6 +3642,10 @@
           "6847",
           "35886"
         ]
+      ],
+      "origin": [
+        3489,
+        -4826
       ]
     },
     "triangle": {
@@ -2973,7 +3659,9 @@
             "zh-CN": "失落筑师",
             "zh-TW": "失落的建築師"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 4063,
+          "y": -1207
         },
         {
           "id": "2270",
@@ -2981,7 +3669,9 @@
             "zh-CN": "夏波卡多的阴谋",
             "zh-TW": "賽匹卡托的機謀"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 3343,
+          "y": -1701
         },
         {
           "id": "6151",
@@ -2989,7 +3679,10 @@
             "zh-CN": "阿兹里资产",
             "zh-TW": "阿茲里的資產"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 3850,
+          "y": -1471,
+          "major": true
         },
         {
           "id": "9471",
@@ -2997,7 +3690,9 @@
             "zh-CN": "超凡进展",
             "zh-TW": "超凡進展"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 3089,
+          "y": -1471
         },
         {
           "id": "9667",
@@ -3005,7 +3700,9 @@
             "zh-CN": "瓦解减缓",
             "zh-TW": "減少不穩定狀態"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 3069,
+          "y": -966
         },
         {
           "id": "13222",
@@ -3013,7 +3710,9 @@
             "zh-CN": "帝国财富",
             "zh-TW": "帝國財富"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 3628,
+          "y": -1700
         },
         {
           "id": "14166",
@@ -3021,7 +3720,9 @@
             "zh-CN": "瓦解减缓",
             "zh-TW": "減少不穩定狀態"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 3922,
+          "y": -963
         },
         {
           "id": "14731",
@@ -3029,7 +3730,9 @@
             "zh-CN": "力量中继",
             "zh-TW": "電力中繼器"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 2827,
+          "y": -966
         },
         {
           "id": "16211",
@@ -3037,7 +3740,9 @@
             "zh-CN": "女王祭品",
             "zh-TW": "獻給女王的祭品"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 4265,
+          "y": -214
         },
         {
           "id": "16576",
@@ -3045,7 +3750,9 @@
             "zh-CN": "瓦解减缓",
             "zh-TW": "減少不穩定狀態"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 3628,
+          "y": -1471
         },
         {
           "id": "18154",
@@ -3053,7 +3760,9 @@
             "zh-CN": "军事增援",
             "zh-TW": "軍事增援"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 4001,
+          "y": -690
         },
         {
           "id": "18741",
@@ -3061,7 +3770,9 @@
             "zh-CN": "瓦解减缓",
             "zh-TW": "減少不穩定狀態"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 3343,
+          "y": -963
         },
         {
           "id": "20160",
@@ -3069,7 +3780,9 @@
             "zh-CN": "巡逻军团",
             "zh-TW": "巡邏軍團"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 4429,
+          "y": -464
         },
         {
           "id": "20479",
@@ -3077,7 +3790,9 @@
             "zh-CN": "忠诚门卫",
             "zh-TW": "忠誠大門守衛"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 4141,
+          "y": -963
         },
         {
           "id": "20973",
@@ -3085,7 +3800,9 @@
             "zh-CN": "血祭法衣",
             "zh-TW": "血儀法衣"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 3628,
+          "y": -1207
         },
         {
           "id": "24536",
@@ -3093,7 +3810,9 @@
             "zh-CN": "瓦解减缓",
             "zh-TW": "減少不穩定狀態"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 3837,
+          "y": -214
         },
         {
           "id": "28832",
@@ -3101,7 +3820,9 @@
             "zh-CN": "瓦解减缓",
             "zh-TW": "減少不穩定狀態"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 3343,
+          "y": -464
         },
         {
           "id": "29154",
@@ -3109,7 +3830,9 @@
             "zh-CN": "瓦解减缓",
             "zh-TW": "減少不穩定狀態"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 3635,
+          "y": -464
         },
         {
           "id": "32210",
@@ -3117,7 +3840,9 @@
             "zh-CN": "远古秘密",
             "zh-TW": "先行者的秘密"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 3084,
+          "y": -461
         },
         {
           "id": "40651",
@@ -3125,7 +3850,9 @@
             "zh-CN": "受护宝藏",
             "zh-TW": "受保護的寶藏"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 2752,
+          "y": -211
         },
         {
           "id": "46849",
@@ -3133,7 +3860,9 @@
             "zh-CN": "瓦解减缓",
             "zh-TW": "減少不穩定狀態"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 3628,
+          "y": -963
         },
         {
           "id": "48293",
@@ -3141,7 +3870,9 @@
             "zh-CN": "王权特权",
             "zh-TW": "皇家特權"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 2673,
+          "y": -690
         },
         {
           "id": "50279",
@@ -3149,7 +3880,9 @@
             "zh-CN": "瓦解减缓",
             "zh-TW": "減少不穩定狀態"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 2816,
+          "y": -461
         },
         {
           "id": "50623",
@@ -3157,7 +3890,9 @@
             "zh-CN": "窃取权威",
             "zh-TW": "竊取的權威"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 3765,
+          "y": -690
         },
         {
           "id": "56570",
@@ -3165,7 +3900,9 @@
             "zh-CN": "瓦解减缓",
             "zh-TW": "減少不穩定狀態"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 4121,
+          "y": -464
         },
         {
           "id": "56804",
@@ -3173,7 +3910,9 @@
             "zh-CN": "扩展设计",
             "zh-TW": "擴充設計"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 2548,
+          "y": -461
         },
         {
           "id": "57157",
@@ -3181,7 +3920,9 @@
             "zh-CN": "瓦解减缓",
             "zh-TW": "減少不穩定狀態"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 3850,
+          "y": -1207
         },
         {
           "id": "57669",
@@ -3189,7 +3930,9 @@
             "zh-CN": "瓦解减缓",
             "zh-TW": "減少不穩定狀態"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 4296,
+          "y": -690
         },
         {
           "id": "59707",
@@ -3197,7 +3940,9 @@
             "zh-CN": "瓦解减缓",
             "zh-TW": "減少不穩定狀態"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 2404,
+          "y": -211
         },
         {
           "id": "60900",
@@ -3205,7 +3950,9 @@
             "zh-CN": "瓦解减缓",
             "zh-TW": "減少不穩定狀態"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 4573,
+          "y": -214
         },
         {
           "id": "62081",
@@ -3213,7 +3960,9 @@
             "zh-CN": "瓦解减缓",
             "zh-TW": "減少不穩定狀態"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 2941,
+          "y": -690
         },
         {
           "id": "62361",
@@ -3221,7 +3970,9 @@
             "zh-CN": "瓦解减缓",
             "zh-TW": "減少不穩定狀態"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 3140,
+          "y": -211
         },
         {
           "id": "62606",
@@ -3229,7 +3980,9 @@
             "zh-CN": "高效动脉",
             "zh-TW": "高效動脈"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 3343,
+          "y": -1207
         },
         {
           "id": "63159",
@@ -3237,7 +3990,9 @@
             "zh-CN": "训练与准备",
             "zh-TW": "訓練和準備"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 3343,
+          "y": -692
         },
         {
           "id": "64039",
@@ -3245,7 +4000,9 @@
             "zh-CN": "瓦解减缓",
             "zh-TW": "減少不穩定狀態"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 3343,
+          "y": -1471
         },
         {
           "id": "65378",
@@ -3253,7 +4010,9 @@
             "zh-CN": "瓦解减缓",
             "zh-TW": "減少不穩定狀態"
           },
-          "maxRank": 1
+          "maxRank": 1,
+          "x": 3089,
+          "y": -1207
         }
       ],
       "label": {
@@ -3410,6 +4169,10 @@
           "9667",
           "14731"
         ]
+      ],
+      "origin": [
+        3489,
+        -211
       ]
     },
     "jado": {

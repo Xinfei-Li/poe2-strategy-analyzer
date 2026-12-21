@@ -61,12 +61,47 @@ class AtlasTests(unittest.TestCase):
             validate(self.data)
 
     def test_selection_and_translation(self):
+        self.data.pop("demoRealms")
         self.data.update(demo=False, projectTranslation=True)
         html = self.html()
-        for term in ("项目译文", "缝合血肉", "#10745", "待核实", "8 / 75"):
+        for term in ("项目译文", "缝合血肉", "敕令余波", "万古激化", "8 / 75"):
             self.assertIn(term, html)
-        self.assertNotIn("陈年腐化", html)
+        self.assertIn('<span class="dim">陈年腐化</span>', html)
+        self.assertIn('<span class="lit">缝合血肉</span>', html)
         self.assertIn("血肉縫補", self.html("zh-TW"))
+
+    def test_demo_realms_and_date(self):
+        for locale, realm in (("zh-CN", "国服"), ("zh-TW", "台服")):
+            html = self.html(locale)
+            self.assertIn(f"<strong>{realm}</strong>", html)
+            self.assertIn("2026/12/21", html)
+        self.data["demo"] = False
+        with self.assertRaisesRegex(ContractError, "synthetic_only"):
+            validate(self.data)
+        self.data.pop("demoRealms")
+        self.assertIn("<strong>陸服</strong>", self.html("zh-TW"))
+
+    def test_geometry_and_legend(self):
+        dto = public_strategy(validate(self.data))
+        self.assertNotIn("poe2db.tw", str(dto))
+        graph = dto["trees"][0]["diagram"]
+        self.assertEqual(len(graph["points"]), 76)
+        self.assertEqual(len(graph["edges"]), 99)
+        self.assertEqual(len({(n["x"], n["y"]) for n in graph["points"]}), 76)
+        self.assertEqual(len([n for n in graph["legend"] if n.get("major")]), 30)
+        for node in graph["points"][:-1]:
+            for locale in ("zh-CN", "zh-TW"):
+                self.assertRegex(node["label"][locale], "[一-鿿]")
+            if node["selected"]:
+                self.assertIn(node, graph["legend"])
+        for tree in dto["trees"][2:]:
+            slots = tree["diagram"]["slots"]
+            self.assertEqual(len(slots), 12)
+            self.assertEqual(sum(slot["selected"] for slot in slots), tree["spent"])
+        html = self.html()
+        self.assertEqual(html.count('class="atlas-map"'), 2)
+        self.assertEqual(html.count('class="rune-board"'), 2)
+        self.assertIn('class="atlas-dot lit"', html)
 
     def test_missing_and_inapplicable(self):
         self.trees.clear()

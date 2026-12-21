@@ -2,7 +2,7 @@
 
 1. 核对客户端版本、赛季、服别和点数界面。保留原包，新增 registry/游戏版本/包名.json，在 registry/index.json 增加唯一 game、相对 file、demoOnly 和服别译名。区分游戏 patch 与数据修订 registryVersion。只有确认规则一致的服别才共用数据。
 2. 在包里填写 display、masters、masterLimit、tabletIds、mechanics 与 trees。每棵树单独记录 kind、mechanicId、budget、label 和 nodes。每个节点核对 id、maxRank、简繁 label。结构变动才调整 specs/strategy.schema.json、analyzer/contract.py 和 analyzer/public.py。模板入口为 templates/atlas.html，辞条在 locales/，英文暂缓。
-3. 按主树上下区域共同节点拼接位置，逐一核对子树入口、面板行列和悬浮提示。截图分配不代表攻略。比对 [简中大师](https://poe2db.tw/cn/Atlas_Masters) 与 [繁中大师](https://poe2db.tw/tw/Atlas_Masters) 的图标标识及名称，检查再分发许可，仅记录必要事实。图标标识为本项目引用键。从[简中树](https://poe2db.tw/data/atlas-skill-tree/1.0/data_cn.json)及[繁中树](https://poe2db.tw/data/atlas-skill-tree/1.0/data_tw.json)按 skill 对齐。以 root.out 各起点为 start，按 connections 分连通分量并记录 edges，去掉免费起点和 AtlasUnique 特殊点后比对预算。缺少某语言时省略对应 label 键，图上保留 ID。勿把旧版演示树套入新包。
+3. 按主树上下区域共同节点拼接位置，逐一核对子树入口、面板行列和悬浮提示。截图分配不代表攻略。比对 [简中大师](https://poe2db.tw/cn/Atlas_Masters) 与 [繁中大师](https://poe2db.tw/tw/Atlas_Masters) 的图标标识及名称，检查再分发许可，仅记录必要事实。图标标识为本项目引用键。从[简中树](https://poe2db.tw/data/atlas-skill-tree/1.0/data_cn.json)及[繁中树](https://poe2db.tw/data/atlas-skill-tree/1.0/data_tw.json)按 skill 对齐。以 root.out 各起点为 start，按 connections 分连通分量并记录 edges，去掉免费起点和 AtlasUnique 特殊点后比对预算。用组中心、orbitRadii 和 orbitIndex 计算节点 x、y，免费起点坐标写入 origin，isKeystone 节点加 major=true。坐标中的角度从正上方顺时针起算。符文节点按三列四行的阅读顺序写入。简中树若返回英文名，查对应国服详情页，用 ID 和 PassiveSkillsHash 双重核对后登记中文名与 source。仍缺某语言时省略对应 label 键，图上保留 ID。勿把旧版演示树套入新包。
 4. 用新包更新 fixtures/atlas.json 和 tests/test_atlas.py。将新增资源登记进 PUBLIC_FILES.json、MANIFEST.in 和 pyproject.toml 的包数据。保留 0.x 样本回归。
 5. 运行以下命令，再从安装后的环境复跑。核对两张图的节点、未知状态、项目译文、长文本和水印，检查清单中的网络请求为零。
 

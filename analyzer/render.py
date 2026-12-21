@@ -103,8 +103,8 @@ MEASURE = r"""
   const right = box(by('.watermark-author'));
   const baselines = [...document.querySelectorAll('.watermark .baseline')].map(node => box(node).bottom);
   const content = [...document.querySelectorAll('.hero *, main *, .output-meta *')];
-  const nodes = [...document.querySelectorAll('.graph .node')];
-  const digits = [...document.querySelectorAll('.graph text')].map(node =>
+  const nodes = [...document.querySelectorAll('.graph .node, .atlas-dot')];
+  const digits = [...document.querySelectorAll('.graph text, .atlas-map text')].map(node =>
     parseFloat(getComputedStyle(node).fontSize) * node.getScreenCTM().a
   );
   const within = (rect, outer) => rect.left >= outer.left - 1 && rect.right <= outer.right + 1 &&

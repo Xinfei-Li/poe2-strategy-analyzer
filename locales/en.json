@@ -94,5 +94,5 @@
   "pending_node": "Unverified",
   "runes": "Runes",
   "subtree": "Subtree",
-  "allocation": "Selected nodes in input order"
+  "allocation": "Gold indicates allocated nodes"
 }

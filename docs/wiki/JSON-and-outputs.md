@@ -2,7 +2,7 @@
 
 运行 `python -m analyzer example --name atlas --out mine.json` 获取 1.0 合成样例。输入契约用 1.1.0，标题及每条事实的 text 都填 zh-CN、zh-TW。英文暂缓。旧契约 1.0.0 可迁移。示例保留 demo=true，真实样本使用项目译文时设顶层 projectTranslation=true，图上会标明译文来源。
 
-game 与 registry/index.json 精确匹配。1.0 的 league 暂用 unconfirmed，realm 为 CN 或 TW，registryVersion 为 atlas-1。服别与图片语言独立。
+game 与 registry/index.json 精确匹配。1.0 的 league 暂用 unconfirmed，realm 为 CN 或 TW，registryVersion 为 atlas-1。真实样本的服别与图片语言独立。合成示例通过顶层 demoRealms 指定 zh-CN 用 CN、zh-TW 用 TW。只有 demo=true 且两个服别共用同一规则包时才可使用。generatedAt 是示例中明确填写的日期。
 
 ## 天赋输入
 
@@ -13,7 +13,7 @@ modules.trees 数组的一项如下。f2 必须在 facts 中存在。
 ```
 
 - 主树用 atlas。子树用 mechanic，treeId 可选 purple、blue、grey、red、green、triangle。符文用 rune，可选 doryani、hilda、jado。后两类的 mechanicId 与 treeId 相同，并在顶层 mechanics 中声明。
-- 主树和子树用 registry/1.0/atlas.json 内的数字字符串，须从起点连通，起点本身不填。缺少译名时显示编号和待核实。符文用包中列出的标识，例如 DoryaniKeystone1。只列已选项，每项 rank 为 1。当前顺序示意不代表实际连通路径。
+- 主树和子树用 registry/1.0/atlas.json 内的数字字符串，须从起点连通，起点本身不填。缺少译名时显示编号和待核实。符文用包中列出的标识，例如 DoryaniKeystone1。只列已选项，每项 rank 为 1。图中显示对应树的完整结构，已选路径为暖金色。图例编号按位置排列，仅用于读图。
 - 同一棵树的多套方案分项填写，id 唯一，各填简繁对象 activity 和 condition 说明活动与条件。
 - 适用但缺资料用 not_provided，明确不适用用 not_applicable。两者 treeId 和 version 填 null，selections 填 []。刷图省略主树时显示未知。无天赋玩法无需声明天赋，显式不适用时不占版面。
 - 1.0 大师符文通过 rune 填写，旧大师选择模块设 not_applicable。已登记的裂隙石板可用 tablets.status=provided 和 tabletIds=["BreachAugment"]。未核实的碑牌用 tablets.factIds 描述已知事实，暂不填 tabletIds。

@@ -202,16 +202,25 @@ ol.facts li::marker { color: var(--gold); font-weight: 700; }
 .lesson-table th {color:#ead6af}
 .lesson-table td:last-child {text-align:right; font-size:.86em}
 
-.allocations { display: flex; align-items: flex-start; gap: 20px; }
-.allocations > div { flex: 1; min-width: 0; }
-.allocations .branches { flex-grow: 1.35; }
-.allocation { background: #171714; padding: 20px; border: 1px solid #514836; font-size: 23px; }
-.allocation + .allocation { margin-top: 16px; }
+.allocations { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.allocation { grid-column: 1 / -1; background: #171714; padding: 16px; border: 1px solid #514836; font-size: 23px; }
 .allocation strong { color: #dfc287; white-space: nowrap; }
-.allocation ol { list-style: none; margin: 0; padding: 0; }
-.allocation li { display: flex; align-items: center; gap: 14px; padding: 7px 0; }
-.allocation b { flex: 0 0 38px; text-align: center; line-height: 38px; color: #e4c688;
-  border: 1px solid #a28a58; border-radius: 50%; background: #29241c; }
-.trunk li { position: relative; padding: 12px 0; }
-.trunk li + li::before { content: ""; position: absolute; left: 19px; top: -12px;
-  height: 24px; border-left: 2px solid #a28a58; }
+.atlas-chart { display: grid; grid-template-columns: 60% minmax(0, 1fr); gap: 18px; align-items: start; }
+.atlas-map { display: block; width: 100%; background: #11120f; border: 1px solid #39392e; }
+.atlas-map line { stroke: #555651; stroke-width: 14; }
+.atlas-map line.lit { stroke: #efbf66; stroke-width: 24; }
+.atlas-dot circle { fill: #282925; stroke: #787970; stroke-width: 10; }
+.atlas-dot text { font: bold 104px "Segoe UI", sans-serif; fill: #c5c5bd; }
+.atlas-dot.lit circle { fill: #efc57b; stroke: #ffe4a8; }
+.atlas-dot.lit text, .atlas-dot path { fill: #241a09; }
+.node-key { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 22px; }
+.node-key li { display: flex; gap: 12px; align-items: center; color: #aaa99f; }
+.node-key b { flex: 0 0 36px; font: bold 21px/32px "Segoe UI", sans-serif;
+  background: #31322e; border-radius: 4px; text-align: center; }
+.node-key li.lit { color: #f5d496; font-weight: bold; }
+.node-key .lit b { background: #efc57b; color: #241a09; }
+.allocation.rune { grid-column: auto; }
+.rune-board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 8px; }
+.rune-board span { display: grid; place-items: center; text-align: center; min-height: 74px;
+  padding: 4px 2px; font-size: 20px; text-wrap: balance; background: #232420; color: #a7a79e; border: 1px solid #484944; }
+.rune-board span.lit { color: #ffe1a4; background: #45331b; border: 2px solid #e3b769; font-weight: bold; }

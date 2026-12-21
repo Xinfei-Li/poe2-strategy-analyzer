@@ -508,6 +508,9 @@
     },
     "projectTranslation": {
       "type": "boolean"
+    },
+    "demoRealms": {
+      "$ref": "#/$defs/localized"
     }
   },
   "required": [

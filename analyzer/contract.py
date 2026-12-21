@@ -84,14 +84,27 @@ LEGACY_VALIDATOR = StrategyValidator(
 )
 
 
-def registry_for(data):
+def registry_entry(game, demo):
     for entry in read_json(ROOT / "registry/index.json"):
-        if entry["game"] == data["game"] and (data["demo"] or not entry["demoOnly"]):
-            registry = read_json(ROOT / "registry" / entry["file"])
-            if "realmLabel" in entry:
-                registry["display"]["realm"] = entry["realmLabel"]
-            return registry
+        if entry["game"] == game and (demo or not entry["demoOnly"]):
+            return entry
     raise ContractError("game: registry_unavailable")
+
+
+def registry_for(data):
+    entry = registry_entry(data["game"], data["demo"])
+    registry = read_json(ROOT / "registry" / entry["file"])
+    if "realmLabel" in entry:
+        registry["display"]["realm"] = entry["realmLabel"]
+    if "demoRealms" in data:
+        require(data["demo"], "demoRealms: synthetic_only")
+        for language in LANGUAGES:
+            game = {**data["game"], "realm": data["demoRealms"][language]}
+            alternate = registry_entry(game, True)
+            require(entry["file"] == alternate["file"] and "realmLabel" in alternate,
+                    "demoRealms: incompatible_rules")
+            registry["display"]["realm"][language] = alternate["realmLabel"][language]
+    return registry
 
 
 def unique(values, code):
