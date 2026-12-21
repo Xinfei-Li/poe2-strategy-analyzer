@@ -196,7 +196,10 @@ def validate(raw):
                 set(tablets["tabletIds"]) <= set(registry["tabletIds"]), "unknown_tablet")
     master = modules["master"]
     if master["status"] == "provided":
-        require(len(master["selectedIds"]) == registry["masterLimit"],
+        require(registry.get("masters"), "modules.master: master_options_unavailable")
+        limit = registry.get("masterLimit")
+        require(type(limit) is int and limit > 0, "modules.master: master_limit_unavailable")
+        require(len(master["selectedIds"]) == limit,
                 "modules.master.selectedIds: invalid_master_count")
         require(set(master["optionIds"]) == set(registry["masters"]), "modules.master.optionIds: unknown_master_option")
         require(set(master["selectedIds"]) <= set(master["optionIds"]), "modules.master.selectedIds: unknown_master_selection")

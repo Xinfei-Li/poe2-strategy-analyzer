@@ -2,6 +2,7 @@ from copy import deepcopy
 from contextlib import redirect_stderr
 from io import StringIO
 import unittest
+from unittest.mock import patch
 
 from analyzer.contract import ContractError, ROOT, read_json, registry_for, validate
 from analyzer.offline import main
@@ -141,6 +142,40 @@ class AtlasTests(unittest.TestCase):
         self.assertEqual(html.count('class="atlas-map"'), 2)
         self.assertEqual(html.count('class="rune-board"'), 2)
         self.assertIn('class="atlas-dot lit"', html)
+
+    def test_unavailable_master_rules_return_cli_errors(self):
+        registry = registry_for(self.data)
+        self.assertEqual(registry["masterLimit"], 4)
+        self.data["modules"]["master"].update(status="provided")
+        for masters, limit, code in [
+            ({}, 4, "master_options_unavailable"),
+            ({"one": {}}, None, "master_limit_unavailable"),
+            ({"one": {}}, "missing", "master_limit_unavailable"),
+        ]:
+            rules = dict(registry, masters=masters, masterLimit=limit)
+            if limit == "missing":
+                del rules["masterLimit"]
+            err = StringIO()
+            with (
+                self.subTest(code=code, limit=limit),
+                redirect_stderr(err),
+                patch("analyzer.offline.read_json", return_value=self.data),
+                patch("analyzer.contract.registry_for", return_value=rules),
+            ):
+                self.assertEqual(main(["validate", "example.json"]), 1)
+                self.assertEqual(err.getvalue().strip(), f"ERROR: modules.master: {code}")
+
+    def test_empty_provided_atlas_is_unknown(self):
+        self.trees[:] = self.trees[:1]
+        self.data["mechanics"] = []
+        self.trees[0]["selections"] = []
+        tree, = public_strategy(validate(self.data))["trees"]
+        self.assertEqual(tree["status"], "not_provided")
+        for locale in ("zh-CN", "zh-TW"):
+            html = self.html(locale)
+            self.assertIn(tree["mechanic"][locale], html)
+            self.assertIn('<p class="quiet">未知</p>', html)
+            self.assertNotIn('class="atlas-map"', html)
 
     def test_missing_and_inapplicable(self):
         self.trees.clear()

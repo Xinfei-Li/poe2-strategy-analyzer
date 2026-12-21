@@ -70,6 +70,12 @@ def public_strategy(data):
             name = dict.fromkeys(LANGUAGES, mechanic)
         if registry["layout"] == "vertical" and graph:
             if not selections:
+                if tree["kind"] == "atlas":
+                    trees.append({
+                        "kind": "atlas", "mechanic": graph["label"], "status": "not_provided",
+                        "tags": tags(refs), "nodes": [], "edges": [],
+                        "activity": tree.get("activity"), "condition": tree.get("condition"),
+                    })
                 continue
             labels = {node["id"]: {lang: node["label"].get(lang, "") for lang in LANGUAGES}
                       for node in graph["nodes"]}

@@ -11,7 +11,7 @@
     }
   },
   "masters": {},
-  "masterLimit": null,
+  "masterLimit": 4,
   "tabletIds": {
     "BreachAugment": {
       "zh-CN": "裂隙石板",
