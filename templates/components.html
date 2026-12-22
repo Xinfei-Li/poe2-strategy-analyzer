@@ -1,5 +1,5 @@
 {% macro tags(values) %}
-  {% set values = values | reject('in', ['source_confirmed', 'author_supplement']) | list %}
+  {% set values = values | reject('in', ['source_confirmed', 'author_supplement', 'default_recommendation']) | list %}
   {% if values %}<div class="tags">{% for value in values %}<span class="tag {{ value }}">{{ t(value) }}</span>{% endfor %}</div>{% endif %}
 {% endmacro %}
 

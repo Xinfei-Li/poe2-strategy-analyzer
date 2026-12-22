@@ -187,6 +187,8 @@ class AtlasTests(unittest.TestCase):
             html = render_html(data, "standard-full", locale, get_locales()[locale])
             self.assertIn('&lt;b&gt;<span class="num-range">6–7 次</span> · ' + get_locales()[locale]["divine"], html)
             self.assertNotIn('class="tag source_confirmed"', html)
+            self.assertNotIn('class="tag confirmed"', html)
+            self.assertNotIn('class="tag default"', html)
             self.assertIn("墨客 MOK3 · 整理制作", html)
 
     def test_retired_options(self):

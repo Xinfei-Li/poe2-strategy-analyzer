@@ -24,7 +24,7 @@
                 <p class="muted">{{ t('quantity') }} × {{ card.quantity }}{% if has_value(rarity) %} · {{ t('rarity') }} {{ rarity }}{% endif %}</p>
               {% endif %}
             </div>
-            <span class="tag {{ 'confirmed' if card.usage == 'used' else 'default' }}">{{ t(card.usage) }}</span>
+            <span class="muted">{{ t(card.usage) }}</span>
           </div>
           {% for key in ['required','recommended','optional','alternative','avoid','unused','observed'] %}
             {% set value = card[key][locale] if key in card else '' %}
