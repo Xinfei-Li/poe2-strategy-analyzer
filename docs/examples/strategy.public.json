@@ -1,0 +1,2990 @@
+{
+  "publicVersion": "1.0.0",
+  "guide": {
+    "summary": {
+      "zh-CN": "用召唤法阵增加首领战机会，优先筛选能稳定通关的地图。",
+      "zh-TW": "用召喚法陣增加頭目戰機會，優先篩選能穩定通關的地圖。"
+    },
+    "chips": [
+      {
+        "zh-CN": "单人 · 低投入",
+        "zh-TW": "單人 · 低投入"
+      },
+      {
+        "zh-CN": "中等难度",
+        "zh-TW": "中等難度"
+      }
+    ],
+    "tablets": [
+      {
+        "name": {
+          "zh-CN": "霸主石板",
+          "zh-TW": "總督碑牌"
+        },
+        "quantity": 1,
+        "usage": "suggested",
+        "rarity": {
+          "zh-CN": "稀有",
+          "zh-TW": "稀有"
+        },
+        "required": {
+          "zh-CN": "额外 1 个召唤法阵",
+          "zh-TW": "額外 1 個召喚法陣"
+        },
+        "recommended": {
+          "zh-CN": "物品稀有度",
+          "zh-TW": "物品稀有度"
+        },
+        "optional": {
+          "zh-CN": "经验加成",
+          "zh-TW": "經驗加成"
+        },
+        "alternative": {
+          "zh-CN": "裂隙石板",
+          "zh-TW": "裂痕碑牌"
+        },
+        "avoid": {
+          "zh-CN": "超出构筑承受范围的词缀",
+          "zh-TW": "超出構築承受範圍的詞綴"
+        },
+        "unused": {
+          "zh-CN": "额外保险箱",
+          "zh-TW": "額外保險箱"
+        }
+      }
+    ],
+    "disclosure": {
+      "zh-CN": "合成数据，仅供展示。",
+      "zh-TW": "合成資料，僅供展示。"
+    }
+  },
+  "schemaVersion": "1.1.0",
+  "demo": true,
+  "title": {
+    "zh-CN": "多玩法刷图示例",
+    "zh-TW": "多玩法刷圖範例"
+  },
+  "sourceLabel": null,
+  "author": "Demo author",
+  "sourcePublishedAt": null,
+  "generatedAt": "2026-12-21T10:00:00-07:00",
+  "strategyType": "mapping",
+  "registryVersion": "atlas-1",
+  "game": {
+    "patch": {
+      "zh-CN": "1.0",
+      "zh-TW": "1.0"
+    },
+    "league": {
+      "zh-CN": "待核实",
+      "zh-TW": "待核實"
+    },
+    "realm": {
+      "zh-CN": "国服",
+      "zh-TW": "台服"
+    }
+  },
+  "reviewStatus": "not_reviewed",
+  "master": {
+    "status": "not_applicable",
+    "tags": [],
+    "facts": [],
+    "options": []
+  },
+  "projectTranslationLocales": [],
+  "vertical": true,
+  "projectTranslation": false,
+  "trees": [
+    {
+      "kind": "atlas",
+      "mechanic": {
+        "zh-CN": "地图主树",
+        "zh-TW": "輿圖主樹"
+      },
+      "status": "provided",
+      "tags": [
+        "source_confirmed"
+      ],
+      "activity": null,
+      "condition": null,
+      "diagram": {
+        "partial": false,
+        "points": [
+          {
+            "id": "23554",
+            "selected": false,
+            "x": 2,
+            "y": -5520,
+            "label": {
+              "zh-CN": "神圣之力",
+              "zh-TW": "神性之力"
+            }
+          },
+          {
+            "id": "56668",
+            "selected": false,
+            "x": -658,
+            "y": -5391,
+            "label": {
+              "zh-CN": "主母之力",
+              "zh-TW": "聖母之力"
+            }
+          },
+          {
+            "id": "29194",
+            "selected": false,
+            "x": 659,
+            "y": -5391,
+            "label": {
+              "zh-CN": "长老之力",
+              "zh-TW": "聖祖之力"
+            }
+          },
+          {
+            "id": "26531",
+            "selected": false,
+            "x": -153,
+            "y": -5179,
+            "major": true,
+            "label": {
+              "zh-CN": "神圣树液",
+              "zh-TW": "聖潔樹液"
+            },
+            "number": 1,
+            "important": false
+          },
+          {
+            "id": "45387",
+            "selected": false,
+            "x": 155,
+            "y": -5179,
+            "major": true,
+            "label": {
+              "zh-CN": "腐化晶格",
+              "zh-TW": "敗滅晶格"
+            },
+            "number": 2,
+            "important": false
+          },
+          {
+            "id": "50672",
+            "selected": false,
+            "x": -992,
+            "y": -5009,
+            "label": {
+              "zh-CN": "敌手秘藏",
+              "zh-TW": "宿敵的寶藏"
+            }
+          },
+          {
+            "id": "20023",
+            "selected": false,
+            "x": -657,
+            "y": -5009,
+            "label": {
+              "zh-CN": "乌合之众",
+              "zh-TW": "聚集群眾"
+            }
+          },
+          {
+            "id": "38378",
+            "selected": false,
+            "x": -322,
+            "y": -5009,
+            "label": {
+              "zh-CN": "灵触战利品",
+              "zh-TW": "靈觸戰利品"
+            }
+          },
+          {
+            "id": "17073",
+            "selected": false,
+            "x": 324,
+            "y": -5009,
+            "label": {
+              "zh-CN": "强化能量",
+              "zh-TW": "激化能量"
+            }
+          },
+          {
+            "id": "20254",
+            "selected": false,
+            "x": 659,
+            "y": -5009,
+            "label": {
+              "zh-CN": "符文之主",
+              "zh-TW": "符文之主"
+            }
+          },
+          {
+            "id": "16378",
+            "selected": false,
+            "x": 994,
+            "y": -5009,
+            "label": {
+              "zh-CN": "著名乡愿",
+              "zh-TW": "當地名人"
+            }
+          },
+          {
+            "id": "54245",
+            "selected": false,
+            "x": -181,
+            "y": -4810,
+            "major": true,
+            "label": {
+              "zh-CN": "艾兹麦历史",
+              "zh-TW": "艾茲麥的歷史"
+            },
+            "number": 3,
+            "important": false
+          },
+          {
+            "id": "64675",
+            "selected": false,
+            "x": 186,
+            "y": -4810,
+            "major": true,
+            "label": {
+              "zh-CN": "瓦尔历史",
+              "zh-TW": "瓦爾的歷史"
+            },
+            "number": 4,
+            "important": false
+          },
+          {
+            "id": "33910",
+            "selected": false,
+            "x": -989,
+            "y": -4627,
+            "label": {
+              "zh-CN": "先驱尖塔",
+              "zh-TW": "先行者尖塔"
+            }
+          },
+          {
+            "id": "39067",
+            "selected": false,
+            "x": -655,
+            "y": -4627,
+            "label": {
+              "zh-CN": "民间动荡",
+              "zh-TW": "民間動亂"
+            }
+          },
+          {
+            "id": "45829",
+            "selected": false,
+            "x": 2,
+            "y": -4627,
+            "major": true,
+            "label": {
+              "zh-CN": "先驱历史",
+              "zh-TW": "先行者的歷史"
+            },
+            "number": 5,
+            "important": false
+          },
+          {
+            "id": "28472",
+            "selected": false,
+            "x": 659,
+            "y": -4627,
+            "label": {
+              "zh-CN": "民间安宁",
+              "zh-TW": "民生安樂"
+            }
+          },
+          {
+            "id": "33009",
+            "selected": false,
+            "x": 993,
+            "y": -4627,
+            "label": {
+              "zh-CN": "先驱的影响",
+              "zh-TW": "先行者勢力"
+            }
+          },
+          {
+            "id": "30270",
+            "selected": false,
+            "x": 6,
+            "y": -4368,
+            "major": true,
+            "label": {
+              "zh-CN": "法里顿历史",
+              "zh-TW": "法里登的歷史"
+            },
+            "number": 6,
+            "important": false
+          },
+          {
+            "id": "39795",
+            "selected": false,
+            "x": -990,
+            "y": -4245,
+            "major": true,
+            "label": {
+              "zh-CN": "山地专精",
+              "zh-TW": "山地精通"
+            },
+            "number": 7,
+            "important": false
+          },
+          {
+            "id": "2427",
+            "selected": false,
+            "x": -655,
+            "y": -4245,
+            "major": true,
+            "label": {
+              "zh-CN": "水域专精",
+              "zh-TW": "水域精通"
+            },
+            "number": 8,
+            "important": false
+          },
+          {
+            "id": "717",
+            "selected": false,
+            "x": -320,
+            "y": -4245,
+            "major": true,
+            "label": {
+              "zh-CN": "草原专精",
+              "zh-TW": "草原精通"
+            },
+            "number": 9,
+            "important": false
+          },
+          {
+            "id": "54111",
+            "selected": false,
+            "x": 324,
+            "y": -4245,
+            "major": true,
+            "label": {
+              "zh-CN": "沙漠专精",
+              "zh-TW": "沙漠精通"
+            },
+            "number": 10,
+            "important": false
+          },
+          {
+            "id": "49430",
+            "selected": false,
+            "x": 659,
+            "y": -4245,
+            "major": true,
+            "label": {
+              "zh-CN": "沼泽专精",
+              "zh-TW": "沼澤精通"
+            },
+            "number": 11,
+            "important": false
+          },
+          {
+            "id": "5401",
+            "selected": false,
+            "x": 994,
+            "y": -4245,
+            "major": true,
+            "label": {
+              "zh-CN": "森林专精",
+              "zh-TW": "森林精通"
+            },
+            "number": 12,
+            "important": false
+          },
+          {
+            "id": "35272",
+            "selected": false,
+            "x": -989,
+            "y": -3863,
+            "major": true,
+            "label": {
+              "zh-CN": "净土馈赠",
+              "zh-TW": "淨化的恩賜"
+            },
+            "number": 13,
+            "important": false
+          },
+          {
+            "id": "52081",
+            "selected": false,
+            "x": -655,
+            "y": -3863,
+            "label": {
+              "zh-CN": "治愈大地",
+              "zh-TW": "療癒大地"
+            }
+          },
+          {
+            "id": "58273",
+            "selected": false,
+            "x": 2,
+            "y": -3863,
+            "label": {
+              "zh-CN": "卓越之境",
+              "zh-TW": "卓越之境"
+            }
+          },
+          {
+            "id": "13897",
+            "selected": false,
+            "x": 659,
+            "y": -3863,
+            "label": {
+              "zh-CN": "灾变之后",
+              "zh-TW": "浩劫覺醒"
+            }
+          },
+          {
+            "id": "62587",
+            "selected": false,
+            "x": 993,
+            "y": -3863,
+            "major": true,
+            "label": {
+              "zh-CN": "腐化之心",
+              "zh-TW": "腐化之心"
+            },
+            "number": 14,
+            "important": false
+          },
+          {
+            "id": "55675",
+            "selected": false,
+            "x": 2,
+            "y": -3633,
+            "major": true,
+            "label": {
+              "zh-CN": "选中之路",
+              "zh-TW": "所選之道"
+            },
+            "number": 15,
+            "important": false
+          },
+          {
+            "id": "36527",
+            "selected": false,
+            "x": -655,
+            "y": -3481,
+            "major": true,
+            "label": {
+              "zh-CN": "霸主影响",
+              "zh-TW": "領主影響"
+            },
+            "number": 16,
+            "important": false
+          },
+          {
+            "id": "32649",
+            "selected": false,
+            "x": 659,
+            "y": -3481,
+            "major": true,
+            "label": {
+              "zh-CN": "霸主领域",
+              "zh-TW": "領主界域"
+            },
+            "number": 17,
+            "important": false
+          },
+          {
+            "id": "45795",
+            "selected": false,
+            "x": -165,
+            "y": -3344,
+            "major": true,
+            "label": {
+              "zh-CN": "随风而行",
+              "zh-TW": "隨風而行"
+            },
+            "number": 18,
+            "important": false
+          },
+          {
+            "id": "26988",
+            "selected": false,
+            "x": 169,
+            "y": -3344,
+            "major": true,
+            "label": {
+              "zh-CN": "水晶纹样",
+              "zh-TW": "晶化模塊"
+            },
+            "number": 19,
+            "important": false
+          },
+          {
+            "id": "64253",
+            "selected": false,
+            "x": 993,
+            "y": -3344,
+            "major": true,
+            "label": {
+              "zh-CN": "传奇决斗",
+              "zh-TW": "傳說之戰"
+            },
+            "number": 20,
+            "important": false
+          },
+          {
+            "id": "40290",
+            "selected": false,
+            "x": -990,
+            "y": -3099,
+            "label": {
+              "zh-CN": "共生保险箱",
+              "zh-TW": "共生保險箱"
+            }
+          },
+          {
+            "id": "41094",
+            "selected": false,
+            "x": -655,
+            "y": -3099,
+            "label": {
+              "zh-CN": "好奇万灵",
+              "zh-TW": "好奇魂靈"
+            }
+          },
+          {
+            "id": "47897",
+            "selected": false,
+            "x": -165,
+            "y": -3099,
+            "label": {
+              "zh-CN": "维里迪的牺牲",
+              "zh-TW": "維里迪的犧牲"
+            }
+          },
+          {
+            "id": "35292",
+            "selected": false,
+            "x": 169,
+            "y": -3099,
+            "label": {
+              "zh-CN": "蔓生晶体",
+              "zh-TW": "晶化生長"
+            }
+          },
+          {
+            "id": "53343",
+            "selected": false,
+            "x": 659,
+            "y": -3099,
+            "label": {
+              "zh-CN": "奇形之石",
+              "zh-TW": "不規則石塊"
+            }
+          },
+          {
+            "id": "25768",
+            "selected": false,
+            "x": 994,
+            "y": -3099,
+            "label": {
+              "zh-CN": "罕见联盟",
+              "zh-TW": "非凡聯盟"
+            }
+          },
+          {
+            "id": "14472",
+            "selected": false,
+            "x": -443,
+            "y": -2976,
+            "major": true,
+            "label": {
+              "zh-CN": "传说对决",
+              "zh-TW": "傳說對決"
+            },
+            "number": 21,
+            "important": false
+          },
+          {
+            "id": "52474",
+            "selected": false,
+            "x": -660,
+            "y": -2717,
+            "major": true,
+            "label": {
+              "zh-CN": "演化蜂群",
+              "zh-TW": "人群演變"
+            },
+            "number": 22,
+            "important": false
+          },
+          {
+            "id": "64838",
+            "selected": false,
+            "x": 2,
+            "y": -2717,
+            "major": true,
+            "label": {
+              "zh-CN": "宿敌崛起",
+              "zh-TW": "死敵崛起"
+            },
+            "number": 23,
+            "important": false
+          },
+          {
+            "id": "16758",
+            "selected": false,
+            "x": 664,
+            "y": -2717,
+            "major": true,
+            "label": {
+              "zh-CN": "前方旅途",
+              "zh-TW": "前途旅程"
+            },
+            "number": 24,
+            "important": false
+          },
+          {
+            "id": "59620",
+            "selected": false,
+            "x": -491,
+            "y": -2329,
+            "label": {
+              "zh-CN": "适应生物学",
+              "zh-TW": "適應性生物學"
+            }
+          },
+          {
+            "id": "21512",
+            "selected": false,
+            "x": 495,
+            "y": -2329,
+            "label": {
+              "zh-CN": "变异怪物",
+              "zh-TW": "突變怪物"
+            }
+          },
+          {
+            "id": "17096",
+            "selected": false,
+            "x": -821,
+            "y": -1953,
+            "label": {
+              "zh-CN": "山地行家",
+              "zh-TW": "山地嫻熟"
+            }
+          },
+          {
+            "id": "16895",
+            "selected": false,
+            "x": -486,
+            "y": -1953,
+            "label": {
+              "zh-CN": "水域行家",
+              "zh-TW": "水域嫻熟"
+            }
+          },
+          {
+            "id": "62781",
+            "selected": true,
+            "x": -151,
+            "y": -1953,
+            "label": {
+              "zh-CN": "草原行家",
+              "zh-TW": "草原嫻熟"
+            },
+            "number": 25,
+            "important": true
+          },
+          {
+            "id": "53605",
+            "selected": true,
+            "x": 155,
+            "y": -1953,
+            "label": {
+              "zh-CN": "沙漠行家",
+              "zh-TW": "沙漠嫻熟"
+            },
+            "number": 26,
+            "important": true
+          },
+          {
+            "id": "9735",
+            "selected": false,
+            "x": 490,
+            "y": -1953,
+            "label": {
+              "zh-CN": "沼泽行家",
+              "zh-TW": "沼澤嫻熟"
+            }
+          },
+          {
+            "id": "14747",
+            "selected": false,
+            "x": 825,
+            "y": -1953,
+            "label": {
+              "zh-CN": "森林行家",
+              "zh-TW": "森林嫻熟"
+            }
+          },
+          {
+            "id": "23851",
+            "selected": false,
+            "x": -660,
+            "y": -1565,
+            "label": {
+              "zh-CN": "万古污染",
+              "zh-TW": "億萬年的汙染"
+            }
+          },
+          {
+            "id": "46509",
+            "selected": true,
+            "x": 2,
+            "y": -1565,
+            "label": {
+              "zh-CN": "万古激化",
+              "zh-TW": "億萬年的惡化"
+            },
+            "number": 27,
+            "important": true
+          },
+          {
+            "id": "1621",
+            "selected": false,
+            "x": 664,
+            "y": -1565,
+            "label": {
+              "zh-CN": "万古统治",
+              "zh-TW": "億萬年的宰制"
+            }
+          },
+          {
+            "id": "39487",
+            "selected": false,
+            "x": -338,
+            "y": -1468,
+            "major": true,
+            "label": {
+              "zh-CN": "隐秘之流",
+              "zh-TW": "未見河流"
+            },
+            "number": 28,
+            "important": false
+          },
+          {
+            "id": "63810",
+            "selected": true,
+            "x": 342,
+            "y": -1468,
+            "major": true,
+            "label": {
+              "zh-CN": "精华探源",
+              "zh-TW": "精髓探測"
+            },
+            "number": 29,
+            "important": true
+          },
+          {
+            "id": "47296",
+            "selected": true,
+            "x": -165,
+            "y": -1295,
+            "label": {
+              "zh-CN": "德莱契之光",
+              "zh-TW": "魔幻之光"
+            },
+            "number": 30,
+            "important": true
+          },
+          {
+            "id": "53033",
+            "selected": true,
+            "x": 169,
+            "y": -1295,
+            "label": {
+              "zh-CN": "多维晶格",
+              "zh-TW": "多維格點"
+            },
+            "number": 31,
+            "important": true
+          },
+          {
+            "id": "56321",
+            "selected": false,
+            "x": -567,
+            "y": -1181,
+            "label": {
+              "zh-CN": "季节祝福",
+              "zh-TW": "季節賜福"
+            }
+          },
+          {
+            "id": "47355",
+            "selected": false,
+            "x": 571,
+            "y": -1181,
+            "label": {
+              "zh-CN": "充能符文",
+              "zh-TW": "充能符文"
+            }
+          },
+          {
+            "id": "58856",
+            "selected": false,
+            "x": -808,
+            "y": -1069,
+            "label": {
+              "zh-CN": "巴迪亚工艺",
+              "zh-TW": "吟遊匠人"
+            }
+          },
+          {
+            "id": "8064",
+            "selected": false,
+            "x": 813,
+            "y": -1069,
+            "label": {
+              "zh-CN": "身着华服",
+              "zh-TW": "衣著華麗"
+            }
+          },
+          {
+            "id": "54341",
+            "selected": false,
+            "x": 399,
+            "y": -1009,
+            "major": true,
+            "label": {
+              "zh-CN": "石上鲜血",
+              "zh-TW": "石上之血"
+            },
+            "number": 32,
+            "important": false
+          },
+          {
+            "id": "35678",
+            "selected": false,
+            "x": -393,
+            "y": -1008,
+            "major": true,
+            "label": {
+              "zh-CN": "神圣祝福",
+              "zh-TW": "神聖祝福"
+            },
+            "number": 33,
+            "important": false
+          },
+          {
+            "id": "9447",
+            "selected": true,
+            "x": -166,
+            "y": -931,
+            "label": {
+              "zh-CN": "德尔文的追踪",
+              "zh-TW": "德爾溫的追蹤"
+            },
+            "number": 34,
+            "important": true
+          },
+          {
+            "id": "10745",
+            "selected": true,
+            "x": 171,
+            "y": -931,
+            "label": {
+              "zh-CN": "敕令余波",
+              "zh-TW": "戒律的餘波"
+            },
+            "number": 35,
+            "important": true
+          },
+          {
+            "id": "8652",
+            "selected": false,
+            "x": -980,
+            "y": -898,
+            "major": true,
+            "label": {
+              "zh-CN": "工匠信条",
+              "zh-TW": "匠人準則"
+            },
+            "number": 36,
+            "important": false
+          },
+          {
+            "id": "1242",
+            "selected": false,
+            "x": 988,
+            "y": -894,
+            "major": true,
+            "label": {
+              "zh-CN": "精良对手",
+              "zh-TW": "裝備精良的對手"
+            },
+            "number": 37,
+            "important": false
+          },
+          {
+            "id": "43159",
+            "selected": false,
+            "x": -571,
+            "y": -798,
+            "label": {
+              "zh-CN": "散落遗物",
+              "zh-TW": "散落的聖物"
+            }
+          },
+          {
+            "id": "26077",
+            "selected": false,
+            "x": 575,
+            "y": -798,
+            "label": {
+              "zh-CN": "瑟尔的遗产",
+              "zh-TW": "瑟雷的遺產"
+            }
+          },
+          {
+            "id": "9153",
+            "selected": false,
+            "x": -815,
+            "y": -686,
+            "label": {
+              "zh-CN": "珍贵秘藏",
+              "zh-TW": "珍貴貯藏箱"
+            }
+          },
+          {
+            "id": "1963",
+            "selected": false,
+            "x": 819,
+            "y": -686,
+            "label": {
+              "zh-CN": "流亡同道",
+              "zh-TW": "同道流亡者"
+            }
+          },
+          {
+            "id": "25703",
+            "x": 2,
+            "y": -467,
+            "selected": true,
+            "start": true
+          }
+        ],
+        "edges": [
+          [
+            "10745",
+            "53033"
+          ],
+          [
+            "13897",
+            "49430"
+          ],
+          [
+            "13897",
+            "5401"
+          ],
+          [
+            "13897",
+            "54111"
+          ],
+          [
+            "13897",
+            "58273"
+          ],
+          [
+            "13897",
+            "62587"
+          ],
+          [
+            "14747",
+            "21512"
+          ],
+          [
+            "1621",
+            "14747"
+          ],
+          [
+            "1621",
+            "9735"
+          ],
+          [
+            "16378",
+            "29194"
+          ],
+          [
+            "16758",
+            "25768"
+          ],
+          [
+            "16758",
+            "53343"
+          ],
+          [
+            "16895",
+            "59620"
+          ],
+          [
+            "17073",
+            "29194"
+          ],
+          [
+            "17073",
+            "45387"
+          ],
+          [
+            "17096",
+            "59620"
+          ],
+          [
+            "1963",
+            "8064"
+          ],
+          [
+            "20023",
+            "56668"
+          ],
+          [
+            "20254",
+            "29194"
+          ],
+          [
+            "21512",
+            "16758"
+          ],
+          [
+            "21512",
+            "64838"
+          ],
+          [
+            "23851",
+            "16895"
+          ],
+          [
+            "23851",
+            "17096"
+          ],
+          [
+            "2427",
+            "39067"
+          ],
+          [
+            "25703",
+            "10745"
+          ],
+          [
+            "25703",
+            "1963"
+          ],
+          [
+            "25703",
+            "26077"
+          ],
+          [
+            "25703",
+            "43159"
+          ],
+          [
+            "25703",
+            "9153"
+          ],
+          [
+            "25703",
+            "9447"
+          ],
+          [
+            "25768",
+            "32649"
+          ],
+          [
+            "25768",
+            "64253"
+          ],
+          [
+            "26077",
+            "47355"
+          ],
+          [
+            "28472",
+            "16378"
+          ],
+          [
+            "28472",
+            "17073"
+          ],
+          [
+            "28472",
+            "20254"
+          ],
+          [
+            "28472",
+            "33009"
+          ],
+          [
+            "29194",
+            "23554"
+          ],
+          [
+            "32649",
+            "13897"
+          ],
+          [
+            "32649",
+            "55675"
+          ],
+          [
+            "35292",
+            "26988"
+          ],
+          [
+            "35292",
+            "32649"
+          ],
+          [
+            "36527",
+            "52081"
+          ],
+          [
+            "36527",
+            "55675"
+          ],
+          [
+            "38378",
+            "26531"
+          ],
+          [
+            "38378",
+            "56668"
+          ],
+          [
+            "39067",
+            "20023"
+          ],
+          [
+            "39067",
+            "33910"
+          ],
+          [
+            "39067",
+            "38378"
+          ],
+          [
+            "39067",
+            "45829"
+          ],
+          [
+            "39067",
+            "50672"
+          ],
+          [
+            "39795",
+            "39067"
+          ],
+          [
+            "40290",
+            "36527"
+          ],
+          [
+            "41094",
+            "14472"
+          ],
+          [
+            "41094",
+            "36527"
+          ],
+          [
+            "43159",
+            "56321"
+          ],
+          [
+            "45829",
+            "28472"
+          ],
+          [
+            "45829",
+            "30270"
+          ],
+          [
+            "45829",
+            "54245"
+          ],
+          [
+            "45829",
+            "64675"
+          ],
+          [
+            "46509",
+            "53605"
+          ],
+          [
+            "46509",
+            "62781"
+          ],
+          [
+            "47296",
+            "39487"
+          ],
+          [
+            "47296",
+            "46509"
+          ],
+          [
+            "47355",
+            "1621"
+          ],
+          [
+            "47355",
+            "54341"
+          ],
+          [
+            "47897",
+            "36527"
+          ],
+          [
+            "47897",
+            "45795"
+          ],
+          [
+            "49430",
+            "28472"
+          ],
+          [
+            "50672",
+            "56668"
+          ],
+          [
+            "52081",
+            "2427"
+          ],
+          [
+            "52081",
+            "35272"
+          ],
+          [
+            "52081",
+            "39795"
+          ],
+          [
+            "52081",
+            "58273"
+          ],
+          [
+            "52081",
+            "717"
+          ],
+          [
+            "52474",
+            "40290"
+          ],
+          [
+            "52474",
+            "41094"
+          ],
+          [
+            "53033",
+            "46509"
+          ],
+          [
+            "53033",
+            "63810"
+          ],
+          [
+            "53343",
+            "32649"
+          ],
+          [
+            "53605",
+            "21512"
+          ],
+          [
+            "5401",
+            "28472"
+          ],
+          [
+            "54111",
+            "28472"
+          ],
+          [
+            "56321",
+            "23851"
+          ],
+          [
+            "56321",
+            "35678"
+          ],
+          [
+            "56668",
+            "23554"
+          ],
+          [
+            "58856",
+            "23851"
+          ],
+          [
+            "58856",
+            "8652"
+          ],
+          [
+            "59620",
+            "52474"
+          ],
+          [
+            "59620",
+            "64838"
+          ],
+          [
+            "62781",
+            "59620"
+          ],
+          [
+            "64838",
+            "35292"
+          ],
+          [
+            "64838",
+            "47897"
+          ],
+          [
+            "717",
+            "39067"
+          ],
+          [
+            "8064",
+            "1242"
+          ],
+          [
+            "8064",
+            "1621"
+          ],
+          [
+            "9153",
+            "58856"
+          ],
+          [
+            "9447",
+            "47296"
+          ],
+          [
+            "9735",
+            "21512"
+          ]
+        ],
+        "legend": [
+          {
+            "id": "26531",
+            "selected": false,
+            "x": -153,
+            "y": -5179,
+            "major": true,
+            "label": {
+              "zh-CN": "神圣树液",
+              "zh-TW": "聖潔樹液"
+            },
+            "number": 1,
+            "important": false
+          },
+          {
+            "id": "45387",
+            "selected": false,
+            "x": 155,
+            "y": -5179,
+            "major": true,
+            "label": {
+              "zh-CN": "腐化晶格",
+              "zh-TW": "敗滅晶格"
+            },
+            "number": 2,
+            "important": false
+          },
+          {
+            "id": "54245",
+            "selected": false,
+            "x": -181,
+            "y": -4810,
+            "major": true,
+            "label": {
+              "zh-CN": "艾兹麦历史",
+              "zh-TW": "艾茲麥的歷史"
+            },
+            "number": 3,
+            "important": false
+          },
+          {
+            "id": "64675",
+            "selected": false,
+            "x": 186,
+            "y": -4810,
+            "major": true,
+            "label": {
+              "zh-CN": "瓦尔历史",
+              "zh-TW": "瓦爾的歷史"
+            },
+            "number": 4,
+            "important": false
+          },
+          {
+            "id": "45829",
+            "selected": false,
+            "x": 2,
+            "y": -4627,
+            "major": true,
+            "label": {
+              "zh-CN": "先驱历史",
+              "zh-TW": "先行者的歷史"
+            },
+            "number": 5,
+            "important": false
+          },
+          {
+            "id": "30270",
+            "selected": false,
+            "x": 6,
+            "y": -4368,
+            "major": true,
+            "label": {
+              "zh-CN": "法里顿历史",
+              "zh-TW": "法里登的歷史"
+            },
+            "number": 6,
+            "important": false
+          },
+          {
+            "id": "39795",
+            "selected": false,
+            "x": -990,
+            "y": -4245,
+            "major": true,
+            "label": {
+              "zh-CN": "山地专精",
+              "zh-TW": "山地精通"
+            },
+            "number": 7,
+            "important": false
+          },
+          {
+            "id": "2427",
+            "selected": false,
+            "x": -655,
+            "y": -4245,
+            "major": true,
+            "label": {
+              "zh-CN": "水域专精",
+              "zh-TW": "水域精通"
+            },
+            "number": 8,
+            "important": false
+          },
+          {
+            "id": "717",
+            "selected": false,
+            "x": -320,
+            "y": -4245,
+            "major": true,
+            "label": {
+              "zh-CN": "草原专精",
+              "zh-TW": "草原精通"
+            },
+            "number": 9,
+            "important": false
+          },
+          {
+            "id": "54111",
+            "selected": false,
+            "x": 324,
+            "y": -4245,
+            "major": true,
+            "label": {
+              "zh-CN": "沙漠专精",
+              "zh-TW": "沙漠精通"
+            },
+            "number": 10,
+            "important": false
+          },
+          {
+            "id": "49430",
+            "selected": false,
+            "x": 659,
+            "y": -4245,
+            "major": true,
+            "label": {
+              "zh-CN": "沼泽专精",
+              "zh-TW": "沼澤精通"
+            },
+            "number": 11,
+            "important": false
+          },
+          {
+            "id": "5401",
+            "selected": false,
+            "x": 994,
+            "y": -4245,
+            "major": true,
+            "label": {
+              "zh-CN": "森林专精",
+              "zh-TW": "森林精通"
+            },
+            "number": 12,
+            "important": false
+          },
+          {
+            "id": "35272",
+            "selected": false,
+            "x": -989,
+            "y": -3863,
+            "major": true,
+            "label": {
+              "zh-CN": "净土馈赠",
+              "zh-TW": "淨化的恩賜"
+            },
+            "number": 13,
+            "important": false
+          },
+          {
+            "id": "62587",
+            "selected": false,
+            "x": 993,
+            "y": -3863,
+            "major": true,
+            "label": {
+              "zh-CN": "腐化之心",
+              "zh-TW": "腐化之心"
+            },
+            "number": 14,
+            "important": false
+          },
+          {
+            "id": "55675",
+            "selected": false,
+            "x": 2,
+            "y": -3633,
+            "major": true,
+            "label": {
+              "zh-CN": "选中之路",
+              "zh-TW": "所選之道"
+            },
+            "number": 15,
+            "important": false
+          },
+          {
+            "id": "36527",
+            "selected": false,
+            "x": -655,
+            "y": -3481,
+            "major": true,
+            "label": {
+              "zh-CN": "霸主影响",
+              "zh-TW": "領主影響"
+            },
+            "number": 16,
+            "important": false
+          },
+          {
+            "id": "32649",
+            "selected": false,
+            "x": 659,
+            "y": -3481,
+            "major": true,
+            "label": {
+              "zh-CN": "霸主领域",
+              "zh-TW": "領主界域"
+            },
+            "number": 17,
+            "important": false
+          },
+          {
+            "id": "45795",
+            "selected": false,
+            "x": -165,
+            "y": -3344,
+            "major": true,
+            "label": {
+              "zh-CN": "随风而行",
+              "zh-TW": "隨風而行"
+            },
+            "number": 18,
+            "important": false
+          },
+          {
+            "id": "26988",
+            "selected": false,
+            "x": 169,
+            "y": -3344,
+            "major": true,
+            "label": {
+              "zh-CN": "水晶纹样",
+              "zh-TW": "晶化模塊"
+            },
+            "number": 19,
+            "important": false
+          },
+          {
+            "id": "64253",
+            "selected": false,
+            "x": 993,
+            "y": -3344,
+            "major": true,
+            "label": {
+              "zh-CN": "传奇决斗",
+              "zh-TW": "傳說之戰"
+            },
+            "number": 20,
+            "important": false
+          },
+          {
+            "id": "14472",
+            "selected": false,
+            "x": -443,
+            "y": -2976,
+            "major": true,
+            "label": {
+              "zh-CN": "传说对决",
+              "zh-TW": "傳說對決"
+            },
+            "number": 21,
+            "important": false
+          },
+          {
+            "id": "52474",
+            "selected": false,
+            "x": -660,
+            "y": -2717,
+            "major": true,
+            "label": {
+              "zh-CN": "演化蜂群",
+              "zh-TW": "人群演變"
+            },
+            "number": 22,
+            "important": false
+          },
+          {
+            "id": "64838",
+            "selected": false,
+            "x": 2,
+            "y": -2717,
+            "major": true,
+            "label": {
+              "zh-CN": "宿敌崛起",
+              "zh-TW": "死敵崛起"
+            },
+            "number": 23,
+            "important": false
+          },
+          {
+            "id": "16758",
+            "selected": false,
+            "x": 664,
+            "y": -2717,
+            "major": true,
+            "label": {
+              "zh-CN": "前方旅途",
+              "zh-TW": "前途旅程"
+            },
+            "number": 24,
+            "important": false
+          },
+          {
+            "id": "62781",
+            "selected": true,
+            "x": -151,
+            "y": -1953,
+            "label": {
+              "zh-CN": "草原行家",
+              "zh-TW": "草原嫻熟"
+            },
+            "number": 25,
+            "important": true
+          },
+          {
+            "id": "53605",
+            "selected": true,
+            "x": 155,
+            "y": -1953,
+            "label": {
+              "zh-CN": "沙漠行家",
+              "zh-TW": "沙漠嫻熟"
+            },
+            "number": 26,
+            "important": true
+          },
+          {
+            "id": "46509",
+            "selected": true,
+            "x": 2,
+            "y": -1565,
+            "label": {
+              "zh-CN": "万古激化",
+              "zh-TW": "億萬年的惡化"
+            },
+            "number": 27,
+            "important": true
+          },
+          {
+            "id": "39487",
+            "selected": false,
+            "x": -338,
+            "y": -1468,
+            "major": true,
+            "label": {
+              "zh-CN": "隐秘之流",
+              "zh-TW": "未見河流"
+            },
+            "number": 28,
+            "important": false
+          },
+          {
+            "id": "63810",
+            "selected": true,
+            "x": 342,
+            "y": -1468,
+            "major": true,
+            "label": {
+              "zh-CN": "精华探源",
+              "zh-TW": "精髓探測"
+            },
+            "number": 29,
+            "important": true
+          },
+          {
+            "id": "47296",
+            "selected": true,
+            "x": -165,
+            "y": -1295,
+            "label": {
+              "zh-CN": "德莱契之光",
+              "zh-TW": "魔幻之光"
+            },
+            "number": 30,
+            "important": true
+          },
+          {
+            "id": "53033",
+            "selected": true,
+            "x": 169,
+            "y": -1295,
+            "label": {
+              "zh-CN": "多维晶格",
+              "zh-TW": "多維格點"
+            },
+            "number": 31,
+            "important": true
+          },
+          {
+            "id": "54341",
+            "selected": false,
+            "x": 399,
+            "y": -1009,
+            "major": true,
+            "label": {
+              "zh-CN": "石上鲜血",
+              "zh-TW": "石上之血"
+            },
+            "number": 32,
+            "important": false
+          },
+          {
+            "id": "35678",
+            "selected": false,
+            "x": -393,
+            "y": -1008,
+            "major": true,
+            "label": {
+              "zh-CN": "神圣祝福",
+              "zh-TW": "神聖祝福"
+            },
+            "number": 33,
+            "important": false
+          },
+          {
+            "id": "9447",
+            "selected": true,
+            "x": -166,
+            "y": -931,
+            "label": {
+              "zh-CN": "德尔文的追踪",
+              "zh-TW": "德爾溫的追蹤"
+            },
+            "number": 34,
+            "important": true
+          },
+          {
+            "id": "10745",
+            "selected": true,
+            "x": 171,
+            "y": -931,
+            "label": {
+              "zh-CN": "敕令余波",
+              "zh-TW": "戒律的餘波"
+            },
+            "number": 35,
+            "important": true
+          },
+          {
+            "id": "8652",
+            "selected": false,
+            "x": -980,
+            "y": -898,
+            "major": true,
+            "label": {
+              "zh-CN": "工匠信条",
+              "zh-TW": "匠人準則"
+            },
+            "number": 36,
+            "important": false
+          },
+          {
+            "id": "1242",
+            "selected": false,
+            "x": 988,
+            "y": -894,
+            "major": true,
+            "label": {
+              "zh-CN": "精良对手",
+              "zh-TW": "裝備精良的對手"
+            },
+            "number": 37,
+            "important": false
+          }
+        ],
+        "viewBox": "-1127 -5655 2256 5323"
+      },
+      "partial": false,
+      "details": [],
+      "spent": 8,
+      "budget": 75,
+      "nodes": [
+        {
+          "id": "10745",
+          "label": {
+            "zh-CN": "敕令余波",
+            "zh-TW": "戒律的餘波"
+          },
+          "rank": 1
+        },
+        {
+          "id": "53033",
+          "label": {
+            "zh-CN": "多维晶格",
+            "zh-TW": "多維格點"
+          },
+          "rank": 1
+        },
+        {
+          "id": "46509",
+          "label": {
+            "zh-CN": "万古激化",
+            "zh-TW": "億萬年的惡化"
+          },
+          "rank": 1
+        },
+        {
+          "id": "47296",
+          "label": {
+            "zh-CN": "德莱契之光",
+            "zh-TW": "魔幻之光"
+          },
+          "rank": 1
+        },
+        {
+          "id": "9447",
+          "label": {
+            "zh-CN": "德尔文的追踪",
+            "zh-TW": "德爾溫的追蹤"
+          },
+          "rank": 1
+        },
+        {
+          "id": "53605",
+          "label": {
+            "zh-CN": "沙漠行家",
+            "zh-TW": "沙漠嫻熟"
+          },
+          "rank": 1
+        },
+        {
+          "id": "62781",
+          "label": {
+            "zh-CN": "草原行家",
+            "zh-TW": "草原嫻熟"
+          },
+          "rank": 1
+        },
+        {
+          "id": "63810",
+          "label": {
+            "zh-CN": "精华探源",
+            "zh-TW": "精髓探測"
+          },
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "kind": "mechanic",
+      "mechanic": {
+        "zh-CN": "紫色子树",
+        "zh-TW": "紫色子樹"
+      },
+      "status": "provided",
+      "tags": [
+        "source_confirmed"
+      ],
+      "activity": null,
+      "condition": null,
+      "diagram": {
+        "partial": false,
+        "points": [
+          {
+            "id": "24620",
+            "selected": false,
+            "x": -3454,
+            "y": -1854,
+            "major": true,
+            "label": {
+              "zh-CN": "唯一目的",
+              "zh-TW": "唯一使命"
+            },
+            "number": 1,
+            "important": false
+          },
+          {
+            "id": "63846",
+            "selected": false,
+            "x": -3793,
+            "y": -1733,
+            "major": true,
+            "label": {
+              "zh-CN": "撕开裂隙",
+              "zh-TW": "撕開裂口"
+            },
+            "number": 2,
+            "important": false
+          },
+          {
+            "id": "52868",
+            "selected": false,
+            "x": -2965,
+            "y": -1729,
+            "label": {
+              "zh-CN": "血肉之花",
+              "zh-TW": "血肉之花"
+            }
+          },
+          {
+            "id": "57514",
+            "selected": false,
+            "x": -4076,
+            "y": -1626,
+            "major": true,
+            "label": {
+              "zh-CN": "塑造锁链",
+              "zh-TW": "鎖鏈塑形"
+            },
+            "number": 3,
+            "important": false
+          },
+          {
+            "id": "2691",
+            "selected": false,
+            "x": -3523,
+            "y": -1622,
+            "label": {
+              "zh-CN": "孕育赠礼数量",
+              "zh-TW": "胎贈數量"
+            }
+          },
+          {
+            "id": "52664",
+            "selected": false,
+            "x": -3914,
+            "y": -1459,
+            "label": {
+              "zh-CN": "虫巢之血数量",
+              "zh-TW": "巢裔之血數量"
+            }
+          },
+          {
+            "id": "7110",
+            "selected": false,
+            "x": -3632,
+            "y": -1452,
+            "label": {
+              "zh-CN": "反应蜂籽",
+              "zh-TW": "反應性巢種"
+            }
+          },
+          {
+            "id": "24869",
+            "selected": false,
+            "x": -3362,
+            "y": -1434,
+            "label": {
+              "zh-CN": "挑衅虫群",
+              "zh-TW": "激惹巢群"
+            }
+          },
+          {
+            "id": "16962",
+            "selected": false,
+            "x": -3111,
+            "y": -1428,
+            "label": {
+              "zh-CN": "锁链研究",
+              "zh-TW": "枷鎖研習"
+            }
+          },
+          {
+            "id": "24877",
+            "selected": false,
+            "x": -4176,
+            "y": -1394,
+            "label": {
+              "zh-CN": "虫巢之血数量",
+              "zh-TW": "巢裔之血數量"
+            }
+          },
+          {
+            "id": "13553",
+            "selected": true,
+            "x": -2893,
+            "y": -1368,
+            "label": {
+              "zh-CN": "虫巢之血数量",
+              "zh-TW": "巢裔之血數量"
+            },
+            "number": 4,
+            "important": true
+          },
+          {
+            "id": "17695",
+            "selected": false,
+            "x": -3564,
+            "y": -1209,
+            "label": {
+              "zh-CN": "虫巢之血数量",
+              "zh-TW": "巢裔之血數量"
+            }
+          },
+          {
+            "id": "29245",
+            "selected": false,
+            "x": -2597,
+            "y": -1200,
+            "label": {
+              "zh-CN": "增长财富",
+              "zh-TW": "增長財富"
+            }
+          },
+          {
+            "id": "63809",
+            "selected": false,
+            "x": -3860,
+            "y": -1198,
+            "label": {
+              "zh-CN": "现实创伤",
+              "zh-TW": "現實之殤"
+            }
+          },
+          {
+            "id": "56019",
+            "selected": false,
+            "x": -3223,
+            "y": -1181,
+            "label": {
+              "zh-CN": "虫巢之血数量",
+              "zh-TW": "巢裔之血數量"
+            }
+          },
+          {
+            "id": "53394",
+            "selected": false,
+            "x": -4142,
+            "y": -1161,
+            "label": {
+              "zh-CN": "风险时刻",
+              "zh-TW": "風險時刻"
+            }
+          },
+          {
+            "id": "4050",
+            "selected": false,
+            "x": -3433,
+            "y": -1127,
+            "label": {
+              "zh-CN": "虫巢之血数量",
+              "zh-TW": "巢裔之血數量"
+            }
+          },
+          {
+            "id": "24392",
+            "selected": false,
+            "x": -3793,
+            "y": -975,
+            "label": {
+              "zh-CN": "孕育赠礼数量",
+              "zh-TW": "胎贈數量"
+            }
+          },
+          {
+            "id": "53248",
+            "selected": false,
+            "x": -2843,
+            "y": -973,
+            "label": {
+              "zh-CN": "精致设计",
+              "zh-TW": "精緻設計"
+            }
+          },
+          {
+            "id": "36793",
+            "selected": false,
+            "x": -4257,
+            "y": -962,
+            "label": {
+              "zh-CN": "精华转移",
+              "zh-TW": "精髓移轉"
+            }
+          },
+          {
+            "id": "28090",
+            "selected": false,
+            "x": -3991,
+            "y": -944,
+            "label": {
+              "zh-CN": "孕育赠礼数量",
+              "zh-TW": "胎贈數量"
+            }
+          },
+          {
+            "id": "48183",
+            "selected": true,
+            "x": -3175,
+            "y": -902,
+            "label": {
+              "zh-CN": "狂乱侵袭",
+              "zh-TW": "瘋狂入侵"
+            },
+            "number": 5,
+            "important": true
+          },
+          {
+            "id": "12119",
+            "selected": false,
+            "x": -2586,
+            "y": -892,
+            "label": {
+              "zh-CN": "孕育赠礼数量",
+              "zh-TW": "胎贈數量"
+            }
+          },
+          {
+            "id": "63540",
+            "selected": false,
+            "x": -3447,
+            "y": -878,
+            "label": {
+              "zh-CN": "肿胀虫巢",
+              "zh-TW": "腫脹巢穴"
+            }
+          },
+          {
+            "id": "28372",
+            "selected": false,
+            "x": -4148,
+            "y": -789,
+            "label": {
+              "zh-CN": "孕育赠礼数量",
+              "zh-TW": "胎贈數量"
+            }
+          },
+          {
+            "id": "12042",
+            "selected": false,
+            "x": -2942,
+            "y": -735,
+            "label": {
+              "zh-CN": "孕育赠礼数量",
+              "zh-TW": "胎贈數量"
+            }
+          },
+          {
+            "id": "4871",
+            "selected": false,
+            "x": -3938,
+            "y": -724,
+            "major": true,
+            "label": {
+              "zh-CN": "繁育计划",
+              "zh-TW": "育種計畫"
+            },
+            "number": 6,
+            "important": false
+          },
+          {
+            "id": "1686",
+            "selected": true,
+            "x": -3144,
+            "y": -615,
+            "label": {
+              "zh-CN": "孕育赠礼数量",
+              "zh-TW": "胎贈數量"
+            },
+            "number": 7,
+            "important": true
+          },
+          {
+            "id": "29987",
+            "selected": false,
+            "x": -3558,
+            "y": -592,
+            "label": {
+              "zh-CN": "孕育赠礼数量",
+              "zh-TW": "胎贈數量"
+            }
+          },
+          {
+            "id": "21252",
+            "selected": false,
+            "x": -2829,
+            "y": -527,
+            "label": {
+              "zh-CN": "多样控制",
+              "zh-TW": "多樣控制"
+            }
+          },
+          {
+            "id": "18365",
+            "selected": false,
+            "x": -3891,
+            "y": -417,
+            "label": {
+              "zh-CN": "虫巢之血数量",
+              "zh-TW": "巢裔之血數量"
+            }
+          },
+          {
+            "id": "25547",
+            "selected": false,
+            "x": -3129,
+            "y": -351,
+            "label": {
+              "zh-CN": "虫巢之血数量",
+              "zh-TW": "巢裔之血數量"
+            }
+          },
+          {
+            "id": "5477",
+            "x": -3492,
+            "y": -282,
+            "selected": true,
+            "start": true
+          }
+        ],
+        "edges": [
+          [
+            "12042",
+            "53248"
+          ],
+          [
+            "12119",
+            "29245"
+          ],
+          [
+            "13553",
+            "52868"
+          ],
+          [
+            "1686",
+            "48183"
+          ],
+          [
+            "17695",
+            "7110"
+          ],
+          [
+            "18365",
+            "4871"
+          ],
+          [
+            "21252",
+            "12042"
+          ],
+          [
+            "21252",
+            "12119"
+          ],
+          [
+            "24392",
+            "4871"
+          ],
+          [
+            "24392",
+            "63809"
+          ],
+          [
+            "24869",
+            "2691"
+          ],
+          [
+            "24877",
+            "57514"
+          ],
+          [
+            "25547",
+            "21252"
+          ],
+          [
+            "2691",
+            "24620"
+          ],
+          [
+            "28090",
+            "53394"
+          ],
+          [
+            "28372",
+            "36793"
+          ],
+          [
+            "29987",
+            "63540"
+          ],
+          [
+            "4050",
+            "24869"
+          ],
+          [
+            "48183",
+            "13553"
+          ],
+          [
+            "48183",
+            "56019"
+          ],
+          [
+            "4871",
+            "28090"
+          ],
+          [
+            "4871",
+            "28372"
+          ],
+          [
+            "52664",
+            "63846"
+          ],
+          [
+            "53394",
+            "24877"
+          ],
+          [
+            "5477",
+            "1686"
+          ],
+          [
+            "5477",
+            "18365"
+          ],
+          [
+            "5477",
+            "25547"
+          ],
+          [
+            "5477",
+            "29987"
+          ],
+          [
+            "56019",
+            "16962"
+          ],
+          [
+            "63540",
+            "17695"
+          ],
+          [
+            "63540",
+            "4050"
+          ],
+          [
+            "63809",
+            "52664"
+          ]
+        ],
+        "legend": [
+          {
+            "id": "24620",
+            "selected": false,
+            "x": -3454,
+            "y": -1854,
+            "major": true,
+            "label": {
+              "zh-CN": "唯一目的",
+              "zh-TW": "唯一使命"
+            },
+            "number": 1,
+            "important": false
+          },
+          {
+            "id": "63846",
+            "selected": false,
+            "x": -3793,
+            "y": -1733,
+            "major": true,
+            "label": {
+              "zh-CN": "撕开裂隙",
+              "zh-TW": "撕開裂口"
+            },
+            "number": 2,
+            "important": false
+          },
+          {
+            "id": "57514",
+            "selected": false,
+            "x": -4076,
+            "y": -1626,
+            "major": true,
+            "label": {
+              "zh-CN": "塑造锁链",
+              "zh-TW": "鎖鏈塑形"
+            },
+            "number": 3,
+            "important": false
+          },
+          {
+            "id": "13553",
+            "selected": true,
+            "x": -2893,
+            "y": -1368,
+            "label": {
+              "zh-CN": "虫巢之血数量",
+              "zh-TW": "巢裔之血數量"
+            },
+            "number": 4,
+            "important": true
+          },
+          {
+            "id": "48183",
+            "selected": true,
+            "x": -3175,
+            "y": -902,
+            "label": {
+              "zh-CN": "狂乱侵袭",
+              "zh-TW": "瘋狂入侵"
+            },
+            "number": 5,
+            "important": true
+          },
+          {
+            "id": "4871",
+            "selected": false,
+            "x": -3938,
+            "y": -724,
+            "major": true,
+            "label": {
+              "zh-CN": "繁育计划",
+              "zh-TW": "育種計畫"
+            },
+            "number": 6,
+            "important": false
+          },
+          {
+            "id": "1686",
+            "selected": true,
+            "x": -3144,
+            "y": -615,
+            "label": {
+              "zh-CN": "孕育赠礼数量",
+              "zh-TW": "胎贈數量"
+            },
+            "number": 7,
+            "important": true
+          }
+        ],
+        "viewBox": "-4392 -1989 1941 1842"
+      },
+      "partial": false,
+      "details": [],
+      "spent": 3,
+      "budget": 32,
+      "nodes": [
+        {
+          "id": "1686",
+          "label": {
+            "zh-CN": "孕育赠礼数量",
+            "zh-TW": "胎贈數量"
+          },
+          "rank": 1
+        },
+        {
+          "id": "48183",
+          "label": {
+            "zh-CN": "狂乱侵袭",
+            "zh-TW": "瘋狂入侵"
+          },
+          "rank": 1
+        },
+        {
+          "id": "13553",
+          "label": {
+            "zh-CN": "虫巢之血数量",
+            "zh-TW": "巢裔之血數量"
+          },
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "kind": "rune",
+      "mechanic": {
+        "zh-CN": "多里亚尼的科学之道",
+        "zh-TW": "多里亞尼的科學"
+      },
+      "status": "provided",
+      "tags": [
+        "source_confirmed"
+      ],
+      "activity": null,
+      "condition": null,
+      "diagram": {
+        "slots": [
+          {
+            "id": "DoryaniKeystone1",
+            "selected": true,
+            "label": {
+              "zh-CN": "缝合血肉",
+              "zh-TW": "血肉縫補"
+            }
+          },
+          {
+            "id": "DoryaniKeystone2",
+            "selected": false,
+            "label": {
+              "zh-CN": "陈年腐化",
+              "zh-TW": "古代腐化"
+            }
+          },
+          {
+            "id": "DoryaniKeystone3",
+            "selected": false,
+            "label": {
+              "zh-CN": "进化压力",
+              "zh-TW": "演化壓力"
+            }
+          },
+          {
+            "id": "DoryaniKeystone4",
+            "selected": true,
+            "label": {
+              "zh-CN": "改良校准",
+              "zh-TW": "進階校準"
+            }
+          },
+          {
+            "id": "DoryaniKeystone5",
+            "selected": false,
+            "label": {
+              "zh-CN": "解除保险",
+              "zh-TW": "解除安全鎖"
+            }
+          },
+          {
+            "id": "DoryaniKeystone6",
+            "selected": false,
+            "label": {
+              "zh-CN": "谨慎采购",
+              "zh-TW": "謹慎採購"
+            }
+          },
+          {
+            "id": "DoryaniKeystone7",
+            "selected": false,
+            "label": {
+              "zh-CN": "易爆链路",
+              "zh-TW": "不穩定連結"
+            }
+          },
+          {
+            "id": "DoryaniKeystone8",
+            "selected": false,
+            "label": {
+              "zh-CN": "机械守卫",
+              "zh-TW": "機械守衛"
+            }
+          },
+          {
+            "id": "DoryaniKeystone9",
+            "selected": false,
+            "label": {
+              "zh-CN": "暗藏规律",
+              "zh-TW": "隱藏規律"
+            }
+          },
+          {
+            "id": "DoryaniKeystone10",
+            "selected": false,
+            "label": {
+              "zh-CN": "截断江河",
+              "zh-TW": "截流攔河"
+            }
+          },
+          {
+            "id": "DoryaniKeystone11",
+            "selected": false,
+            "label": {
+              "zh-CN": "伟大遗迹",
+              "zh-TW": "偉大遺跡"
+            }
+          },
+          {
+            "id": "DoryaniKeystone12",
+            "selected": false,
+            "label": {
+              "zh-CN": "斩首蛇头",
+              "zh-TW": "蛇首"
+            }
+          }
+        ]
+      },
+      "partial": false,
+      "details": [],
+      "spent": 2,
+      "budget": 4,
+      "nodes": [
+        {
+          "id": "DoryaniKeystone1",
+          "label": {
+            "zh-CN": "缝合血肉",
+            "zh-TW": "血肉縫補"
+          },
+          "rank": 1
+        },
+        {
+          "id": "DoryaniKeystone4",
+          "label": {
+            "zh-CN": "改良校准",
+            "zh-TW": "進階校準"
+          },
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "kind": "rune",
+      "mechanic": {
+        "zh-CN": "希尔达的狩猎之道",
+        "zh-TW": "希爾妲的狩獵"
+      },
+      "status": "provided",
+      "tags": [
+        "source_confirmed"
+      ],
+      "activity": null,
+      "condition": null,
+      "diagram": {
+        "slots": [
+          {
+            "id": "HildaKeystone1",
+            "selected": true,
+            "label": {
+              "zh-CN": "繁殖季节",
+              "zh-TW": "繁殖季節"
+            }
+          },
+          {
+            "id": "HildaKeystone2",
+            "selected": false,
+            "label": {
+              "zh-CN": "强横猎物",
+              "zh-TW": "強悍獵物"
+            }
+          },
+          {
+            "id": "HildaKeystone3",
+            "selected": false,
+            "label": {
+              "zh-CN": "传疫腐尸",
+              "zh-TW": "瘡痍之地"
+            }
+          },
+          {
+            "id": "HildaKeystone4",
+            "selected": false,
+            "label": {
+              "zh-CN": "危险游戏",
+              "zh-TW": "危險獵局"
+            }
+          },
+          {
+            "id": "HildaKeystone5",
+            "selected": false,
+            "label": {
+              "zh-CN": "噬魂者",
+              "zh-TW": "噬魂者"
+            }
+          },
+          {
+            "id": "HildaKeystone6",
+            "selected": false,
+            "label": {
+              "zh-CN": "德莱契之意志",
+              "zh-TW": "魔幻之志"
+            }
+          },
+          {
+            "id": "HildaKeystone7",
+            "selected": true,
+            "label": {
+              "zh-CN": "万灵召唤",
+              "zh-TW": "靈魂呼喚"
+            }
+          },
+          {
+            "id": "HildaKeystone8",
+            "selected": false,
+            "label": {
+              "zh-CN": "远古铭文",
+              "zh-TW": "遠古銘文"
+            }
+          },
+          {
+            "id": "HildaKeystone9",
+            "selected": false,
+            "label": {
+              "zh-CN": "致命适应",
+              "zh-TW": "致命適應"
+            }
+          },
+          {
+            "id": "HildaKeystone10",
+            "selected": false,
+            "label": {
+              "zh-CN": "耐心驱猎",
+              "zh-TW": "耐心圍獵"
+            }
+          },
+          {
+            "id": "HildaKeystone11",
+            "selected": false,
+            "label": {
+              "zh-CN": "开膛破肚",
+              "zh-TW": "開膛剝皮"
+            }
+          },
+          {
+            "id": "HildaKeystone12",
+            "selected": false,
+            "label": {
+              "zh-CN": "占据之地",
+              "zh-TW": "宣示領地"
+            }
+          }
+        ]
+      },
+      "partial": false,
+      "details": [],
+      "spent": 2,
+      "budget": 4,
+      "nodes": [
+        {
+          "id": "HildaKeystone1",
+          "label": {
+            "zh-CN": "繁殖季节",
+            "zh-TW": "繁殖季節"
+          },
+          "rank": 1
+        },
+        {
+          "id": "HildaKeystone7",
+          "label": {
+            "zh-CN": "万灵召唤",
+            "zh-TW": "靈魂呼喚"
+          },
+          "rank": 1
+        }
+      ]
+    }
+  ],
+  "setups": {
+    "tablets": {
+      "status": "provided",
+      "facts": [],
+      "labels": []
+    },
+    "maps": {
+      "status": "provided",
+      "facts": [
+        {
+          "text": {
+            "zh-CN": "示例区域",
+            "zh-TW": "範例區域"
+          },
+          "provenance": "source_confirmed",
+          "label": {
+            "zh-CN": "区域",
+            "zh-TW": "區域"
+          },
+          "group": "base"
+        },
+        {
+          "text": {
+            "zh-CN": "物品稀有度",
+            "zh-TW": "物品稀有度"
+          },
+          "provenance": "default_recommendation",
+          "label": {
+            "zh-CN": "优先",
+            "zh-TW": "優先"
+          },
+          "group": "filter"
+        }
+      ]
+    },
+    "boss": {
+      "status": "not_applicable",
+      "facts": []
+    },
+    "build": {
+      "status": "not_provided",
+      "facts": []
+    }
+  },
+  "patchLabel": "1.0.0a",
+  "leagueLabel": {
+    "zh-CN": "合成赛季",
+    "zh-TW": "合成賽季"
+  },
+  "income": [
+    {
+      "text": {
+        "zh-CN": "合成示例",
+        "zh-TW": "合成範例"
+      },
+      "provenance": "default_recommendation",
+      "label": {
+        "zh-CN": "示例掉落",
+        "zh-TW": "範例掉落"
+      },
+      "amount": 10,
+      "currency": "divine",
+      "income": true,
+      "group": "stat"
+    },
+    {
+      "text": {
+        "zh-CN": "合成示例",
+        "zh-TW": "合成範例"
+      },
+      "provenance": "default_recommendation",
+      "label": {
+        "zh-CN": "示例掉落",
+        "zh-TW": "範例掉落"
+      },
+      "amount": 8,
+      "currency": "chaos",
+      "income": true,
+      "group": "stat"
+    },
+    {
+      "text": {
+        "zh-CN": "合成示例",
+        "zh-TW": "合成範例"
+      },
+      "provenance": "default_recommendation",
+      "label": {
+        "zh-CN": "示例掉落",
+        "zh-TW": "範例掉落"
+      },
+      "amount": 2,
+      "currency": "exalted",
+      "income": true,
+      "group": "stat"
+    },
+    {
+      "text": {
+        "zh-CN": "每小时",
+        "zh-TW": "每小時"
+      },
+      "provenance": "default_recommendation",
+      "label": {
+        "zh-CN": "收益",
+        "zh-TW": "收益"
+      },
+      "amount": 10,
+      "currency": "divine",
+      "income": true,
+      "group": "claim"
+    },
+    {
+      "text": {
+        "zh-CN": "稀有装备",
+        "zh-TW": "稀有裝備"
+      },
+      "provenance": "default_recommendation",
+      "label": {
+        "zh-CN": "底材",
+        "zh-TW": "底材"
+      },
+      "income": true,
+      "group": "loot"
+    },
+    {
+      "text": {
+        "zh-CN": "猎首",
+        "zh-TW": "獵首"
+      },
+      "provenance": "default_recommendation",
+      "label": {
+        "zh-CN": "传奇",
+        "zh-TW": "傳奇"
+      },
+      "income": true,
+      "group": "jackpot"
+    }
+  ],
+  "highlights": [
+    {
+      "text": {
+        "zh-CN": "优先处理示例目标",
+        "zh-TW": "優先處理範例目標"
+      },
+      "provenance": "source_confirmed"
+    }
+  ],
+  "cautions": [
+    {
+      "text": {
+        "zh-CN": "此数据仅用于布局测试",
+        "zh-TW": "此資料僅用於版面測試"
+      },
+      "provenance": "default_recommendation"
+    }
+  ],
+  "economy": {
+    "basis": "not_provided",
+    "authorClaim": null,
+    "failedRuns": null,
+    "timingScope": {
+      "zh-CN": "未提供",
+      "zh-TW": "未提供"
+    },
+    "durationHours": null,
+    "runCount": null,
+    "completeCosts": false,
+    "unpriced": [],
+    "unknownCosts": [],
+    "hasRows": false,
+    "historicalRevaluation": false,
+    "marketValued": false,
+    "valuedAt": [],
+    "regularSubtotal": null,
+    "jackpotSubtotal": null,
+    "unclassifiedSubtotal": null,
+    "knownCosts": null,
+    "netRegular": null,
+    "netWithJackpot": null,
+    "hourlyRegular": null,
+    "hourlyWithJackpot": null,
+    "perRunRegular": null,
+    "perRunWithJackpot": null
+  }
+}

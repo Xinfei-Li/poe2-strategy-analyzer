@@ -1,0 +1,80 @@
+{
+  "productCommit": "2d62b1e5a54a6654092b9077e3086e502d5b4811",
+  "iconSha256": {},
+  "rendererVersion": "1.2.2",
+  "strategySchemaVersion": "1.1.0",
+  "registryVersion": "atlas-1",
+  "demo": true,
+  "reviewStatus": "not_reviewed",
+  "analysisCalls": 0,
+  "networkRequests": 0,
+  "exportedAt": "2026-12-22T09:07:18.805321+00:00",
+  "environment": {
+    "python": "3.13.3",
+    "chromium": "153.0.8010.12",
+    "playwright": "1.63.0",
+    "platform": "Windows"
+  },
+  "publicStrategy": {
+    "file": "strategy.public.json",
+    "sha256": "63fb83c8c22613311020bfdf5f6d64d10cdf00eaecba2d4a685f2ce9754ff407"
+  },
+  "outputs": [
+    {
+      "file": "standard-full.zh-CN.png",
+      "template": "standard-full",
+      "locale": "zh-CN",
+      "width": 1080,
+      "height": 6053,
+      "sha256": "d53f20ae090766421324e34126e8cb64a6c86fe3b7502de39b3b3616f7835d43",
+      "layout": {
+        "height": 6053,
+        "width": 1080,
+        "watermark": {
+          "baselineDelta": 0,
+          "height": 36.390625,
+          "leftInset": 40,
+          "rightInset": 40,
+          "gap": 321.375,
+          "leftText": "Made with GitHub · PoE2 Strategy Analyzer",
+          "rightText": "墨客 MOK3 · 整理制作",
+          "textOnly": true,
+          "singleLine": true,
+          "fits": true
+        },
+        "titleLines": 1,
+        "titleFits": true,
+        "contentFits": true,
+        "minNodeFontPx": 25.575662220552317
+      }
+    },
+    {
+      "file": "standard-full.zh-TW.png",
+      "template": "standard-full",
+      "locale": "zh-TW",
+      "width": 1080,
+      "height": 6055,
+      "sha256": "0fbcb6c382b61f07c819b7a1653f00ed0204e30540091b210ba91161a8ac8924",
+      "layout": {
+        "height": 6055,
+        "width": 1080,
+        "watermark": {
+          "baselineDelta": 0,
+          "height": 36.390625,
+          "leftInset": 40,
+          "rightInset": 40,
+          "gap": 321.375,
+          "leftText": "Made with GitHub · PoE2 Strategy Analyzer",
+          "rightText": "墨客 MOK3 · 整理制作",
+          "textOnly": true,
+          "singleLine": true,
+          "fits": true
+        },
+        "titleLines": 1,
+        "titleFits": true,
+        "contentFits": true,
+        "minNodeFontPx": 25.575662220552317
+      }
+    }
+  ]
+}
