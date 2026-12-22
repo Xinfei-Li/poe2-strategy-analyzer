@@ -67,6 +67,14 @@ class AtlasTests(unittest.TestCase):
         self.assertFalse(point["important"])
         self.assertNotIn("敕令余波", self.html())
 
+    def test_selected_non_choice_is_a_dot(self):
+        self.trees[0]["selections"][1]["choice"] = 2
+        tree = public_strategy(validate(self.data))["trees"][0]
+        point = next(n for n in tree["diagram"]["points"] if n["id"] == "10745")
+        self.assertTrue(point["selected"])
+        self.assertNotIn("number", point)
+        self.assertIn("<b>●</b>敕令余波", self.html())
+
     def test_grid_observation(self):
         panel = self.trees[-1]
         panel["observedSlots"] = [2, 8]

@@ -25,7 +25,7 @@
     </svg>
     <div><ol class="node-key">
       {% for point in diagram.legend if point.important %}
-        <li class="{{ 'lit' if point.selected else 'dim' }}"><b>{{ point.number }}</b>{{ label(point) }}</li>
+        <li class="{{ 'lit' if point.selected else 'dim' }}"><b>{{ point.number | default("●") }}</b>{{ label(point) }}</li>
       {% endfor %}
     </ol>{{ facts(notes) }}</div>
   </div>

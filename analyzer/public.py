@@ -31,7 +31,12 @@ def atlas_diagram(graph, selections, tree):
     choices = any("choice" in selection for selection in selections.values())
     for number, node in enumerate(legend, 1):
         selection = selections.get(node["id"], {})
-        node["number"] = selection.get("choice", "?" if choices else number)
+        if not choices:
+            node["number"] = number
+        elif "choice" in selection:
+            node["number"] = selection["choice"]
+        elif node.get("major") and node["selected"]:
+            node["number"] = "?"
         node["important"] = selection.get("important", not choices or node["selected"])
 
     x, y = graph["origin"]
@@ -93,7 +98,8 @@ def public_strategy(data):
                          if tree.get("partial") else [],
                 "details": [facts[ref] for ref in tree["factIds"]
                             if not tree.get("partial") or ref not in {i["factId"] for i in selections.values()}]
-                           if tree.get("partial") or tree.get("observedSlots") else [],
+                           if tree.get("partial") or tree.get("observedSlots")
+                           or any("choice" in item for item in selections.values()) else [],
                 "spent": sum(item["rank"] for item in selections.values()), "budget": graph["budget"],
                 "nodes": [{"id": key, "label": labels.get(key), "rank": item["rank"]}
                           for key, item in selections.items()],
