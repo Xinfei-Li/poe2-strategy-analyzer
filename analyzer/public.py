@@ -111,6 +111,7 @@ def public_strategy(data):
                 "kind": tree["kind"], "mechanic": graph["label"], "status": tree["status"],
                 "tags": tags(refs), "activity": tree.get("activity"), "condition": tree.get("condition"),
                 "diagram": diagram,
+                **({"badgeKind": tree["treeId"]} if tree["kind"] == "rune" else {}),
                 "partial": tree.get("partial", False),
                 "details": [facts[ref] for ref in tree["factIds"] if ref not in described]
                            if annotated or tree.get("observedSlots") else [],

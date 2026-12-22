@@ -51,7 +51,7 @@ Set-Location $work
 
 [简体示例](docs/examples/standard-full.zh-CN.png) · [繁體範例](docs/examples/standard-full.zh-TW.png) 使用 `fixtures/atlas.json` 生成。交付时请将两张图与同批生成的 `manifest.json`、`strategy.public.json` 一起保存。
 
-各节内的石块编号按显示顺序排列。石板示范省略剩余使用次数，天赋缺项说明单独成框。人工审核通过后，`review.dataHash` 必须匹配当前内容才会显示通过状态和审核日期。修改内容后重新出图会恢复未经人工审核。详见[审核记录](docs/wiki/JSON-and-outputs.md#人工审核)。
+石板沿用石块编号，其余子块按内容使用原创 SVG 徽章。石板示范省略剩余使用次数，天赋缺项说明单独成框。人工审核通过后，`review.dataHash` 必须匹配当前内容才会显示通过状态和审核日期。修改内容后重新出图会恢复未经人工审核。详见[审核记录](docs/wiki/JSON-and-outputs.md#人工审核)。
 
 ## 自备通货图标
 

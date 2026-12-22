@@ -1,9 +1,10 @@
+{% from 'badges.html' import badge %}
 {% macro stone(index) -%}
   <span class="stone" aria-hidden="true">{{ '%02d'|format(index) }}</span>
 {%- endmacro %}
 
-{% macro subheading(index, title) -%}
-  <h3 class="subheading">{{ stone(index) }}{{ title }}</h3>
+{% macro subheading(kind, title) -%}
+  <h3 class="subheading">{{ badge(kind) }}{{ title }}</h3>
 {%- endmacro %}
 
 {% macro tags(values) %}
@@ -50,7 +51,7 @@
       {% for tree in applicable %}
         <section class="tree">
           <header class="tree-head">
-            {{ subheading(loop.index, t('atlas') if tree.kind == 'atlas' else tree.mechanic[locale]) }}
+            {{ subheading(tree.kind, t('atlas') if tree.kind == 'atlas' else tree.mechanic[locale]) }}
             {{ tags(tree.tags) }}
           </header>
           {% if tree.nodes %}
@@ -79,7 +80,7 @@
 {% macro notes(title, entries) %}
   {% if visible_rows(entries) %}
     <section class="card">
-      <header class="section-head"><h2>{{ t(title) }}</h2></header>
+      <header class="section-head"><h2>{{ t(title) }}</h2>{{ badge(title) }}</header>
       {{ facts(entries, ordered=(title == 'highlights')) }}
     </section>
   {% endif %}
@@ -99,7 +100,7 @@
 {% macro setup(title, entry, verbose) %}
   {% if entry.status != 'not_applicable' %}
     <section class="card setup">
-      <header class="section-head"><h2>{{ t(title) }}</h2>
+      <header class="section-head"><h2>{{ t(title) }}</h2>{{ badge(title) }}
         {% if entry.status != 'provided' and not visible_rows(entry.facts) %}{{ tags([entry.status]) }}{% endif %}
       </header>
       {% for label in entry.labels | default([]) %}<p>{{ label[locale] }}</p>{% endfor %}

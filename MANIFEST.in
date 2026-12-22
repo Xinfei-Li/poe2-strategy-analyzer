@@ -42,6 +42,7 @@ include setup.py
 include specs/strategy-1.0.0.schema.json
 include specs/strategy.schema.json
 include templates/atlas.html
+include templates/badges.html
 include templates/base.html
 include templates/components.html
 include templates/economy.html

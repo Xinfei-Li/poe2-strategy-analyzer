@@ -51,7 +51,7 @@
         <div class="grid">
           {% for key in ['base','filter'] if grouped | selectattr('group','equalto',key) | list %}
             {% set rows = grouped | selectattr('group','equalto',key) | list %}
-            {% if rows %}<div class="panel">{{ subheading(loop.index, t(key)) }}{{ facts(grouped_filters(rows) if key == 'filter' else rows) }}</div>{% endif %}
+            {% if rows %}<div class="panel">{{ subheading(key, t(key)) }}{{ facts(grouped_filters(rows) if key == 'filter' else rows) }}</div>{% endif %}
           {% endfor %}
         </div>
       {% endif %}

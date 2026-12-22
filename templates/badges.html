@@ -1,0 +1,58 @@
+{% macro badge(kind) -%}
+<svg class="emblem" viewBox="0 0 72 85" aria-hidden="true" data-emblem="{{ kind }}">
+  {% set frames = {
+    'atlas':'M36 2 58 13 70 42 58 70 36 83 14 70 2 42 14 13Z',
+    'mechanic':'M36 3 47 14 65 12 61 32 70 44 58 59 57 73 36 82 15 73 14 59 2 44 11 32 7 12 25 14Z',
+    'hilda':'M9 5 36 15 63 5 68 38 57 64 36 82 15 64 4 38Z',
+    'jado':'M36 3 57 14 69 50 53 64 36 82 19 64 3 50 15 14Z',
+    'doryani':'M20 5H52L59 16 55 25 69 61 57 79H15L3 61 17 25 13 16Z',
+    'base':'M6 13 45 5 68 23 61 39 67 58 37 81 7 64 3 36Z',
+    'filter':'M4 13 36 4 68 13 62 61 45 78 27 78 10 61Z',
+    'loot':'M5 27 13 14 36 8 59 14 67 27 69 65 36 78 3 65Z',
+    'jackpot':'M36 2 48 21 64 15 60 33 71 43 55 53 57 69 44 65 36 83 25 65 10 70 14 52 1 43 14 33 9 16 26 21Z',
+    'build':'M36 3 66 14 64 49Q61 68 36 82Q11 68 8 49L6 14Z',
+    'highlights':'M14 6 36 14 58 6 69 25 63 61 36 81 9 61 3 25Z',
+    'cautions':'M36 5 69 65 62 76H10L3 65Z'
+  } %}
+  {% set frame = frames.get(kind, 'M36 3 66 24 62 62 36 82 10 62 6 24Z') %}
+  <path d="{{ frame }}" fill="#31322a" stroke="#9e8554" stroke-width="1.6"/>
+  <path d="{{ frame }}" transform="translate(3.6 4.25) scale(.9)" fill="#454437"/>
+  <path d="{{ frame }}" transform="translate(6.48 7.65) scale(.82)" fill="#292b25"/>
+  <g stroke="#e3c586" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+  {% if kind == 'atlas' %}
+    <circle cx="36" cy="42" r="22" stroke="#88734c" stroke-width="1.5"/>
+    <path d="M36 64V30M21 34 36 47 51 34M20 51 36 56 52 51"/>
+    {% for x,y in [(36,24),(21,34),(51,34),(20,51),(52,51),(36,64)] %}<circle cx="{{ x }}" cy="{{ y }}" r="3.5" fill="#554630"/>{% endfor %}
+  {% elif kind == 'hilda' %}
+    <path transform="translate(3.6 4.2) scale(.9)" d="M16 23Q48 17 55 59L16 23ZM15 61 55 21M44 23 56 20 53 32M17 51 17 59 25 59"/>
+  {% elif kind == 'jado' %}
+    <path d="M13 42Q36 17 59 42Q36 67 13 42ZM24 25 36 15 48 25M29 60 36 67 43 60"/>
+    <circle cx="36" cy="42" r="8"/><path d="M36 39V45"/>
+  {% elif kind == 'doryani' %}
+    <path d="M27 20H45M30 21V36L17 61Q16 65 21 65H51Q56 65 55 61L42 36V21M25 48Q33 44 39 48T49 48"/>
+    <circle cx="34" cy="56" r="2"/><circle cx="42" cy="60" r="1"/>
+  {% elif kind == 'mechanic' %}
+    <path d="M21 22H51M21 63H51M24 22Q24 35 36 42Q48 49 48 63M48 22Q48 35 36 42Q24 49 24 63"/>
+    <path d="M29 30H43L36 37ZM29 58 36 52 43 58Z" fill="#d5b574"/>
+  {% elif kind == 'base' %}
+    <path d="M35 18V65M17 23H48L56 30 48 37H17ZM52 43H24L16 50 24 57H52Z"/>
+  {% elif kind == 'filter' %}
+    <path d="M16 23H56L41 44V59L31 65V44ZM22 31H50"/>
+  {% elif kind == 'loot' %}
+    <path d="M14 39V33Q14 24 24 24H48Q58 24 58 33V60H14ZM14 39H31M41 39H58M23 25V59M49 25V59"/>
+    <path d="M31 36H41V46L36 50 31 46Z" fill="#d6b574"/>
+  {% elif kind == 'jackpot' %}
+    <path d="M36 16 41 36 58 43 41 48 36 69 31 48 14 43 31 36Z" fill="#514633"/>
+    <path d="M48 25H56M52 21V29M17 58H23M20 55V61"/>
+  {% elif kind == 'build' %}
+    <path d="M15 31 19 21 28 18 30 25Q36 31 42 25L44 18 53 21 57 31 48 36 46 56 36 63 26 56 24 36ZM24 36 36 42 48 36M36 42V55M19 21 24 36M53 21 48 36"/>
+  {% elif kind == 'highlights' %}
+    <path transform="translate(5.4 6.3) scale(.85)" d="M20 61 51 23 56 19 55 29 26 64M16 46 32 60M15 66 23 57M16 19 22 23 50 58M17 29 31 45M40 60 56 46M47 56 57 66"/>
+  {% elif kind == 'cautions' %}
+    <path d="M36 31V48M36 57V59" stroke-width="5"/>
+  {% else %}
+    <path d="M36 20 53 42 36 64 19 42ZM36 34 42 42 36 50 30 42Z"/>
+  {% endif %}
+  </g>
+</svg>
+{%- endmacro %}

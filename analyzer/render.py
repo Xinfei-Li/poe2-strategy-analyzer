@@ -24,7 +24,7 @@ TEMPLATES = {
 MAX_HEIGHT = 24_000
 MAX_PIXELS = 34_560_000
 PUBLIC_VERSION = "1.0.0"
-RENDERER_VERSION = "1.2.3"
+RENDERER_VERSION = "1.2.4"
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 
 ENV = Environment(loader=FileSystemLoader(ROOT / "templates"),

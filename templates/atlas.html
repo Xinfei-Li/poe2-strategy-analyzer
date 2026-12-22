@@ -42,7 +42,7 @@
       {% for tree in applicable | selectattr('kind', 'equalto', kind) %}
         <section class="allocation {{ kind }}{{ ' observed' if tree.details is defined and tree.details else '' }}">
           <header class="tree-head">
-            {{ subheading(loop.index, tree.mechanic[locale] if tree.mechanic is defined and tree.mechanic else t('atlas')) }}
+            {{ subheading(tree.badgeKind | default(kind), tree.mechanic[locale] if tree.mechanic is defined and tree.mechanic else t('atlas')) }}
             {% if tree.nodes %}<strong>{{ t('partial_tree') if tree.partial else tree.spent ~ ' / ' ~ tree.budget }}</strong>{% endif %}
           </header>
           {% if tree.activity is defined and tree.activity %}<p>{{ tree.activity[locale] }} · {{ tree.condition[locale] }}</p>{% endif %}

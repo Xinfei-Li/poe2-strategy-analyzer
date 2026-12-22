@@ -50,6 +50,7 @@
     "specs/strategy-1.0.0.schema.json",
     "specs/strategy.schema.json",
     "templates/atlas.html",
+    "templates/badges.html",
     "templates/base.html",
     "templates/components.html",
     "templates/economy.html",

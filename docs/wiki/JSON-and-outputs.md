@@ -44,7 +44,7 @@ modules.trees 数组的一项如下。f2 必须在 facts 中存在。
 
 ### v2 卡片
 
-各节子块共用石块编号，按可见顺序从 01 开始。天赋详情中有说明文字的 not_provided 条目独立成框。石板 observed 省略剩余次数。同一掉落的价格与风险写在一条事实里。
+石板保留原编号，其余子块由 templates/badges.html 按模块类型选择原创 SVG。符文面板按大师 ID 区分，未知类型使用通用菱形。天赋详情中有说明文字的 not_provided 条目独立成框。石板 observed 省略剩余次数。同一掉落的价格与风险写在一条事实里。
 
 以 fixtures/atlas.json 为完整样例。guide 可省略，文字都用 zh-CN 和 zh-TW 对象。
 

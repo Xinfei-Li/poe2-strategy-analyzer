@@ -200,8 +200,16 @@ class AtlasTests(unittest.TestCase):
         self.assertIn('<aside class="panel tree-note">子树未展示</aside>', html)
         self.assertEqual(html.count("子树未展示"), 1)
         for title in ("基础属性", "词缀筛选", "作者展示的战利品", "惊喜掉落"):
-            self.assertIn("</span>" + title + "</h3>", html)
-        self.assertGreaterEqual(html.count('class="stone"'), 9)
+            self.assertIn("</svg>" + title + "</h3>", html)
+        self.assertEqual(html.count('class="stone"'), 1)
+        for kind in ("atlas", "mechanic", "hilda", "doryani", "loot", "jackpot", "base", "filter", "build", "highlights"):
+            self.assertIn(f'data-emblem="{kind}"', html)
+
+    def test_badge_fallback(self):
+        from analyzer.render import ENV
+        badge = ENV.get_template("badges.html").module.badge
+        self.assertIn("M36 20 53 42", badge("new-module"))
+        self.assertNotIn("M36 20 53 42", badge("jado"))
 
     def test_adjacent_filter_labels(self):
         row = next(f for f in self.data["facts"] if f["id"] == "filter")
