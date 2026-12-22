@@ -204,6 +204,18 @@ class AtlasTests(unittest.TestCase):
             with self.assertRaises(ContractError):
                 validate(self.data)
 
+    def test_currency_icons_and_names(self):
+        for locale in ("zh-CN", "zh-TW"):
+            for currency in ("divine", "chaos", "exalted"):
+                data = public_strategy(validate(self.data))
+                data["_icons"] = {currency: "demo-icon"}
+                row = next(x for x in data["income"] if x.get("group") == "stat")
+                row.update(currency=currency, amount=33, text={locale: "單價"})
+                html = render_html(data, "standard-full", locale, get_locales()[locale])
+                label = get_locales()[locale][currency]
+                self.assertIn(f'<strong class="money">33 <img src="demo-icon" alt="{label}"></strong>', html)
+                self.assertIn(f"單價 · {label}", html)
+
     def test_reader_labels(self):
         for locale in ("zh-CN", "zh-TW"):
             data = public_strategy(validate(self.data))

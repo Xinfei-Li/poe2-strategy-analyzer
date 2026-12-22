@@ -91,3 +91,12 @@ Set-Location $work
 ### 可选的联网准备步骤
 
 确认用途符合 [GGG 使用条款](https://www.pathofexile.com/legal/terms-of-use-and-privacy-policy) 和 [PoE2DB 声明](https://poe2db.tw/us/General_disclaimer) 后，可在源码目录用 `python scripts/download_icons.py ./my-icons` 单独下载三张 WebP 到本机。脚本需要 curl，通过 HTTPS 访问 cdn.poe2db.tw，跳过已有文件。请将素材放在仓库外或忽略目录中。脚本不随渲染运行，下载也不授予再分发许可。
+
+正式交付含报价的攻略时，先准备图标，再使用默认语言和宽度渲染。大字金额旁显示图标，小字保留通货全称。
+
+```powershell
+python scripts/download_icons.py ./my-icons
+python -m analyzer render my-strategy.json --icon-dir ./my-icons --out guide
+```
+
+复现时使用同一版本、字体环境、策略文件和同一批图标。核对清单中的 `iconSha256` 后，比较简繁 PNG 的文件哈希。
