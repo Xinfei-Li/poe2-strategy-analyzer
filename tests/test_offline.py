@@ -106,6 +106,26 @@ class OfflineReleaseTests(unittest.TestCase):
         for item in [manifest["publicStrategy"], *manifest["outputs"]]:
             self.assertEqual(sha256((folder / item["file"]).read_bytes()).hexdigest(), item["sha256"])
 
+    def test_committed_examples_match_default_render(self):
+        examples = ROOT / "docs/examples"
+        expected = read_json(examples / "manifest.json")
+        with TemporaryDirectory() as tmp:
+            output = Path(tmp) / "examples"
+            result = self.command("render", ROOT / "fixtures/atlas.json", "--out", output)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            actual = read_json(output / "manifest.json")
+            for locale in ("zh-CN", "zh-TW"):
+                name = f"standard-full.{locale}.png"
+                with self.subTest(locale=locale):
+                    self.assertTrue(
+                        (output / name).read_bytes() == (examples / name).read_bytes(),
+                        f"{name} differs from the default render. Refresh docs/examples per README. "
+                        f"Rendered: {actual['outputs']}, environment: {actual['environment']}",
+                    )
+            self.assertEqual(actual["rendererVersion"], expected["rendererVersion"])
+            self.assertEqual(actual["publicStrategy"], expected["publicStrategy"])
+            self.assertEqual(actual["iconSha256"], expected["iconSha256"])
+
     def test_two_text_watermarks_and_offline_manifest(self):
         with TemporaryDirectory() as tmp:
             destination = Path(tmp) / "two"
