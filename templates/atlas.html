@@ -24,7 +24,7 @@
       {% endfor %}
     </svg>
     <div><ol class="node-key">
-      {% for point in diagram.legend %}
+      {% for point in diagram.legend if point.important %}
         <li class="{{ 'lit' if point.selected else 'dim' }}"><b>{{ point.number }}</b>{{ label(point) }}</li>
       {% endfor %}
     </ol>{{ facts(notes) }}</div>
@@ -32,7 +32,7 @@
 {% endmacro %}
 
 <section class="card tree-section">
-  <header class="section-head"><h2>{{ t('passives') }}</h2><span>{{ t('observations') if applicable | selectattr('partial','defined') | selectattr('partial') | list else t('allocation') }}</span></header>
+  <header class="section-head"><h2>{{ t('master' if applicable[0].kind == 'rune' else 'passives') }}</h2><span>{{ t('observations') if applicable | selectattr('partial','defined') | selectattr('partial') | list else t('allocation') }}</span></header>
   <div class="allocations">
     {% for kind in ['atlas', 'mechanic', 'rune'] %}
       {% for tree in applicable | selectattr('kind', 'equalto', kind) %}

@@ -5,8 +5,8 @@
   "mechanics": "League Mechanics",
   "tablets": "Tablet Setup",
   "maps": "Map or Ticket Setup",
-  "highlights": "Strategy Highlights",
-  "economy": "Profit Overview (For Reference)",
+  "highlights": "Strategy and bosses",
+  "economy": "Earnings",
   "generated": "Generated on",
   "historical_revaluation": "Historical drops revalued at the listed valuation dates.",
   "failed_runs": "Failed runs",
@@ -96,5 +96,8 @@
   "subtree": "Subtree",
   "allocation": "Gold indicates allocated nodes",
   "observations": "Observed choices",
-  "partial_tree": "Partial record"
+  "partial_tree": "Partial record",
+  "divine": "Divine Orb",
+  "chaos": "Chaos Orb",
+  "exalted": "Exalted Orb"
 }

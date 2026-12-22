@@ -1,9 +1,12 @@
 {% extends 'base.html' %}
 {% from 'components.html' import master, trees, setup, notes with context %}
 {% block modules %}
+  {{ trees(data.trees | rejectattr('kind', 'equalto', 'rune') | list) }}
+  {{ setup('tablets', data.setups.tablets, true) }}
   {{ master(data.master) }}
-  {{ trees(data.trees) }}
-  <div class="setup-grid">{% for key, entry in data.setups.items() %}{{ setup(key, entry, true) }}{% endfor %}</div>
+  {{ trees(data.trees | selectattr('kind', 'equalto', 'rune') | list) }}
+  {{ setup('maps', data.setups.maps, true) }}
+  {{ setup('build', data.setups.build, true) }}
   {{ notes('highlights', data.highlights) }}
   {% include 'economy.html' %}
   {{ notes('cautions', data.cautions) }}

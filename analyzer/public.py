@@ -29,7 +29,9 @@ def atlas_diagram(graph, selections, tree):
     nodes.sort(key=lambda node: (node["y"], node["x"]))
     legend = [node for node in nodes if node["selected"] or (node.get("major") and not tree.get("partial"))]
     for number, node in enumerate(legend, 1):
-        node["number"] = number
+        selection = selections.get(node["id"], {})
+        node["number"] = selection.get("choice", number)
+        node["important"] = selection.get("important", True)
 
     x, y = graph["origin"]
     nodes.append({"id": graph["start"], "x": x, "y": y, "selected": not tree.get("partial"), "start": True})
@@ -45,7 +47,8 @@ def atlas_diagram(graph, selections, tree):
 def public_strategy(data):
     """Build the rendering DTO. Source URLs and evidence are intentionally absent."""
     registry = registry_for(data)
-    facts = {fact["id"]: {"text": fact["text"], "provenance": fact["provenance"]}
+    facts = {fact["id"]: {k: fact[k] for k in ("text", "provenance", "label", "amount", "currency", "income")
+                          if k in fact}
              for fact in data["facts"]}
     modules = data["modules"]
     for group in ("display", "masters", "mechanics", "tabletIds"):
@@ -85,7 +88,7 @@ def public_strategy(data):
                 "tags": tags(refs), "activity": tree.get("activity"), "condition": tree.get("condition"),
                 "diagram": diagram,
                 "partial": tree.get("partial", False),
-                "notes": [facts[selections[node["id"]]["factId"]] for node in diagram["legend"]]
+                "notes": [facts[selections[node["id"]]["factId"]] for node in diagram["legend"] if node["important"]]
                          if tree.get("partial") else [],
                 "details": [facts[ref] for ref in tree["factIds"]
                             if not tree.get("partial") or ref not in {i["factId"] for i in selections.values()}]
@@ -116,6 +119,13 @@ def public_strategy(data):
             trees.append({"kind": "mechanic", "mechanic": name, "status": "not_provided",
                           "tags": [], "nodes": [], "edges": []})
 
+    boss = modules["boss"]
+    boss_ids = boss["factIds"] if boss["status"] != "not_applicable" else []
+    placed = {ref for key in ("maps", "tablets", "build")
+              if modules[key]["status"] != "not_applicable" for ref in modules[key]["factIds"]}
+    guide_ids = [ref for ref in dict.fromkeys(boss_ids + modules["highlights"]) if ref not in placed]
+    income = [key for key in guide_ids if facts[key].get("income")]
+    guide_ids = [key for key in guide_ids if key not in income]
     setups = {
         key: {"status": modules[key]["status"], "facts": [facts[ref] for ref in modules[key]["factIds"]]}
         for key in SETUPS
@@ -139,7 +149,9 @@ def public_strategy(data):
         "projectTranslationLocales": data.get("projectTranslationLocales", []),
         "vertical": vertical, "projectTranslation": data.get("projectTranslation", False),
         "trees": trees, "setups": setups,
-        "highlights": [facts[ref] for ref in modules["highlights"]],
+        "patchLabel": data.get("patchLabel"), "leagueLabel": data.get("leagueLabel"),
+        "income": [facts[key] for key in income],
+        "highlights": [facts[key] for key in guide_ids],
         "cautions": [facts[ref] for ref in modules["cautions"]],
         "economy": estimate(data["economy"]),
     }

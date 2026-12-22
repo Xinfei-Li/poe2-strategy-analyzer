@@ -525,6 +525,13 @@
       },
       "uniqueItems": true,
       "minItems": 1
+    },
+    "patchLabel": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+[a-z]?$"
+    },
+    "leagueLabel": {
+      "$ref": "#/$defs/localized"
     }
   },
   "required": [
@@ -604,6 +611,23 @@
             "minLength": 1
           },
           "uniqueItems": true
+        },
+        "label": {
+          "$ref": "#/$defs/localized"
+        },
+        "amount": {
+          "type": "number",
+          "minimum": 0
+        },
+        "currency": {
+          "enum": [
+            "divine",
+            "chaos",
+            "exalted"
+          ]
+        },
+        "income": {
+          "type": "boolean"
         }
       },
       "required": [
@@ -612,7 +636,15 @@
         "provenance",
         "confidence",
         "evidenceIds"
-      ]
+      ],
+      "dependentRequired": {
+        "amount": [
+          "currency"
+        ],
+        "currency": [
+          "amount"
+        ]
+      }
     },
     "selection": {
       "type": "object",
@@ -629,6 +661,14 @@
         "factId": {
           "type": "string",
           "minLength": 1
+        },
+        "choice": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 99
+        },
+        "important": {
+          "type": "boolean"
         }
       },
       "required": [

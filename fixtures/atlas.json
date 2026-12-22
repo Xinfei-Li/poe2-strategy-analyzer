@@ -49,12 +49,16 @@
     {
       "id": "f3",
       "text": {
-        "zh-CN": "碑牌成本未提供",
-        "zh-TW": "碑牌成本未提供"
+        "zh-CN": "成本未知",
+        "zh-TW": "成本未知"
       },
       "provenance": "not_provided",
       "confidence": null,
-      "evidenceIds": []
+      "evidenceIds": [],
+      "label": {
+        "zh-CN": "石板",
+        "zh-TW": "碑牌"
+      }
     },
     {
       "id": "f4",
@@ -75,6 +79,71 @@
       "provenance": "default_recommendation",
       "confidence": null,
       "evidenceIds": []
+    },
+    {
+      "id": "map",
+      "text": {
+        "zh-CN": "示例区域",
+        "zh-TW": "範例區域"
+      },
+      "provenance": "source_confirmed",
+      "confidence": null,
+      "evidenceIds": [],
+      "label": {
+        "zh-CN": "区域",
+        "zh-TW": "區域"
+      }
+    },
+    {
+      "id": "example-divine",
+      "text": {
+        "zh-CN": "合成示例",
+        "zh-TW": "合成範例"
+      },
+      "provenance": "default_recommendation",
+      "confidence": null,
+      "evidenceIds": [],
+      "income": true,
+      "amount": 10,
+      "currency": "divine",
+      "label": {
+        "zh-CN": "示例掉落",
+        "zh-TW": "範例掉落"
+      }
+    },
+    {
+      "id": "example-chaos",
+      "text": {
+        "zh-CN": "合成示例",
+        "zh-TW": "合成範例"
+      },
+      "provenance": "default_recommendation",
+      "confidence": null,
+      "evidenceIds": [],
+      "income": true,
+      "amount": 8,
+      "currency": "chaos",
+      "label": {
+        "zh-CN": "示例掉落",
+        "zh-TW": "範例掉落"
+      }
+    },
+    {
+      "id": "example-exalted",
+      "text": {
+        "zh-CN": "合成示例",
+        "zh-TW": "合成範例"
+      },
+      "provenance": "default_recommendation",
+      "confidence": null,
+      "evidenceIds": [],
+      "income": true,
+      "amount": 2,
+      "currency": "exalted",
+      "label": {
+        "zh-CN": "示例掉落",
+        "zh-TW": "範例掉落"
+      }
     }
   ],
   "modules": {
@@ -222,7 +291,7 @@
     "maps": {
       "status": "provided",
       "factIds": [
-        "f4"
+        "map"
       ]
     },
     "boss": {
@@ -234,7 +303,10 @@
       "factIds": []
     },
     "highlights": [
-      "f4"
+      "f4",
+      "example-divine",
+      "example-chaos",
+      "example-exalted"
     ],
     "cautions": [
       "f5"
@@ -265,5 +337,10 @@
   "demoRealms": {
     "zh-CN": "CN",
     "zh-TW": "TW"
+  },
+  "patchLabel": "1.0.0a",
+  "leagueLabel": {
+    "zh-CN": "合成赛季",
+    "zh-TW": "合成賽季"
   }
 }

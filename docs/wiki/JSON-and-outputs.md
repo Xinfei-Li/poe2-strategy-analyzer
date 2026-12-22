@@ -26,3 +26,10 @@ modules.trees 数组的一项如下。f2 必须在 facts 中存在。
 
 - 主树仅能核对零散选项时，设置 partial=true，selections 只填实际观察到的选项，factIds 列出相关事实。图中不推断路径或总点数，灰色代表未核实。仅讲解的节点写入事实，注明是否点亮待核实，不放入 selections。
 - 符文名与亮格分别可辨、对应关系未核实时，使用 observedSlots 数组，按从左至右、从上至下从 1 编号。亮格数须与 selections 数一致。用 factIds 分别说明选项来源。两种局部记录均使用 provided 状态，保留节点 ID 和预算校验。
+
+## 详细图的排版字段
+
+- 版本和赛季同栏。已核实的小版本可填顶层 patchLabel（如 1.0.0a），leagueLabel 填简繁名称。未核实则沿用注册表；服别供后台匹配使用。角色、分流、过滤器等只作内部证据，不放入展示事实。
+- 主树排在石板前，之后是大师面板。省略不适用的章节时自动连续编号。selection 可填 choice（1–99 的选项号），填 important=false 会隐藏右侧详情但保留图上数字。没有选项号时沿用位置编号。不要把位置编号当成选项依据。
+- facts 可用简繁 label 提供行名。攻坚和策略要点按事实 ID 合并。收益类事实放入 highlights 并填 income=true，需要数字卡时同时填 amount 和 currency（divine、chaos 或 exalted）。正文用通货全称。数字卡展示原始金额，不进行汇率换算。
+- `render --icon-dir ./my-icons` 从使用者自备目录按上述英文名加载透明 WebP 或 PNG，缺少时显示文字。长图随内容增加高度，超出安全上限时报错，不缩放正文。

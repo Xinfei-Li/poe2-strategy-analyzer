@@ -41,6 +41,10 @@ Set-Location $work
 
 打开 `detailed` 中两张 PNG。图上会保留合成数据与实际审核状态标签；人工填写数据并不等于经过人工审核。完整字段说明、支持范围和失败处理见 [QUICKSTART.md](QUICKSTART.md)。安装后的 `poe2-strategy` 命令与 `python -m analyzer` 等价。
 
+## 自备通货图标
+
+可选参数 `--icon-dir` 指向使用者自备的本机目录，例如 `python -m analyzer render my-strategy.json --out guide --icon-dir ./my-icons`。神圣石、混沌石、崇高石分别使用 divine.webp、chaos.webp、exalted.webp，也支持同名 PNG。建议透明方图，每张上限 1 MiB。缺图时显示通货全称。请自行确认素材使用许可，公开源码和安装包均不附带游戏图标。
+
 ## 输出与目录
 
 | 路径 | 内容 |

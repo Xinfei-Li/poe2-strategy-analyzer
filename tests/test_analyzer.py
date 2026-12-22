@@ -102,7 +102,7 @@ class RenderTests(unittest.TestCase):
         for template in TEMPLATES:
             html = render_html(boss, template, "zh-CN", strings["zh-CN"])
             self.assertNotIn('class="graph"', html)
-            self.assertIn(strings["zh-CN"]["boss"], html)
+            self.assertIn(strings["zh-CN"]["highlights"], html)
 
     def test_missing_locale_key_fails(self):
         raw = fixture()

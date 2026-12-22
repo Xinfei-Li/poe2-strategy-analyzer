@@ -48,6 +48,7 @@ def main(argv=None):
             command.add_argument("--languages", nargs="+", choices=[*LANGUAGES, "all"], default=["all"])
         if name == "render":
             command.add_argument("--templates", nargs="+", help=argparse.SUPPRESS)
+            command.add_argument("--icon-dir", type=Path, help="Local currency WebP or PNG directory")
             command.add_argument("--width", type=int, choices=[1080, 1440], help="Override canvas width")
     args = parser.parse_args(argv)
     if getattr(args, "templates", None):
@@ -80,7 +81,7 @@ def main(argv=None):
                 write_new(args.out, public_json_text({"publicVersion": PUBLIC_VERSION, **dto}))
                 print("OK: exported public JSON")
             else:
-                count = export(dto, args.out, TEMPLATES, languages, args.width)
+                count = export(dto, args.out, TEMPLATES, languages, args.width, icon_dir=args.icon_dir)
                 print(f"OK: generated {count} PNG files in {args.out}")
         return 0
     except ContractError as error:

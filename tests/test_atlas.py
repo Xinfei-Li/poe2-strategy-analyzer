@@ -49,6 +49,24 @@ class AtlasTests(unittest.TestCase):
         index = [p["id"] for p in tree["diagram"]["legend"]].index("10745")
         self.assertEqual(tree["notes"][index]["text"], self.data["facts"][0]["text"])
 
+    def test_guide_sections_currency_and_privacy(self):
+        self.data["modules"]["boss"].update(status="provided", factIds=["f4"])
+        html = self.html()
+        self.assertEqual(html.count("优先处理示例目标"), 1)
+        self.assertNotIn("服别", html)
+        self.assertIn("1.0.0a · 合成赛季", html)
+        self.assertLess(html.index("石板配置"), html.index("大师天赋"))
+        for name in ("神圣石", "混沌石", "崇高石"):
+            self.assertIn(name, html)
+
+    def test_choice_and_visibility(self):
+        self.trees[0]["selections"][0].update(choice=6, important=False)
+        tree = public_strategy(validate(self.data))["trees"][0]
+        point = next(n for n in tree["diagram"]["points"] if n["id"] == "10745")
+        self.assertEqual(point["number"], 6)
+        self.assertFalse(point["important"])
+        self.assertNotIn("敕令余波", self.html())
+
     def test_grid_observation(self):
         panel = self.trees[-1]
         panel["observedSlots"] = [2, 8]
@@ -113,13 +131,13 @@ class AtlasTests(unittest.TestCase):
     def test_demo_realms_and_date(self):
         for locale, realm in (("zh-CN", "国服"), ("zh-TW", "台服")):
             html = self.html(locale)
-            self.assertIn(f"<strong>{realm}</strong>", html)
+            self.assertNotIn(f"<strong>{realm}</strong>", html)
             self.assertIn("2026/12/21", html)
         self.data["demo"] = False
         with self.assertRaisesRegex(ContractError, "synthetic_only"):
             validate(self.data)
         self.data.pop("demoRealms")
-        self.assertIn("<strong>陸服</strong>", self.html("zh-TW"))
+        self.assertNotIn("陸服", self.html("zh-TW"))
 
     def test_geometry_and_legend(self):
         dto = public_strategy(validate(self.data))

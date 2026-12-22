@@ -17,8 +17,8 @@ from .contract import ContractError, LANGUAGES, ROOT, read_json, require
 TEMPLATES = {
     "standard-full": (1080, "template.standard"),
 }
-MAX_HEIGHT = 12_000
-MAX_PIXELS = 17_280_000
+MAX_HEIGHT = 24_000
+MAX_PIXELS = 34_560_000
 PUBLIC_VERSION = "1.0.0"
 RENDERER_VERSION = "1.2.1"
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
@@ -74,6 +74,25 @@ def format_number(value):
     return format(value, ",.2f").rstrip("0").rstrip(".")
 
 
+def currency_icons(directory):
+    from base64 import b64encode
+
+    images = {}
+    if directory:
+        for name in ("divine", "chaos", "exalted"):
+            for extension in ("webp", "png"):
+                path = Path(directory) / f"{name}.{extension}"
+                if path.is_file():
+                    require(path.stat().st_size <= 1024 * 1024, "currency_icon_too_large")
+                    raw = path.read_bytes()
+                    valid = raw.startswith(PNG_SIGNATURE) if extension == "png" else (
+                        raw.startswith(b"RIFF") and raw[8:12] == b"WEBP")
+                    require(valid, "invalid_currency_icon")
+                    images[name] = f"data:image/{extension};base64," + b64encode(raw).decode("ascii")
+                    break
+    return images
+
+
 def render_html(data, template_name, locale, messages):
     def t(key, **values):
         if key not in messages:
@@ -89,7 +108,7 @@ def render_html(data, template_name, locale, messages):
 
     return ENV.get_template(f"{template_name}.html").render(
         data=data, template_name=template_name, template_label=TEMPLATES[template_name][1],
-        locale=locale, t=t, date=date, number=format_number,
+        icons=data.get("_icons", {}), locale=locale, t=t, date=date, number=format_number,
     )
 
 
@@ -190,6 +209,8 @@ def draw(page, stage, data, template, locale, messages, width):
     page.set_viewport_size({"width": width, "height": 720})
     page.set_content(html, wait_until="load")
     page.evaluate("document.fonts.ready")
+    require(page.evaluate("Array.from(document.images).every(img => img.naturalWidth > 0)"),
+            "invalid_currency_icon")
     height, measures = layout(page, width)
     page.set_viewport_size({"width": width, "height": height})
     require(layout(page, width)[0] == height, "unstable_layout")
@@ -230,10 +251,11 @@ def checkpoint_draw(page, stage, checkpoint, data, template, locale, messages, w
     return row
 
 
-def export(data, output, templates, languages, width_override=None, *, checkpoint=None, private_preview=False):
+def export(data, output, templates, languages, width_override=None, *, checkpoint=None, private_preview=False, icon_dir=None):
     output = Path(output).resolve()
     require(not output.exists(), "output_directory_exists")
     locales = get_locales()
+    render_data = {**data, "_icons": currency_icons(icon_dir)}
     output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix=".poe2-", dir=output.parent) as temp:
         stage = Path(temp) / "result"
@@ -246,7 +268,7 @@ def export(data, output, templates, languages, width_override=None, *, checkpoin
             context.route("**/*", lambda route: route.abort())
             page = context.new_page()
             outputs = [
-                checkpoint_draw(page, stage, checkpoint, data, template, locale, locales[locale],
+                checkpoint_draw(page, stage, checkpoint, render_data, template, locale, locales[locale],
                      width_override or TEMPLATES[template][0])
                 for template in templates
                 for locale in languages

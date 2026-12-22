@@ -5,8 +5,8 @@
   "mechanics": "賽季玩法",
   "tablets": "碑牌配置",
   "maps": "地圖或門票配置",
-  "highlights": "策略要點",
-  "economy": "收益情況（供參考）",
+  "highlights": "攻堅與策略要點",
+  "economy": "收益參考",
   "generated": "生成日期",
   "historical_revaluation": "歷史掉落按所列估價日重新估算。",
   "failed_runs": "失敗場次",
@@ -96,5 +96,8 @@
   "subtree": "子樹",
   "allocation": "暖金為已選 · 灰色為未選",
   "observations": "金色為已見選項 · 灰色未核實",
-  "partial_tree": "局部紀錄 · 總點數未知"
+  "partial_tree": "局部紀錄 · 總點數未知",
+  "divine": "神聖石",
+  "chaos": "混沌石",
+  "exalted": "崇高石"
 }
