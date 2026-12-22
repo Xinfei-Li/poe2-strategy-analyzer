@@ -1,10 +1,10 @@
 {% from 'badges.html' import badge %}
 {% macro stone(index) -%}
-  <span class="stone" aria-hidden="true">{{ '%02d'|format(index) }}</span>
+  <span class="serial">{{ '%02d'|format(index) }}</span>
 {%- endmacro %}
 
-{% macro subheading(kind, title) -%}
-  <h3 class="subheading">{{ badge(kind) }}{{ title }}</h3>
+{% macro subheading(title) -%}
+  <h3 class="subheading">{{ title }}</h3>
 {%- endmacro %}
 
 {% macro tags(values) %}
@@ -16,7 +16,7 @@
   {% if module.status != 'not_applicable' %}
     <section class="card master">
       <header class="section-head">
-        <h2>{{ t('master') }}</h2>
+        <h2>{{ badge('master') }}{{ t('master') }}</h2>
         {% if module.options %}
           <span class="selection-count">{{ t('master_count', selected=module.options | selectattr('selected') | list | length, total=module.options | length) }}</span>
         {% endif %}
@@ -47,11 +47,11 @@
     {% include 'atlas.html' %}
   {% elif applicable %}
     <section class="card tree-section">
-      <header class="section-head"><h2>{{ t('passives') }}</h2></header>
+      <header class="section-head"><h2>{{ badge('atlas') }}{{ t('passives') }}</h2></header>
       {% for tree in applicable %}
         <section class="tree">
           <header class="tree-head">
-            {{ subheading(tree.kind, t('atlas') if tree.kind == 'atlas' else tree.mechanic[locale]) }}
+            {{ subheading(t('atlas') if tree.kind == 'atlas' else tree.mechanic[locale]) }}
             {{ tags(tree.tags) }}
           </header>
           {% if tree.nodes %}
@@ -80,7 +80,7 @@
 {% macro notes(title, entries) %}
   {% if visible_rows(entries) %}
     <section class="card">
-      <header class="section-head"><h2>{{ t(title) }}</h2>{{ badge(title) }}</header>
+      <header class="section-head"><h2>{{ badge(title) }}{{ t(title) }}</h2></header>
       {{ facts(entries, ordered=(title == 'highlights')) }}
     </section>
   {% endif %}
@@ -90,7 +90,7 @@
   {% for fact in visible_rows(entries) %}
     <div class="{{ 'step' if ordered else 'line' }}">
       {% if ordered %}<b>{{ '%02d'|format(loop.index) }}</b>{% endif %}
-      {% if fact.label is defined %}<span class="key">{{ fact.label[locale] }}</span>{% endif %}
+      {% if fact.label is defined %}<span class="key{{ ' essential' if fact.label[locale] == t('required') else '' }}">{{ fact.label[locale] }}</span>{% endif %}
       <span class="val">{% if has_value(fact.text[locale]) %}{{ fact.text[locale] | ranges }}{% elif fact.amount is not defined %}{{ t('not_provided') }}{% endif %}{% if fact.amount is defined %} <span class="price">{% if icons.get(fact.currency) and t(fact.currency) not in fact.text[locale] %}{{ t(fact.currency) }} {% endif %}{{ money(fact.amount, fact.currency) }}</span>{% endif %}</span>
       {{ tags([fact.provenance]) }}
     </div>
@@ -100,7 +100,7 @@
 {% macro setup(title, entry, verbose) %}
   {% if entry.status != 'not_applicable' %}
     <section class="card setup">
-      <header class="section-head"><h2>{{ t(title) }}</h2>{{ badge(title) }}
+      <header class="section-head"><h2>{{ badge(title) }}{{ t(title) }}</h2>
         {% if entry.status != 'provided' and not visible_rows(entry.facts) %}{{ tags([entry.status]) }}{% endif %}
       </header>
       {% for label in entry.labels | default([]) %}<p>{{ label[locale] }}</p>{% endfor %}

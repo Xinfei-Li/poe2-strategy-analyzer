@@ -21,6 +21,32 @@ class AtlasTests(unittest.TestCase):
         return render_html(public_strategy(validate(self.data)), "standard-full",
                            locale, get_locales()[locale])
 
+    def test_chapter_hierarchy_and_rendered_fonts(self):
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch()
+            page = browser.new_page(viewport={"width": 1080, "height": 720})
+            session = page.context.new_cdp_session(page)
+            session.send("DOM.enable")
+            session.send("CSS.enable")
+            for locale in ("zh-CN", "zh-TW"):
+                page.set_content(self.html(locale))
+                page.evaluate("document.fonts.ready")
+                self.assertEqual(page.locator("h2").count(), page.locator("h2 > .emblem").count())
+                self.assertEqual(page.locator("h3 .emblem, .tablet-title .emblem").count(), 0)
+                root = session.send("DOM.getDocument")["root"]["nodeId"]
+                nodes = session.send("DOM.querySelectorAll", {"nodeId": root, "selector": "h1,h2"})["nodeIds"]
+                self.assertTrue(nodes)
+                for node in nodes:
+                    fonts = session.send("CSS.getPlatformFontsForNode", {"nodeId": node})["fonts"]
+                    self.assertTrue(fonts)
+                    for font in fonts:
+                        self.assertNotRegex(font["postScriptName"], r"(?i)simsun|mingliu|songti|notoserif")
+                        if font["familyName"] in ("Microsoft YaHei", "Microsoft JhengHei"):
+                            self.assertIn("Bold", font["postScriptName"])
+                self.assertTrue(page.locator("h1,h2").evaluate_all(
+                    "els => els.every(e => getComputedStyle(e).fontWeight === '700')"))
+            browser.close()
+
     def test_video_credit(self):
         attribution = self.data["attribution"]
         attribution.update(author="测试作者", sourceUrl="https://www.bilibili.com/video/BV1234567890?private=1")
@@ -197,19 +223,20 @@ class AtlasTests(unittest.TestCase):
                                        evidenceIds=[], text={"zh-CN": "子树未展示", "zh-TW": "子樹未展示"}))
         self.trees[0]["factIds"].append("missing")
         html = self.html()
-        self.assertIn('<aside class="panel tree-note">子树未展示</aside>', html)
+        self.assertIn('子树未展示</aside>', html)
         self.assertEqual(html.count("子树未展示"), 1)
         for title in ("基础属性", "词缀筛选", "作者展示的战利品", "惊喜掉落"):
-            self.assertIn("</svg>" + title + "</h3>", html)
-        self.assertEqual(html.count('class="stone"'), 1)
-        for kind in ("atlas", "mechanic", "hilda", "doryani", "loot", "jackpot", "base", "filter", "build", "highlights"):
+            self.assertIn(">" + title + "</h3>", html)
+        self.assertEqual(html.count('<span class="serial">01</span>'), 1)
+        for kind in ("atlas", "season", "master", "loot", "waystone", "tablet", "build", "highlights"):
             self.assertIn(f'data-emblem="{kind}"', html)
 
     def test_badge_fallback(self):
         from analyzer.render import ENV
         badge = ENV.get_template("badges.html").module.badge
-        self.assertIn("M36 20 53 42", badge("new-module"))
-        self.assertNotIn("M36 20 53 42", badge("jado"))
+        from analyzer.render import badge_uri
+        self.assertIn(badge_uri("generic"), badge("new-module"))
+        self.assertNotIn(badge_uri("generic"), badge("master"))
 
     def test_adjacent_filter_labels(self):
         row = next(f for f in self.data["facts"] if f["id"] == "filter")

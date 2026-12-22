@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% from 'badges.html' import badge %}
 {% from 'components.html' import master, trees, setup, notes, facts, tags, stone, subheading with context %}
 {% block modules %}
   {% for kind in ['atlas','mechanic','rune'] %}
@@ -13,7 +14,7 @@
   {% set tablets = data.setups.tablets %}
   {% if tablets.status != 'not_applicable' %}
     <section>
-      <div class="section-head"><h2>{{ t('tablets') }}</h2></div>
+      <div class="section-head"><h2>{{ badge('tablet') }}{{ t('tablets') }}</h2></div>
       {% for card in data.guide.tablets | default([]) %}
         <div class="panel tablet">
           <div class="tablet-title">
@@ -30,8 +31,8 @@
             {% set value = card[key][locale] if key in card else '' %}
             {% if key == 'observed' %}{% set value = value | tablet_observation %}{% endif %}
             {% if key == 'required' or has_value(value) %}
-              <div class="line"><span class="key">{{ t(key) }}</span>
-                <span class="val">{{ value | ranges if has_value(value) else t('not_provided') }}</span></div>
+              <div class="line"><span class="key{{ ' essential' if key == 'required' else '' }}">{{ t(key) }}</span>
+                <span class="val">{% if key == 'avoid' %}{{ badge('cautions', true) }}{% endif %}{{ value | ranges if has_value(value) else t('not_provided') }}</span></div>
             {% endif %}
           {% endfor %}
         </div>
@@ -45,13 +46,13 @@
   {% set maps = data.setups.maps %}
   {% if maps.status != 'not_applicable' %}
     <section>
-      <div class="section-head"><h2>{{ t('maps') }}</h2></div>
+      <div class="section-head"><h2>{{ badge('waystone') }}{{ t('maps') }}</h2></div>
       {% set grouped = visible_rows(maps.facts) | selectattr('group','defined') | selectattr('group','in',['base','filter']) | list %}
       {% if grouped %}
         <div class="grid">
           {% for key in ['base','filter'] if grouped | selectattr('group','equalto',key) | list %}
             {% set rows = grouped | selectattr('group','equalto',key) | list %}
-            {% if rows %}<div class="panel">{{ subheading(key, t(key)) }}{{ facts(grouped_filters(rows) if key == 'filter' else rows) }}</div>{% endif %}
+            {% if rows %}<div class="panel">{{ subheading(t(key)) }}{{ facts(grouped_filters(rows) if key == 'filter' else rows) }}</div>{% endif %}
           {% endfor %}
         </div>
       {% endif %}

@@ -9,7 +9,8 @@ import platform
 import re
 import struct
 import subprocess
-from base64 import b64decode
+from base64 import b64decode, b64encode
+from functools import lru_cache
 from markupsafe import Markup, escape
 from tempfile import TemporaryDirectory
 
@@ -105,11 +106,32 @@ def tablet_observation(text):
 ENV.filters["tablet_observation"] = tablet_observation
 
 
+BADGE_KEYS = frozenset("atlas master tablet waystone build highlights loot season cautions generic".split())
+
+
+@lru_cache(maxsize=32)
+def badge_uri(kind, warning=False):
+    name = kind if kind in BADGE_KEYS else "generic"
+    raw = (ROOT / "templates" / "badges" / (name + ".svg")).read_bytes()
+    if warning:
+        raw = raw.replace(b"#B6A382", b"#F4CD78")
+    return "data:image/svg+xml;base64," + b64encode(raw).decode("ascii")
+
+
+ENV.globals["badge_uri"] = badge_uri
+
+
 def protect_ranges(text):
     pattern = r"(?<![\d.])\d+(?:\.\d+)?%?\s*[–—~～至-]\s*\d+(?:\.\d+)?%?(?: ?(?:次|枚|块|塊|级|級|个|個|混沌石|神圣石|神聖石))?"
     return Markup(re.sub(pattern, r'<span class="num-range">\g<0></span>', str(escape(text))))
 
 
+def claim_numbers(text):
+    # Apply markup only to numbers in escaped text, preserving range wrappers.
+    return Markup(re.sub(r"(?<![#\d.])\d+(?:\.\d+)?%?", r"<b>\g<0></b>", str(protect_ranges(text))))
+
+
+ENV.filters["claim_numbers"] = claim_numbers
 ENV.filters["ranges"] = protect_ranges
 
 

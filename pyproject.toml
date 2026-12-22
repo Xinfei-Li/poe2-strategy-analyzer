@@ -33,7 +33,7 @@ include-package-data = false
     "fixtures/invalid/missing-translation.json",
     "templates/poe2-full-guide-template-v2.html",
     "templates/standard-full.html", "templates/atlas.html",
-    "templates/badges.html", "templates/base.html", "templates/components.html", "templates/economy.html", "templates/style.css",
+    "templates/badges/*.svg", "templates/badges.html", "templates/base.html", "templates/components.html", "templates/economy.html", "templates/style.css",
     "templates/shared/watermark.html", "templates/shared/watermark.css",
     "locales/en.json", "locales/zh-CN.json", "locales/zh-TW.json",
     "THIRD_PARTY_NOTICES.md", "requirements.txt",

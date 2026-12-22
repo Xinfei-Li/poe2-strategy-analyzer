@@ -2,12 +2,12 @@
 {% set economy = data.economy %}
 {% set income = visible_rows(data.income) %}
 <section class="card economy">
-  <header class="section-head"><h2>{{ t('economy') }}</h2></header>
+  <header class="section-head"><h2>{{ badge('loot') }}{{ t('economy') }}</h2></header>
   {% set grouped = income | selectattr('group','defined') | selectattr('group','in',['claim','stat','loot','jackpot']) | list %}
   {% set other = income | reject('in',grouped) | list %}
   {% for item in grouped | selectattr('group','equalto','claim') %}
     <div class="line"><span class="key">{{ t('author_reported') }}</span>
-      <div class="val claim">{{ item.text[locale] | ranges }}{% if item.amount is defined and icons.get(item.currency) and t(item.currency) not in item.text[locale] %} · {{ t(item.currency) }}{% endif %} {% if item.amount is defined %}{{ money(item.amount,item.currency) }}{% endif %}</div>
+      <div class="val claim">{{ item.text[locale] | claim_numbers }}{% if item.amount is defined and icons.get(item.currency) and t(item.currency) not in item.text[locale] %} · {{ t(item.currency) }}{% endif %} {% if item.amount is defined %}{{ money(item.amount,item.currency) }}{% endif %}</div>
       {{ tags([item.provenance]) }}</div>
   {% endfor %}
   {% set totals = (grouped | selectattr('group','equalto','stat') | list) + (other | selectattr('amount','defined') | list) %}
@@ -22,7 +22,7 @@
   {% endif %}
   {% for key in ['loot','jackpot'] if grouped | selectattr('group','equalto',key) | list %}
     {% set rows = grouped | selectattr('group','equalto',key) | list %}
-    {% if rows %}<div class="panel full">{{ subheading(key, t(key)) }}{{ facts(rows) }}</div>{% endif %}
+    {% if rows %}<div class="panel full">{{ subheading(t(key)) }}{{ facts(rows) }}</div>{% endif %}
   {% endfor %}
   {{ facts(other | rejectattr('amount','defined')) }}
   {% if economy.basis == 'not_provided' and not economy.authorClaim and not economy.hasRows %}

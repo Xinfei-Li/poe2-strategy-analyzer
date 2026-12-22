@@ -5,7 +5,7 @@ body{margin:0;background:#111210;color:#e9e5db;font-family:"Noto Sans CJK SC","M
 main{width:100%;margin:auto;padding:45px 50px 34px;background:radial-gradient(ellipse at 50% 0,#343021 0,transparent 18%),#151613}
 main>header{text-align:center;padding:13px 0 26px;border-bottom:1px solid #6a5736;margin-bottom:25px}
 .eyebrow{font-size:20px;letter-spacing:5px;color:#b4a07b}
-h1{font-family:"Noto Serif CJK SC",SimSun,serif;font-size:60px;color:#e9d1a0;line-height:1.2;margin:18px 0 12px;font-weight:900}
+h1{font-family:var(--heading);font-size:60px;color:#e9d1a0;line-height:1.2;margin:18px 0 12px;font-weight:900}
 p{margin:8px 0}
 .muted{font-size:23px;color:#aaa99f}
 .demo{display:inline-block;border:1px solid #917345;padding:3px 17px;font-size:20px;color:#eed49c;margin:12px 0}
@@ -19,7 +19,7 @@ p{margin:8px 0}
 .lede{font-size:27px;color:#dcd7c9;margin:15px 25px 0}
 main>section{border:1px solid #4c4737;background:#1a1b17;padding:23px 25px;margin:18px 0;border-radius:8px;break-inside:avoid}
 .sectionhead{display:flex;align-items:center;gap:15px;margin-bottom:17px}
-.sectionhead h2{flex:1;color:#e1c58d;font-family:"Noto Serif CJK SC",SimSun,serif;font-weight:900;font-size:36px;margin:0;line-height:1.2}
+.sectionhead h2{flex:1;color:#e1c58d;font-family:var(--heading);font-weight:900;font-size:36px;margin:0;line-height:1.2}
 .num{font-family:Georgia,serif;font-size:28px;color:#b39760;border-right:1px solid #625337;padding-right:13px}
 .tag{white-space:nowrap;font-size:20px;font-weight:600;line-height:1.4;display:inline-block;border:1px solid currentColor;padding:3px 9px;border-radius:4px}
 .confirmed{color:#9ac9a6}
@@ -45,13 +45,13 @@ main>section{border:1px solid #4c4737;background:#1a1b17;padding:23px 25px;margi
 .tree svg{width:100%;display:block;max-height:440px}
 .tree small{font-size:20px;color:#ada797}
 .tablet+.tablet{margin-top:12px}
-.tablet-title{display:flex;align-items:center;gap:15px;margin-bottom:10px}
+.tablet-title{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .tablet-title>div:nth-child(2){flex:1}
 .tablet-title h3,.tablet-title p{margin:0}
-.subheading{display:flex;align-items:center;gap:15px}
-.emblem{flex:none;width:72px;height:85px;vertical-align:middle}
+.subheading{display:flex;align-items:center;gap:10px}
+h2 .emblem{margin-right:10px;vertical-align:-.18em}
+.inline-emblem{width:32px;height:32px;margin-right:8px;vertical-align:-6px}
 .tree-note{margin:16px 0;color:#d7d4ca}
-.stone{flex:none;display:flex;align-items:center;justify-content:center;background:linear-gradient(120deg,#524d3d,#282b25);border:1px solid #8d7751;clip-path:polygon(14% 0,88% 7%,100% 35%,90% 94%,10% 100%,0 68%);width:72px;height:85px;color:#d9c698;font-family:Georgia,serif;font-size:30px}
 .step{display:flex;align-items:flex-start;gap:15px;padding:10px 0;border-bottom:1px solid #3d3e34}
 .step:last-child{border:0}
 .step b{font-size:23px;color:#dec18a;background:#3a3222;border:1px solid #6d5938;min-width:43px;height:43px;text-align:center;line-height:40px;border-radius:50%}
@@ -82,7 +82,7 @@ main>section{border:1px solid #4c4737;background:#1a1b17;padding:23px 25px;margi
 main {counter-reset:section;overflow-wrap:anywhere}
 main>section {counter-increment:section}
 .section-head,.tree-head {display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
-h2 {font:900 36px/1.25 "Noto Serif CJK SC",SimSun,serif;color:#e1c58d;margin:0}
+h2 {font:900 36px/1.25 var(--heading);color:#e1c58d;margin:0}
 h2:before {content:counter(section,decimal-leading-zero);font:28px Georgia;color:#b39760;border-right:1px solid #625337;padding-right:13px;margin-right:15px}
 h3 {margin:0;color:#e7d1a6;font-size:28px}
 .quiet,.muted {color:#aaa99f;font-size:23px}
@@ -134,3 +134,29 @@ h3 {margin:0;color:#e7d1a6;font-size:28px}
 .grid .panel .tags {grid-column:2}
 .tablet+.tablet {margin-top:14px}
 .claim {font-size:34px;color:#e8c78c}
+
+/* Reading hierarchy and decision highlights */
+body {--gold:#F4CD78;--title:#E1D5BE;--copy:#CBC6B9;--dim:#B6A382;color:var(--copy)}
+body {--heading:"Microsoft YaHei","Noto Sans CJK SC","PingFang SC",sans-serif}
+body:lang(zh-TW) {--heading:"Microsoft JhengHei","Noto Sans CJK TC","PingFang TC","Microsoft YaHei",sans-serif}
+body h1,body h2 {font-family:var(--heading);font-weight:700;color:var(--title)}
+body h1{font-size:54px;line-height:1.5}
+body h2{font-size:38px}
+body h2::before{font:700 27px Georgia;color:var(--dim)}
+body h3,body .tablet-title h3,body h3.subheading{font:400 30px/1.35 var(--heading);color:color-mix(in srgb,var(--title) 65%,var(--copy))}
+body .step b,body .key,body .muted,body .metric .label,body .node-key li b,body .eyebrow,body .tiny,body .metric small,body .watermark,body .watermark span,body .rune-board .dim,body .tag,body .serial{color:var(--dim)}
+body .serial{font:700 24px Georgia}
+body .tag{border-color:var(--dim)}
+body .chip,body .chip span,body .lede,body .val,body .tree-note,body .node-key small,body .signature strong,body .tree-head strong,body .price {color:var(--copy)}
+body .val.claim{font-size:27px;color:var(--copy)}
+body .key.essential,body .money,body .price .money,body .node-key li.lit,body .node-key li.lit b,body .rune-board .lit,body .val.claim b {color:var(--gold)}
+body .key.essential{font-weight:700}
+body .alert,body .rune-board .lit{border-color:var(--gold)}
+body .rune-board .dim{font-size:23px}
+body .watermark .watermark-author{font-size:24px}
+body .tree-head strong{font-size:24px}
+body .alert{color:var(--copy);border-left:5px solid var(--gold)}
+body h2 .emblem{flex:none;width:39px;height:39px}
+.atlas-dot text {fill:var(--dim)}
+.atlas-dot.lit text,.atlas-dot path,.node text {fill:var(--gold)}
+.atlas-dot.lit circle {stroke:var(--gold)}
