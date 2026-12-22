@@ -118,6 +118,7 @@ h3 {margin:0;color:#e7d1a6;font-size:28px}
 .node-key small {flex-basis:100%;font-size:21px;line-height:1.4;color:#d7d4ca}
 .node-key .tags {display:inline}
 .node-key .tag {font-size:16px;padding:0 4px}
+.grid .panel:only-child {grid-column:1/-1}
 .grid .panel .line {display:grid;grid-template-columns:auto 1fr}
 .grid .panel .tags {grid-column:2}
 .tablet+.tablet {margin-top:14px}

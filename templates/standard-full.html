@@ -23,16 +23,18 @@
             </div>
             <span class="tag {{ 'confirmed' if card.usage == 'used' else 'default' }}">{{ t(card.usage) }}</span>
           </div>
-          {% for key in ['required','recommended','optional','alternative','avoid','unused'] %}
-            <div class="line"><span class="key">{{ t(key) }}</span>
-              <span class="val">{{ card[key][locale] if key in card else t('not_provided') }}</span></div>
+          {% for key in ['required','recommended','optional','alternative','avoid','unused','observed'] %}
+            {% set value = card[key][locale] if key in card else '' %}
+            {% if key == 'required' or has_value(value) %}
+              <div class="line"><span class="key">{{ t(key) }}</span>
+                <span class="val">{{ value if has_value(value) else t('not_provided') }}</span></div>
+            {% endif %}
           {% endfor %}
-          {% if card.observed is defined %}<div class="line"><span class="key">{{ t('observed') }}</span><span class="val">{{ card.observed[locale] }}</span></div>{% endif %}
         </div>
       {% endfor %}
       {% for label in tablets.labels %}<p>{{ label[locale] }}</p>{% endfor %}
       {{ facts(tablets.facts) }}
-      {% if tablets.status != 'provided' and not tablets.facts %}{{ tags([tablets.status]) }}{% endif %}
+      {% if tablets.status != 'provided' and not visible_rows(tablets.facts) %}{{ tags([tablets.status]) }}{% endif %}
     </section>
   {% endif %}
 
@@ -40,11 +42,12 @@
   {% if maps.status != 'not_applicable' %}
     <section>
       <div class="section-head"><h2>{{ t('maps') }}</h2></div>
-      {% set grouped = maps.facts | selectattr('group','defined') | selectattr('group','in',['base','filter']) | list %}
+      {% set grouped = visible_rows(maps.facts) | selectattr('group','defined') | selectattr('group','in',['base','filter']) | list %}
       {% if grouped %}
         <div class="grid">
           {% for key in ['base','filter'] %}
-            <div class="panel"><h3>{{ t(key) }}</h3>{{ facts(grouped | selectattr('group','equalto',key)) }}</div>
+            {% set rows = grouped | selectattr('group','equalto',key) | list %}
+            {% if rows %}<div class="panel"><h3>{{ t(key) }}</h3>{{ facts(rows) }}</div>{% endif %}
           {% endfor %}
         </div>
       {% endif %}

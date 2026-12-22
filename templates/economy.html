@@ -1,9 +1,10 @@
 {% from 'components.html' import facts, money, tags with context %}
 {% set economy = data.economy %}
+{% set income = visible_rows(data.income) %}
 <section class="card economy">
   <header class="section-head"><h2>{{ t('economy') }}</h2></header>
-  {% set grouped = data.income | selectattr('group','defined') | selectattr('group','in',['claim','stat','loot','jackpot']) | list %}
-  {% set other = data.income | reject('in',grouped) | list %}
+  {% set grouped = income | selectattr('group','defined') | selectattr('group','in',['claim','stat','loot','jackpot']) | list %}
+  {% set other = income | reject('in',grouped) | list %}
   {% for item in grouped | selectattr('group','equalto','claim') %}
     <div class="line"><span class="key">{{ t('author_reported') }}</span>
       <div class="val claim">{{ item.text[locale] }} {% if item.amount is defined %}{{ money(item.amount,item.currency) }}{% endif %}</div>
@@ -25,7 +26,7 @@
   {% endfor %}
   {{ facts(other | rejectattr('amount','defined')) }}
   {% if economy.basis == 'not_provided' and not economy.authorClaim and not economy.hasRows %}
-    {% if not data.income %}<p class="quiet">{{ t('not_provided') }}</p>{% endif %}
+    {% if not income %}<p class="quiet">{{ t('not_provided') }}</p>{% endif %}
   {% else %}
     {% if data.guide.disclosure is not defined %}<p class="quiet">{{ t('economy_hint') }}</p>{% endif %}
     {% if economy.authorClaim %}<p><strong>{{ t('author_reported') }}</strong> · {{ economy.authorClaim[locale] }}</p>{% endif %}

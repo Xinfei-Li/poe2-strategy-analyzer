@@ -66,6 +66,34 @@ class AtlasTests(unittest.TestCase):
         for name in ("神圣石", "混沌石", "崇高石"):
             self.assertIn(name, html)
 
+    def test_tablet_missing_rows_keep_required_only(self):
+        card = self.data["guide"]["tablets"][0]
+        for key in ("required", "optional", "avoid", "unused"):
+            del card[key]
+        card["recommended"] = {"zh-CN": "未提供", "zh-TW": "未知"}
+        for locale in ("zh-CN", "zh-TW"):
+            words = get_locales()[locale]
+            panel = self.html(locale).split('class="panel tablet"', 1)[1].split("</section>", 1)[0]
+            self.assertEqual(panel.count('class="line"'), 2)
+            self.assertIn(words["required"], panel)
+            self.assertIn(words["alternative"], panel)
+            self.assertEqual(panel.count(words["not_provided"]), 1)
+            for key in ("recommended", "optional", "avoid", "unused", "observed"):
+                self.assertNotIn(words[key], panel)
+
+    def test_key_value_rows_drop_placeholders_without_losing_explanations(self):
+        rows = {fact["id"]: fact for fact in self.data["facts"]}
+        rows["filter"]["text"] = {"zh-CN": "未提供", "zh-TW": "未知"}
+        rows["loot"]["text"] = {"zh-CN": "未知", "zh-TW": "未提供"}
+        rows["map"].update(provenance="not_provided")
+        html = self.html()
+        self.assertNotIn("词缀筛选", html)
+        self.assertNotIn("作者展示的战利品", html)
+        self.assertIn("示例区域", html)
+        rows["filter"]["label"] = {"zh-CN": "必选词缀", "zh-TW": "必選詞綴"}
+        self.assertIn("词缀筛选", self.html())
+        self.assertRegex(self.html("zh-TW"), r'必選詞綴</span>\s*<span class="val">未提供')
+
     def test_skip_empty_season_and_keep_stacked_masters(self):
         self.trees[:] = [tree for tree in self.trees if tree["kind"] != "mechanic"]
         html = self.html()

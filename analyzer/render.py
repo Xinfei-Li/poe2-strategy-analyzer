@@ -99,6 +99,14 @@ def render_html(data, template_name, locale, messages):
             raise ContractError(f"missing_translation ({locale}, {key})")
         return messages[key].format(**values)
 
+    def has_value(value):
+        return value.strip() not in ("", t("not_provided"), t("unknown"))
+
+    def visible_rows(rows):
+        # A missing-source tag can accompany a substantive explanation.
+        return [row for row in rows if "amount" in row or has_value(row["text"][locale])
+                or row.get("label", {}).get(locale, "").strip() == t("required")]
+
     def date(value):
         day = datetime.fromisoformat(value).date()
         if locale == "en":
@@ -108,6 +116,7 @@ def render_html(data, template_name, locale, messages):
 
     return ENV.get_template(f"{template_name}.html").render(
         data=data, template_name=template_name, template_label=TEMPLATES[template_name][1],
+        has_value=has_value, visible_rows=visible_rows,
         icons=data.get("_icons", {}), locale=locale, t=t, date=date, number=format_number,
     )
 

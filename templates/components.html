@@ -24,7 +24,7 @@
       {% else %}
         <p class="quiet">{{ t(module.status) }}</p>
       {% endif %}
-      {% if template_name == 'standard-full' and module.facts %}
+      {% if template_name == 'standard-full' and visible_rows(module.facts) %}
         <div class="selection-details"><h3>{{ t('selection_notes') }}</h3>{{ facts(module.facts) }}</div>
       {% else %}{{ tags(module.tags) }}{% endif %}
     </section>
@@ -68,7 +68,7 @@
 {% endmacro %}
 
 {% macro notes(title, entries) %}
-  {% if entries %}
+  {% if visible_rows(entries) %}
     <section class="card">
       <header class="section-head"><h2>{{ t(title) }}</h2></header>
       {{ facts(entries, ordered=(title == 'highlights')) }}
@@ -77,11 +77,11 @@
 {% endmacro %}
 
 {% macro facts(entries, condensed=false, ordered=false) %}
-  {% for fact in entries %}
+  {% for fact in visible_rows(entries) %}
     <div class="{{ 'step' if ordered else 'line' }}">
       {% if ordered %}<b>{{ '%02d'|format(loop.index) }}</b>{% endif %}
       {% if fact.label is defined %}<span class="key">{{ fact.label[locale] }}</span>{% endif %}
-      <span class="val">{{ fact.text[locale] }}{% if fact.amount is defined %} {{ money(fact.amount, fact.currency) }}{% endif %}</span>
+      <span class="val">{% if has_value(fact.text[locale]) %}{{ fact.text[locale] }}{% elif fact.amount is not defined %}{{ t('not_provided') }}{% endif %}{% if fact.amount is defined %} {{ money(fact.amount, fact.currency) }}{% endif %}</span>
       {{ tags([fact.provenance]) }}
     </div>
   {% endfor %}
@@ -91,7 +91,7 @@
   {% if entry.status != 'not_applicable' %}
     <section class="card setup">
       <header class="section-head"><h2>{{ t(title) }}</h2>
-        {% if entry.status != 'provided' and not entry.facts %}{{ tags([entry.status]) }}{% endif %}
+        {% if entry.status != 'provided' and not visible_rows(entry.facts) %}{{ tags([entry.status]) }}{% endif %}
       </header>
       {% for label in entry.labels | default([]) %}<p>{{ label[locale] }}</p>{% endfor %}
       {{ facts(entry.facts, not verbose) }}
