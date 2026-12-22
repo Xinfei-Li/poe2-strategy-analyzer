@@ -1,14 +1,14 @@
 {
-  "productCommit": "cc8d0225ba69afcfcc0d4e1aa5673c3265ac527e",
+  "productCommit": "a0dadf0dfdccca640acf63993061ac40799a1d56",
   "iconSha256": {},
-  "rendererVersion": "1.2.2",
+  "rendererVersion": "1.2.3",
   "strategySchemaVersion": "1.1.0",
   "registryVersion": "atlas-1",
   "demo": true,
   "reviewStatus": "not_reviewed",
   "analysisCalls": 0,
   "networkRequests": 0,
-  "exportedAt": "2026-12-22T09:11:12.626478+00:00",
+  "exportedAt": "2026-12-22T09:32:40.344411+00:00",
   "environment": {
     "python": "3.13.3",
     "chromium": "153.0.8010.12",
@@ -25,10 +25,10 @@
       "template": "standard-full",
       "locale": "zh-CN",
       "width": 1080,
-      "height": 5969,
-      "sha256": "3ac7773aa52e7a5db4c58941e6a0cb92d131d4570dd1d60b3fc15f3ae3bf4fa6",
+      "height": 6261,
+      "sha256": "7f23ab90bcbb36c1056e9b45d6b2689cf7d9cdbc4c3c9139355b46a15ee133a5",
       "layout": {
-        "height": 5969,
+        "height": 6261,
         "width": 1080,
         "watermark": {
           "baselineDelta": 0,
@@ -53,10 +53,10 @@
       "template": "standard-full",
       "locale": "zh-TW",
       "width": 1080,
-      "height": 5971,
-      "sha256": "6c0ead42a89c8c3df02da0c57921084c76d9cc94fa00eede3747d9742a45cf5f",
+      "height": 6263,
+      "sha256": "66028007b1ebb129bdcc6d9d244b199f2a49609962e9f0fca70c18c56a673fbc",
       "layout": {
-        "height": 5971,
+        "height": 6263,
         "width": 1080,
         "watermark": {
           "baselineDelta": 0,
