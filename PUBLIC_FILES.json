@@ -17,6 +17,7 @@
     "analyzer/public.py",
     "analyzer/render.py",
     "analyzer/review.py",
+    "docs/examples/.gitattributes",
     "docs/examples/manifest.json",
     "docs/examples/standard-full.zh-CN.png",
     "docs/examples/standard-full.zh-TW.png",

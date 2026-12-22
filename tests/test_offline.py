@@ -84,6 +84,15 @@ class OfflineReleaseTests(unittest.TestCase):
             self.assertEqual(read_json(output / "manifest.json")["networkRequests"], 0)
             self.assertNotIn("_icons", read_json(output / "strategy.public.json"))
 
+    def test_example_manifest_matches_committed_files(self):
+        from hashlib import sha256
+
+        folder = ROOT / "docs/examples"
+        manifest = read_json(folder / "manifest.json")
+        self.assertEqual(len(manifest["outputs"]), 2)
+        for item in [manifest["publicStrategy"], *manifest["outputs"]]:
+            self.assertEqual(sha256((folder / item["file"]).read_bytes()).hexdigest(), item["sha256"])
+
     def test_two_text_watermarks_and_offline_manifest(self):
         with TemporaryDirectory() as tmp:
             destination = Path(tmp) / "two"
