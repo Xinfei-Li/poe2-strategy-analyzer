@@ -203,6 +203,15 @@ class AtlasTests(unittest.TestCase):
             self.assertIn("</span>" + title + "</h3>", html)
         self.assertGreaterEqual(html.count('class="stone"'), 9)
 
+    def test_adjacent_filter_labels(self):
+        row = next(f for f in self.data["facts"] if f["id"] == "filter")
+        row["label"] = {"zh-CN": "必选词缀", "zh-TW": "必選詞綴"}
+        extra = dict(row, id="more", text={"zh-CN": "另一条", "zh-TW": "另一條"})
+        self.data["facts"].append(extra)
+        self.data["modules"]["maps"]["factIds"].append("more")
+        self.assertIn(row["text"]["zh-CN"] + "，另一条", self.html())
+        self.assertIn(row["text"]["zh-TW"] + "，另一條", self.html("zh-TW"))
+
     def test_tablet_charges(self):
         self.data["guide"]["tablets"][0]["observed"] = {"zh-CN": "增加 2 次，余 4 次", "zh-TW": "剩 3 次"}
         self.assertIn("增加 2 次", self.html())

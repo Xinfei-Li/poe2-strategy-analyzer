@@ -137,6 +137,21 @@ def render_html(data, template_name, locale, messages):
         return [row for row in rows if "amount" in row or has_value(row["text"][locale])
                 or row.get("label", {}).get(locale, "").strip() == t("required")]
 
+    def grouped_filters(rows):
+        """Combine consecutive plain filters with the same label and provenance."""
+        result = []
+        for row in rows:
+            prev = result[-1] if result else None
+            if (prev and row.get("label") and row["label"] == prev.get("label")
+                    and row["provenance"] == prev["provenance"]
+                    and "amount" not in row and "amount" not in prev
+                    and has_value(row["text"][locale]) and has_value(prev["text"][locale])):
+                text = prev["text"][locale] + "，" + row["text"][locale]
+                result[-1] = {**prev, "text": {locale: text}}
+            else:
+                result.append(row)
+        return result
+
     def date(value):
         day = datetime.fromisoformat(value).date()
         if locale == "en":
@@ -146,7 +161,7 @@ def render_html(data, template_name, locale, messages):
 
     return ENV.get_template(f"{template_name}.html").render(
         data=data, template_name=template_name, template_label=TEMPLATES[template_name][1],
-        has_value=has_value, visible_rows=visible_rows,
+        has_value=has_value, visible_rows=visible_rows, grouped_filters=grouped_filters,
         icons=data.get("_icons", {}), locale=locale, t=t, date=date, number=format_number,
     )
 

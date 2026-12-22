@@ -49,6 +49,7 @@ main>section{border:1px solid #4c4737;background:#1a1b17;padding:23px 25px;margi
 .tablet-title>div:nth-child(2){flex:1}
 .tablet-title h3,.tablet-title p{margin:0}
 .subheading{display:flex;align-items:center;gap:15px}
+.subheading .stone{width:52px;height:61px;font-size:24px}
 .tree-note{margin:16px 0;color:#d7d4ca}
 .stone{flex:none;display:flex;align-items:center;justify-content:center;background:linear-gradient(120deg,#524d3d,#282b25);border:1px solid #8d7751;clip-path:polygon(14% 0,88% 7%,100% 35%,90% 94%,10% 100%,0 68%);width:72px;height:85px;color:#d9c698;font-family:Georgia,serif;font-size:30px}
 .step{display:flex;align-items:flex-start;gap:15px;padding:10px 0;border-bottom:1px solid #3d3e34}
