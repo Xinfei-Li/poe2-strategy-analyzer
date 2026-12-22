@@ -77,7 +77,11 @@ def main(argv=None):
             write_new(args.out, strategy_json(data))
             print(f"OK: schemaVersion {raw['schemaVersion']} -> {data['schemaVersion']}")
         else:
-            publication_status(data)
+            # A superseded approval may render only with the unreviewed footer.
+            stale = (raw.get("review", {}).get("humanStatus") == "approved"
+                     and data["review"]["humanStatus"] == "not_reviewed")
+            if args.command != "render" or not stale:
+                publication_status(data)
             languages = LANGUAGES if "all" in args.languages else tuple(dict.fromkeys(args.languages))
             dto = select_languages(public_strategy(data), languages)
             if args.command == "export-public":

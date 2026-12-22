@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% from 'components.html' import master, trees, setup, notes, facts, tags with context %}
+{% from 'components.html' import master, trees, setup, notes, facts, tags, stone, subheading with context %}
 {% block modules %}
   {% for kind in ['atlas','mechanic','rune'] %}
     {% set group = data.trees | selectattr('kind','equalto',kind) | list %}
@@ -17,7 +17,7 @@
       {% for card in data.guide.tablets | default([]) %}
         <div class="panel tablet">
           <div class="tablet-title">
-            <span class="stone">{{ '%02d'|format(loop.index) }}</span>
+            {{ stone(loop.index) }}
             <div><h3>{{ card.name[locale] }}</h3>
               {% set rarity = card.rarity[locale] if card.rarity is defined else '' %}
               {% if card.quantity != 1 or has_value(rarity) %}
@@ -28,6 +28,7 @@
           </div>
           {% for key in ['required','recommended','optional','alternative','avoid','unused','observed'] %}
             {% set value = card[key][locale] if key in card else '' %}
+            {% if key == 'observed' %}{% set value = value | tablet_observation %}{% endif %}
             {% if key == 'required' or has_value(value) %}
               <div class="line"><span class="key">{{ t(key) }}</span>
                 <span class="val">{{ value | ranges if has_value(value) else t('not_provided') }}</span></div>
@@ -48,9 +49,9 @@
       {% set grouped = visible_rows(maps.facts) | selectattr('group','defined') | selectattr('group','in',['base','filter']) | list %}
       {% if grouped %}
         <div class="grid">
-          {% for key in ['base','filter'] %}
+          {% for key in ['base','filter'] if grouped | selectattr('group','equalto',key) | list %}
             {% set rows = grouped | selectattr('group','equalto',key) | list %}
-            {% if rows %}<div class="panel"><h3>{{ t(key) }}</h3>{{ facts(rows) }}</div>{% endif %}
+            {% if rows %}<div class="panel">{{ subheading(loop.index, t(key)) }}{{ facts(rows) }}</div>{% endif %}
           {% endfor %}
         </div>
       {% endif %}

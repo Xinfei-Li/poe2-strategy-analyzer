@@ -11,6 +11,7 @@
   "historical_revaluation": "Historical drops revalued at the listed valuation dates.",
   "failed_runs": "Failed runs",
   "not_reviewed": "Not Manually Reviewed",
+  "reviewed_at": "Review date",
   "approved": "Manually Reviewed",
   "rejected": "Manual Review Not Approved",
   "not_applicable": "Not Applicable",

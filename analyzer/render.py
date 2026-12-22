@@ -24,7 +24,7 @@ TEMPLATES = {
 MAX_HEIGHT = 24_000
 MAX_PIXELS = 34_560_000
 PUBLIC_VERSION = "1.0.0"
-RENDERER_VERSION = "1.2.2"
+RENDERER_VERSION = "1.2.3"
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 
 ENV = Environment(loader=FileSystemLoader(ROOT / "templates"),
@@ -95,6 +95,14 @@ def currency_icons(directory):
                     images[name] = f"data:image/{extension};base64," + b64encode(raw).decode("ascii")
                     break
     return images
+
+
+def tablet_observation(text):
+    # Ignore remaining charges in example item descriptions, not gameplay counts.
+    return re.sub(r"(?:^|[，、。；,;])\s*(?:剩[余餘下]?|余|餘)\s*\d+\s*次(?:使用)?(?=[，、。；,;]|$)", "", text).lstrip("，、。；,; ")
+
+
+ENV.filters["tablet_observation"] = tablet_observation
 
 
 def protect_ranges(text):

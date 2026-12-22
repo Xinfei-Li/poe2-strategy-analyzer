@@ -72,6 +72,19 @@ class OfflineReleaseTests(unittest.TestCase):
         with self.assertRaises(ContractError):
             validate(data)
 
+    def test_stale_approval_can_only_render_as_unreviewed(self):
+        from analyzer.review import decide, digest, strategy_json
+        data = read_json(ROOT / "fixtures/atlas.json")
+        signed = decide(data, digest(data), "Reviewer", "approved")
+        signed["title"]["zh-CN"] += "修订"
+        with TemporaryDirectory() as tmp:
+            source, output = Path(tmp) / "input.json", Path(tmp) / "out"
+            source.write_text(strategy_json(signed), encoding="utf-8")
+            result = self.command("render", source, "--out", output)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(read_json(output / "manifest.json")["reviewStatus"], "not_reviewed")
+            self.assertNotIn("reviewedAt", read_json(output / "strategy.public.json"))
+
     def test_optional_icons_stay_out_of_projection(self):
         from base64 import b64decode
         with TemporaryDirectory() as tmp:

@@ -1,5 +1,6 @@
 <div class="signature">
   <div><strong>{{ t('compiled') }} · {{ t(data.reviewStatus) }}</strong>
+    {% if data.reviewStatus == 'approved' %}<p class="tiny">{{ t('reviewed_at') }} {{ date(data.reviewedAt) }}</p>{% endif %}
     <p class="tiny">{{ t('generated') }} {{ date(data.generatedAt) }} · {{ data.patchLabel or data.game.patch[locale] }}</p>
     {% if data.sourcePublishedAt %}<p class="tiny">{{ t('published') }} {{ date(data.sourcePublishedAt) }}</p>{% endif %}
   </div>

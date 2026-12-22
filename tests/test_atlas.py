@@ -191,6 +191,39 @@ class AtlasTests(unittest.TestCase):
             self.assertNotIn('class="tag default"', html)
             self.assertIn("墨客 MOK3 · 整理制作", html)
 
+    def test_subheadings_and_separate_tree_note(self):
+        self.trees[0]["partial"] = True
+        self.data["facts"].append(dict(id="missing", provenance="not_provided", confidence=None,
+                                       evidenceIds=[], text={"zh-CN": "子树未展示", "zh-TW": "子樹未展示"}))
+        self.trees[0]["factIds"].append("missing")
+        html = self.html()
+        self.assertIn('<aside class="panel tree-note">子树未展示</aside>', html)
+        self.assertEqual(html.count("子树未展示"), 1)
+        for title in ("基础属性", "词缀筛选", "作者展示的战利品", "惊喜掉落"):
+            self.assertIn("</span>" + title + "</h3>", html)
+        self.assertGreaterEqual(html.count('class="stone"'), 9)
+
+    def test_tablet_charges(self):
+        self.data["guide"]["tablets"][0]["observed"] = {"zh-CN": "增加 2 次，余 4 次", "zh-TW": "剩 3 次"}
+        self.assertIn("增加 2 次", self.html())
+        self.assertNotIn("余 4 次", self.html())
+        self.assertNotIn("剩 3 次", self.html("zh-TW"))
+
+    def test_review_footer(self):
+        from analyzer.review import decide, digest
+        del self.data["review"]
+        for loc in ("zh-CN", "zh-TW"):
+            self.assertIn(get_locales()[loc]["not_reviewed"], self.html(loc))
+        self.data = decide(self.data, digest(self.data), "Reviewer", "approved")
+        self.data["review"]["reviewedAt"] = "2026-12-22T00:00:00-07:00"
+        for loc in ("zh-CN", "zh-TW"):
+            self.assertIn(get_locales()[loc]["approved"], self.html(loc))
+            self.assertIn(get_locales()[loc]["reviewed_at"] + " 2026/12/22", self.html(loc))
+        self.data["title"]["zh-CN"] += "修订"
+        for loc in ("zh-CN", "zh-TW"):
+            self.assertIn(get_locales()[loc]["not_reviewed"], self.html(loc))
+            self.assertNotIn(get_locales()[loc]["reviewed_at"], self.html(loc))
+
     def test_retired_options(self):
         self.assertEqual(list(TEMPLATES), ["standard-full"])
         for name in ("all", "compact-strategy", "atlas-large"):

@@ -51,6 +51,8 @@ Set-Location $work
 
 [简体示例](docs/examples/standard-full.zh-CN.png) · [繁體範例](docs/examples/standard-full.zh-TW.png) 使用 `fixtures/atlas.json` 生成。交付时请将两张图与同批生成的 `manifest.json`、`strategy.public.json` 一起保存。
 
+各节内的石块编号按显示顺序排列。石板示范省略剩余使用次数，天赋缺项说明单独成框。人工审核通过后，`review.dataHash` 必须匹配当前内容才会显示通过状态和审核日期。修改内容后重新出图会恢复未经人工审核。详见[审核记录](docs/wiki/JSON-and-outputs.md#人工审核)。
+
 ## 自备通货图标
 
 可选参数 `--icon-dir` 指向使用者自备的本机目录，例如 `python -m analyzer render my-strategy.json --out guide --icon-dir ./my-icons`。神圣石、混沌石、崇高石分别使用 divine.webp、chaos.webp、exalted.webp，也支持同名 PNG。建议透明方图，每张上限 1 MiB。缺图时显示通货全称。请自行确认素材使用许可，公开源码和安装包均不附带游戏图标。

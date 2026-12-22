@@ -162,6 +162,8 @@ def public_strategy(data):
         "generatedAt": data["generatedAt"], "strategyType": data["strategyType"],
         "registryVersion": data["game"]["registryVersion"], "game": registry["display"],
         "reviewStatus": data["review"]["humanStatus"],
+        **({"reviewedAt": data["review"]["reviewedAt"][:10]}
+           if data["review"]["humanStatus"] == "approved" else {}),
         "master": {
             "status": master["status"], "tags": tags(master["factIds"]),
             "facts": [facts[ref] for ref in master["factIds"]],

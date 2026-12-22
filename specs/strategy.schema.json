@@ -614,8 +614,7 @@
     "mechanics",
     "facts",
     "modules",
-    "economy",
-    "review"
+    "economy"
   ],
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:poe2-strategy-analyzer:strategy:1.1.0",

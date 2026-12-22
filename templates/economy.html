@@ -1,4 +1,4 @@
-{% from 'components.html' import facts, money, tags with context %}
+{% from 'components.html' import facts, money, tags, subheading with context %}
 {% set economy = data.economy %}
 {% set income = visible_rows(data.income) %}
 <section class="card economy">
@@ -20,9 +20,9 @@
       {% endfor %}
     </div>
   {% endif %}
-  {% for key in ['loot','jackpot'] %}
+  {% for key in ['loot','jackpot'] if grouped | selectattr('group','equalto',key) | list %}
     {% set rows = grouped | selectattr('group','equalto',key) | list %}
-    {% if rows %}<div class="panel full"><h3>{{ t(key) }}</h3>{{ facts(rows) }}</div>{% endif %}
+    {% if rows %}<div class="panel full">{{ subheading(loop.index, t(key)) }}{{ facts(rows) }}</div>{% endif %}
   {% endfor %}
   {{ facts(other | rejectattr('amount','defined')) }}
   {% if economy.basis == 'not_provided' and not economy.authorClaim and not economy.hasRows %}

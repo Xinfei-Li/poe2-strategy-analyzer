@@ -11,6 +11,7 @@
   "historical_revaluation": "历史掉落按所列估价日重新估算。",
   "failed_runs": "失败场次",
   "not_reviewed": "未经人工审核",
+  "reviewed_at": "审核日期",
   "approved": "已通过人工审核",
   "rejected": "人工审核未通过",
   "not_applicable": "不适用",

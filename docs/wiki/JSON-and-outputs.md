@@ -4,6 +4,12 @@
 
 game 与 registry/index.json 精确匹配。1.0 的 league 暂用 unconfirmed，realm 为 CN 或 TW，registryVersion 为 atlas-1。真实样本的服别与图片语言独立。合成示例通过顶层 demoRealms 指定 zh-CN 用 CN、zh-TW 用 TW。只有 demo=true 且两个服别共用同一规则包时才可使用。generatedAt 是示例中明确填写的日期。
 
+## 人工审核
+
+未填写 review 时按未审核处理。人工审核通过后，review 填 mode=manual、humanStatus=approved、reviewer（审核人）、reviewedAt（带时区的 ISO 时间）和 dataHash。用 `analyzer.contract.read_json` 读入所审文件，用 `analyzer.review.digest(data)` 计算去除顶层 review 后的规范化 SHA-256。核对所审版本后可用 `analyzer.review.decide(data, expected_hash, reviewer, "approved")` 记录决定，并用 `strategy_json` 保存。指纹只校验内容一致性，无法证明审核人身份。
+
+内容变更后，旧通过记录在 render 时退回未审核且不显示日期。明确拒绝或手动待审仍阻止发布。合成示例默认未审核。公开投影只附有效通过的日期，审核人和指纹留在输入中。
+
 ## 天赋输入
 
 modules.trees 数组的一项如下。f2 必须在 facts 中存在。
@@ -37,6 +43,8 @@ modules.trees 数组的一项如下。f2 必须在 facts 中存在。
 - `render --icon-dir ./my-icons` 从使用者自备目录按上述英文名加载透明 WebP 或 PNG，缺少时显示文字。长图随内容增加高度，超出安全上限时报错，不缩放正文。
 
 ### v2 卡片
+
+各节子块共用石块编号，按可见顺序从 01 开始。天赋详情中有说明文字的 not_provided 条目独立成框。石板 observed 省略剩余次数。同一掉落的价格与风险写在一条事实里。
 
 以 fixtures/atlas.json 为完整样例。guide 可省略，文字都用 zh-CN 和 zh-TW 对象。
 
