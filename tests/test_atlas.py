@@ -4,6 +4,8 @@ from io import StringIO
 import unittest
 from unittest.mock import patch
 
+from playwright.sync_api import sync_playwright
+
 from analyzer.contract import ContractError, ROOT, read_json, registry_for, validate
 from analyzer.offline import main
 from analyzer.public import public_strategy
@@ -29,6 +31,23 @@ class AtlasTests(unittest.TestCase):
                 html = self.html(locale)
                 self.assertIn(">测试作者 · BV1234567890</span>", html)
                 self.assertNotIn("private=1", html)
+
+    def test_video_credit_preserves_chip_geometry(self):
+        self.data["attribution"].update(author="abc作者", sourceUrl="https://www.bilibili.com/video/BV1234567890")
+        with sync_playwright() as worker:
+            browser = worker.chromium.launch()
+            page = browser.new_page(viewport={"width": 1080, "height": 720})
+            for locale, prefix in (("zh-CN", "视频"), ("zh-TW", "影片")):
+                page.set_content(self.html(locale))
+                chips = page.locator(".chips .chip")
+                bounds = "nodes => nodes.map(node => node.getBoundingClientRect().toJSON())"
+                credited = chips.evaluate_all(bounds)
+                page.locator(".video-credit").evaluate("""(node, label) => {
+                    node.className = 'chip';
+                    node.textContent = label;
+                }""", prefix + " BV1234567890")
+                self.assertEqual(credited, chips.evaluate_all(bounds))
+            browser.close()
 
     def test_video_missing_author(self):
         attribution = self.data["attribution"]
