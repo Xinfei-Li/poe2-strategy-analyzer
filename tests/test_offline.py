@@ -72,6 +72,19 @@ class OfflineReleaseTests(unittest.TestCase):
         with self.assertRaises(ContractError):
             validate(data)
 
+    def test_stale_approval_can_only_render_as_unreviewed(self):
+        from analyzer.review import decide, digest, strategy_json
+        data = read_json(ROOT / "fixtures/atlas.json")
+        signed = decide(data, digest(data), "Reviewer", "approved")
+        signed["title"]["zh-CN"] += "修订"
+        with TemporaryDirectory() as tmp:
+            source, output = Path(tmp) / "input.json", Path(tmp) / "out"
+            source.write_text(strategy_json(signed), encoding="utf-8")
+            result = self.command("render", source, "--out", output)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(read_json(output / "manifest.json")["reviewStatus"], "not_reviewed")
+            self.assertNotIn("reviewedAt", read_json(output / "strategy.public.json"))
+
     def test_optional_icons_stay_out_of_projection(self):
         from base64 import b64decode
         with TemporaryDirectory() as tmp:
@@ -84,6 +97,15 @@ class OfflineReleaseTests(unittest.TestCase):
             self.assertEqual(read_json(output / "manifest.json")["networkRequests"], 0)
             self.assertNotIn("_icons", read_json(output / "strategy.public.json"))
 
+    def test_example_manifest_matches_committed_files(self):
+        from hashlib import sha256
+
+        folder = ROOT / "docs/examples"
+        manifest = read_json(folder / "manifest.json")
+        self.assertEqual(len(manifest["outputs"]), 2)
+        for item in [manifest["publicStrategy"], *manifest["outputs"]]:
+            self.assertEqual(sha256((folder / item["file"]).read_bytes()).hexdigest(), item["sha256"])
+
     def test_two_text_watermarks_and_offline_manifest(self):
         with TemporaryDirectory() as tmp:
             destination = Path(tmp) / "two"
@@ -92,11 +114,14 @@ class OfflineReleaseTests(unittest.TestCase):
             manifest = json.loads((destination / "manifest.json").read_text(encoding="utf-8"))
             self.assertEqual(manifest["networkRequests"], 0)
             self.assertEqual(manifest["analysisCalls"], 0)
+            self.assertNotIn(b"\r", (destination / "strategy.public.json").read_bytes())
+            self.assertIn("productCommit", manifest)
+            self.assertEqual(manifest["iconSha256"], {})
             for row in manifest["outputs"]:
                 with self.subTest(file=row["file"]):
                     footer = row["layout"]["watermark"]
                     self.assertEqual(footer["leftText"], "Made with GitHub · PoE2 Strategy Analyzer")
-                    self.assertEqual(footer["rightText"], "by 墨客 Mok3")
+                    self.assertEqual(footer["rightText"], "墨客 MOK3 · 整理制作")
                     self.assertTrue(footer["textOnly"] and footer["singleLine"] and footer["fits"])
                     self.assertEqual(footer["leftInset"], 40)
                     self.assertEqual(footer["rightInset"], 40)

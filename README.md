@@ -2,7 +2,7 @@
 
 从策略 JSON 离线生成详细一图流。默认输出简体和繁体两张 PNG，英文暂缓。安装后无需账号或密钥。请自行填写简繁字段，程序不自动翻译或解析视频。
 
-游戏 1.0 支持主树竖条、子树和符文面板。节点按游戏坐标排布，亮框只标重要节点，选项数字直接写在图上。地图、赛季和大师天赋按出现顺序编号。符文面板按三列四行展示。旧版演示数据仍可校验。参阅[版本升级手册](docs/wiki/Upgrade.md)。
+游戏 1.0 支持主树竖条、子树和大师天赋面板。节点按游戏坐标排布，亮框只标重要节点，选项数字直接写在图上。地图、赛季和大师天赋按出现顺序编号。大师天赋面板按三列四行展示。主树与图例贴顶对齐，起点菱形用普通节点的暗色。图例第一行放暗色圆章和节点名，说明另起一行占满列宽。缺项仅列与策略有关的天赋，分写在对应模块下。旧版演示数据仍可校验。参阅[版本升级手册](docs/wiki/Upgrade.md)。
 
 ## 安装
 
@@ -17,7 +17,7 @@ py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m pip check
 ```
 
-如另有同版本 wheel，可用 `python -m pip install <wheel路径>` 代替源码安装；仍需安装 Chromium。依赖版本固定在 [requirements.txt](requirements.txt)。字体使用操作系统已有的 Microsoft YaHei 或 Noto Sans CJK；包内不附字体。
+如另有同版本 wheel，可用 `python -m pip install <wheel路径>` 代替源码安装；仍需安装 Chromium。依赖版本固定在 [requirements.txt](requirements.txt)。标签、对应正文和节点说明使用包内的 Noto Sans SC / TC 常规体。标题、数字和生僻字仍可能使用系统字体，跨机器复现请保持字体环境一致。
 
 ## 运行
 
@@ -48,6 +48,10 @@ Set-Location $work
 [原始 v2 HTML](templates/poe2-full-guide-template-v2.html) 保留设计样稿和占位内容。离线渲染使用从样稿拆出的 base.html、style.css 和分节模板，按输入生成摘要、石板卡片、引路石双栏和收益统计。字段见 [JSON 与输出](docs/wiki/JSON-and-outputs.md)。
 
 感谢 [PoE2DB](https://poe2db.tw/tw/atlas-skill-tree/) 提供 1.0 地图天赋的坐标、连线和简繁名称。公开规则包 [atlas.json](registry/1.0/atlas.json) 的 sources 列出数据地址。游戏内容权利归其权利人，项目与 GGG 无隶属关系。
+
+[简体示例](docs/examples/standard-full.zh-CN.png) · [繁體範例](docs/examples/standard-full.zh-TW.png) 使用 `fixtures/atlas.json` 生成。交付时请将两张图与同批生成的 `manifest.json`、`strategy.public.json` 一起保存。
+
+章节统一用粗体标题、序号和实心暗金图标。区块标题不配图标，石板保留两位纯数字。亮金用于必选项、重点节点、关键数字与警示。石板示范省略剩余使用次数，天赋缺项说明单独成框。人工审核通过后，`review.dataHash` 必须匹配当前内容才会显示通过状态和审核日期。修改内容后重新出图会恢复未经人工审核。详见[审核记录](docs/wiki/JSON-and-outputs.md#人工审核)。
 
 ## 自备通货图标
 
@@ -87,3 +91,12 @@ Set-Location $work
 ### 可选的联网准备步骤
 
 确认用途符合 [GGG 使用条款](https://www.pathofexile.com/legal/terms-of-use-and-privacy-policy) 和 [PoE2DB 声明](https://poe2db.tw/us/General_disclaimer) 后，可在源码目录用 `python scripts/download_icons.py ./my-icons` 单独下载三张 WebP 到本机。脚本需要 curl，通过 HTTPS 访问 cdn.poe2db.tw，跳过已有文件。请将素材放在仓库外或忽略目录中。脚本不随渲染运行，下载也不授予再分发许可。
+
+正式交付含报价的攻略时，先准备图标，再使用默认语言和宽度渲染。大字金额旁显示图标，小字保留通货全称。
+
+```powershell
+python scripts/download_icons.py ./my-icons
+python -m analyzer render my-strategy.json --icon-dir ./my-icons --out guide
+```
+
+复现时使用同一版本、字体环境、策略文件和同一批图标。核对清单中的 `iconSha256` 后，比较简繁 PNG 的文件哈希。

@@ -6,7 +6,12 @@ import json
 import math
 from pathlib import Path
 import platform
+import re
 import struct
+import subprocess
+from base64 import b64decode, b64encode
+from functools import lru_cache
+from markupsafe import Markup, escape
 from tempfile import TemporaryDirectory
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
@@ -20,7 +25,7 @@ TEMPLATES = {
 MAX_HEIGHT = 24_000
 MAX_PIXELS = 34_560_000
 PUBLIC_VERSION = "1.0.0"
-RENDERER_VERSION = "1.2.1"
+RENDERER_VERSION = "1.2.7"
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 
 ENV = Environment(loader=FileSystemLoader(ROOT / "templates"),
@@ -93,6 +98,60 @@ def currency_icons(directory):
     return images
 
 
+def tablet_observation(text):
+    # Ignore remaining charges in example item descriptions, not gameplay counts.
+    return re.sub(r"(?:^|[，、。；,;])\s*(?:剩[余餘下]?|余|餘)\s*\d+\s*次(?:使用)?(?=[，、。；,;]|$)", "", text).lstrip("，、。；,; ")
+
+
+ENV.filters["tablet_observation"] = tablet_observation
+
+
+BADGE_KEYS = frozenset("atlas master tablet waystone build highlights loot season cautions generic".split())
+
+
+@lru_cache(maxsize=32)
+def badge_uri(kind, warning=False):
+    name = kind if kind in BADGE_KEYS else "generic"
+    raw = (ROOT / "templates" / "badges" / (name + ".svg")).read_bytes()
+    if warning:
+        raw = raw.replace(b"#B6A382", b"#F4CD78")
+    return "data:image/svg+xml;base64," + b64encode(raw).decode("ascii")
+
+
+ENV.globals["badge_uri"] = badge_uri
+
+
+def protect_ranges(text):
+    pattern = r"(?<![\d.])\d+(?:\.\d+)?%?\s*[–—~～至-]\s*\d+(?:\.\d+)?%?(?: ?(?:次|枚|块|塊|级|級|个|個|混沌石|神圣石|神聖石))?"
+    return Markup(re.sub(pattern, r'<span class="num-range">\g<0></span>', str(escape(text))))
+
+
+def claim_numbers(text):
+    # Apply markup only to numbers in escaped text, preserving range wrappers.
+    return Markup(re.sub(r"(?<![#\d.])\d+(?:\.\d+)?%?", r"<b>\g<0></b>", str(protect_ranges(text))))
+
+
+ENV.filters["claim_numbers"] = claim_numbers
+ENV.filters["ranges"] = protect_ranges
+
+
+def product_commit():
+    if (ROOT / ".git").exists():
+        try:
+            return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT,
+                                           timeout=5, text=True, stderr=subprocess.DEVNULL).strip()
+        except (OSError, subprocess.SubprocessError):
+            pass
+    return None
+
+
+@lru_cache(maxsize=2)
+def guide_font(locale):
+    region = "TC" if locale == "zh-TW" else "SC"
+    path = ROOT / "templates" / "fonts" / f"NotoSans{region}-Regular.otf"
+    return b64encode(path.read_bytes()).decode("ascii")
+
+
 def render_html(data, template_name, locale, messages):
     def t(key, **values):
         if key not in messages:
@@ -107,6 +166,21 @@ def render_html(data, template_name, locale, messages):
         return [row for row in rows if "amount" in row or has_value(row["text"][locale])
                 or row.get("label", {}).get(locale, "").strip() == t("required")]
 
+    def grouped_filters(rows):
+        """Combine consecutive plain filters with the same label and provenance."""
+        result = []
+        for row in rows:
+            prev = result[-1] if result else None
+            if (prev and row.get("label") and row["label"] == prev.get("label")
+                    and row["provenance"] == prev["provenance"]
+                    and "amount" not in row and "amount" not in prev
+                    and has_value(row["text"][locale]) and has_value(prev["text"][locale])):
+                text = prev["text"][locale] + "，" + row["text"][locale]
+                result[-1] = {**prev, "text": {locale: text}}
+            else:
+                result.append(row)
+        return result
+
     def date(value):
         day = datetime.fromisoformat(value).date()
         if locale == "en":
@@ -116,7 +190,8 @@ def render_html(data, template_name, locale, messages):
 
     return ENV.get_template(f"{template_name}.html").render(
         data=data, template_name=template_name, template_label=TEMPLATES[template_name][1],
-        has_value=has_value, visible_rows=visible_rows,
+        has_value=has_value, visible_rows=visible_rows, grouped_filters=grouped_filters,
+        guide_font=guide_font(locale),
         icons=data.get("_icons", {}), locale=locale, t=t, date=date, number=format_number,
     )
 
@@ -180,7 +255,7 @@ def layout(page, width):
     footer = measures["watermark"]
     require(footer["fits"] and footer["textOnly"] and footer["singleLine"]
             and footer["leftText"] == "Made with GitHub · PoE2 Strategy Analyzer"
-            and footer["rightText"] == "by 墨客 Mok3" and footer["baselineDelta"] <= 1
+            and footer["rightText"] == "墨客 MOK3 · 整理制作" and footer["baselineDelta"] <= 1
             and footer["gap"] >= 24 and footer["height"] <= 84
             and footer["leftInset"] == footer["rightInset"] == 40, "watermark_geometry")
     minimum = measures["minNodeFontPx"]
@@ -202,7 +277,7 @@ def public_json_text(data):
 
 
 def write_json(path, data):
-    path.write_text(public_json_text(data) + "\n", encoding="utf-8")
+    path.write_text(public_json_text(data) + "\n", encoding="utf-8", newline="\n")
 
 
 def png_size(path):
@@ -217,6 +292,7 @@ def draw(page, stage, data, template, locale, messages, width):
     html = render_html(data, template, locale, messages)
     page.set_viewport_size({"width": width, "height": 720})
     page.set_content(html, wait_until="load")
+    page.evaluate("Promise.all([...document.fonts].map(font => font.load()))")
     page.evaluate("document.fonts.ready")
     require(page.evaluate("Array.from(document.images).every(img => img.naturalWidth > 0)"),
             "invalid_currency_icon")
@@ -292,6 +368,9 @@ def export(data, output, templates, languages, width_override=None, *, checkpoin
         public_file = stage / "strategy.public.json"
         write_json(public_file, {"publicVersion": PUBLIC_VERSION, **data})
         write_json(stage / "manifest.json", {
+            "productCommit": product_commit(),
+            "iconSha256": {key: sha256(b64decode(uri.split(",", 1)[1])).hexdigest()
+                           for key, uri in render_data["_icons"].items()},
             "rendererVersion": RENDERER_VERSION, "strategySchemaVersion": data["schemaVersion"],
             "registryVersion": data["registryVersion"], "demo": data["demo"],
             "reviewStatus": data["reviewStatus"], "analysisCalls": 0, "networkRequests": len(network),

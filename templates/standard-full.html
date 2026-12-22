@@ -1,5 +1,6 @@
 {% extends 'base.html' %}
-{% from 'components.html' import master, trees, setup, notes, facts, tags with context %}
+{% from 'badges.html' import badge %}
+{% from 'components.html' import master, trees, setup, notes, facts, tags, stone, subheading with context %}
 {% block modules %}
   {% for kind in ['atlas','mechanic','rune'] %}
     {% set group = data.trees | selectattr('kind','equalto',kind) | list %}
@@ -13,21 +14,25 @@
   {% set tablets = data.setups.tablets %}
   {% if tablets.status != 'not_applicable' %}
     <section>
-      <div class="section-head"><h2>{{ t('tablets') }}</h2></div>
+      <div class="section-head"><h2>{{ badge('tablet') }}{{ t('tablets') }}</h2></div>
       {% for card in data.guide.tablets | default([]) %}
         <div class="panel tablet">
           <div class="tablet-title">
-            <span class="stone">{{ '%02d'|format(loop.index) }}</span>
+            {{ stone(loop.index) }}
             <div><h3>{{ card.name[locale] }}</h3>
-              <p class="muted">{{ t('quantity') }} × {{ card.quantity }} · {{ t('rarity') }} {{ card.rarity[locale] if card.rarity is defined else t('unknown') }}</p>
+              {% set rarity = card.rarity[locale] if card.rarity is defined else '' %}
+              {% if card.quantity != 1 or has_value(rarity) %}
+                <p class="muted">{{ t('quantity') }} × {{ card.quantity }}{% if has_value(rarity) %} · {{ t('rarity') }} {{ rarity }}{% endif %}</p>
+              {% endif %}
             </div>
-            <span class="tag {{ 'confirmed' if card.usage == 'used' else 'default' }}">{{ t(card.usage) }}</span>
+            <span class="muted">{{ t(card.usage) }}</span>
           </div>
           {% for key in ['required','recommended','optional','alternative','avoid','unused','observed'] %}
             {% set value = card[key][locale] if key in card else '' %}
+            {% if key == 'observed' %}{% set value = value | tablet_observation %}{% endif %}
             {% if key == 'required' or has_value(value) %}
-              <div class="line"><span class="key">{{ t(key) }}</span>
-                <span class="val">{{ value if has_value(value) else t('not_provided') }}</span></div>
+              <div class="line"><span class="key{{ ' essential' if key == 'required' else '' }}">{{ t(key) }}</span>
+                <span class="val">{% if key == 'avoid' %}{{ badge('cautions', true) }}{% endif %}{{ value | ranges if has_value(value) else t('not_provided') }}</span></div>
             {% endif %}
           {% endfor %}
         </div>
@@ -41,13 +46,13 @@
   {% set maps = data.setups.maps %}
   {% if maps.status != 'not_applicable' %}
     <section>
-      <div class="section-head"><h2>{{ t('maps') }}</h2></div>
+      <div class="section-head"><h2>{{ badge('waystone') }}{{ t('maps') }}</h2></div>
       {% set grouped = visible_rows(maps.facts) | selectattr('group','defined') | selectattr('group','in',['base','filter']) | list %}
       {% if grouped %}
         <div class="grid">
-          {% for key in ['base','filter'] %}
+          {% for key in ['base','filter'] if grouped | selectattr('group','equalto',key) | list %}
             {% set rows = grouped | selectattr('group','equalto',key) | list %}
-            {% if rows %}<div class="panel"><h3>{{ t(key) }}</h3>{{ facts(rows) }}</div>{% endif %}
+            {% if rows %}<div class="panel">{{ subheading(t(key)) }}{{ facts(grouped_filters(rows) if key == 'filter' else rows) }}</div>{% endif %}
           {% endfor %}
         </div>
       {% endif %}
@@ -59,5 +64,5 @@
   {{ notes('highlights', data.highlights) }}
   {% include 'economy.html' %}
   {{ notes('cautions', data.cautions) }}
-  {% if data.guide.disclosure is defined %}<div class="alert">{{ data.guide.disclosure[locale] }}</div>{% endif %}
+  {% if data.guide.disclosure is defined %}<div class="alert">{{ data.guide.disclosure[locale] | ranges }}</div>{% endif %}
 {% endblock %}

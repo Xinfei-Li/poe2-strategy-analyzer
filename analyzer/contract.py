@@ -152,6 +152,8 @@ def validate_tree(tree, strategy, registry):
     for selection in tree["selections"]:
         require(selection["nodeId"] in ranks and selection["rank"] <= ranks[selection["nodeId"]],
                 "invalid_node_or_rank")
+    if "slotNodeIds" in tree:
+        require("observedSlots" in tree and set(tree["slotNodeIds"]) == selected, "invalid_slot_nodes")
     if "observedSlots" in tree:
         slots = tree["observedSlots"]
         require(tree["kind"] == "rune" and len(slots) == len(selected)

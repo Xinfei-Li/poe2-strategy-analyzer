@@ -22,7 +22,11 @@ def atlas_diagram(graph, selections, tree):
     ]
     if graph["kind"] == "rune":
         if "observedSlots" in tree:
-            return {"slots": [{"position": i, "selected": i in tree["observedSlots"]}
+            # Older observations identify lit positions without identifying their skills.
+            labels = {node["id"]: node["label"] for node in nodes}
+            picked = dict(zip(tree["observedSlots"], tree.get("slotNodeIds", [])))
+            return {"slots": [{"position": i, "selected": i in tree["observedSlots"],
+                               **({"label": labels[picked[i]]} if i in picked else {})}
                               for i in range(1, len(nodes) + 1)]}
         return {"slots": nodes}
 
@@ -107,6 +111,7 @@ def public_strategy(data):
                 "kind": tree["kind"], "mechanic": graph["label"], "status": tree["status"],
                 "tags": tags(refs), "activity": tree.get("activity"), "condition": tree.get("condition"),
                 "diagram": diagram,
+                **({"badgeKind": tree["treeId"]} if tree["kind"] == "rune" else {}),
                 "partial": tree.get("partial", False),
                 "details": [facts[ref] for ref in tree["factIds"] if ref not in described]
                            if annotated or tree.get("observedSlots") else [],
@@ -158,6 +163,8 @@ def public_strategy(data):
         "generatedAt": data["generatedAt"], "strategyType": data["strategyType"],
         "registryVersion": data["game"]["registryVersion"], "game": registry["display"],
         "reviewStatus": data["review"]["humanStatus"],
+        **({"reviewedAt": data["review"]["reviewedAt"][:10]}
+           if data["review"]["humanStatus"] == "approved" else {}),
         "master": {
             "status": master["status"], "tags": tags(master["factIds"]),
             "facts": [facts[ref] for ref in master["factIds"]],

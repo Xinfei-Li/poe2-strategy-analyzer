@@ -42,9 +42,13 @@ include setup.py
 include specs/strategy-1.0.0.schema.json
 include specs/strategy.schema.json
 include templates/atlas.html
+include templates/badges.html
 include templates/base.html
 include templates/components.html
 include templates/economy.html
+include templates/fonts/NotoSansSC-Regular.otf
+include templates/fonts/NotoSansTC-Regular.otf
+include templates/fonts/OFL.txt
 include templates/poe2-full-guide-template-v2.html
 include templates/shared/watermark.css
 include templates/shared/watermark.html

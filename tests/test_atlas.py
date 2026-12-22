@@ -21,6 +21,69 @@ class AtlasTests(unittest.TestCase):
         return render_html(public_strategy(validate(self.data)), "standard-full",
                            locale, get_locales()[locale])
 
+    def test_chapter_hierarchy_and_rendered_fonts(self):
+        self.trees[0]["partial"] = True
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch()
+            page = browser.new_page(viewport={"width": 1080, "height": 720})
+            session = page.context.new_cdp_session(page)
+            session.send("DOM.enable")
+            session.send("CSS.enable")
+            for locale in ("zh-CN", "zh-TW"):
+                page.set_content(self.html(locale))
+                page.evaluate("document.fonts.ready")
+                self.assertEqual(page.locator("h2").count(), page.locator("h2 > .emblem").count())
+                self.assertEqual(page.locator("h3 .emblem, .tablet-title .emblem").count(), 0)
+                self.assertTrue(page.locator(".node-mark").evaluate_all("""marks => marks.length > 0 &&
+                    marks.every(mark => {
+                        const digit = mark.querySelector('text');
+                        const row = mark.closest('.node-key li');
+                        const box = mark.getBoundingClientRect();
+                        const title = mark.nextElementSibling.getBoundingClientRect();
+                        const dim = document.querySelector('.atlas-map .atlas-dot:not(.lit) circle');
+                        return row && mark.parentElement.matches('.key') && mark.matches('svg.atlas-dot:not(.lit)') &&
+                            getComputedStyle(mark.querySelector('circle')).stroke === getComputedStyle(dim).stroke &&
+                            (!digit || (digit.getAttribute('text-anchor') === 'middle' &&
+                                        digit.getAttribute('dominant-baseline') === 'central')) &&
+                            mark.nextElementSibling.matches('.node-name') &&
+                            Math.abs(box.y + box.height / 2 - title.y -
+                                parseFloat(getComputedStyle(mark.nextElementSibling).lineHeight) / 2) < 1;
+                    })"""))
+                self.assertTrue(page.locator(".atlas .node-key .val").evaluate_all("""notes =>
+                    notes.length > 0 && notes.every(note => {
+                        const label = note.parentElement.querySelector('.key').getBoundingClientRect();
+                        const body = note.getBoundingClientRect();
+                        return Math.abs(body.top - label.bottom - 4) < 1 &&
+                            Math.abs(body.left - label.left) < 1 && Math.abs(body.right - label.right) < 1;
+                    })"""))
+                self.assertTrue(page.locator(".atlas .atlas-chart").evaluate_all("""charts =>
+                    charts.length > 0 && charts.every(chart => {
+                        const tree = chart.querySelector('.atlas-map');
+                        const start = tree.querySelector('.atlas-dot path');
+                        const first = chart.querySelector('.node-key .key');
+                        const dim = tree.querySelector('.atlas-dot:not(.lit) circle');
+                        return Math.abs(tree.getBoundingClientRect().top - first.getBoundingClientRect().top) < 1 &&
+                            getComputedStyle(start).fill === getComputedStyle(dim).stroke;
+                    })"""))
+                root = session.send("DOM.getDocument")["root"]["nodeId"]
+                expected = "NotoSansSC-Regular" if locale == "zh-CN" else "NotoSansTC-Regular"
+                for selector in (".node-name", ".line .key", ".line .val"):
+                    node = session.send("DOM.querySelector", {"nodeId": root, "selector": selector})["nodeId"]
+                    fonts = session.send("CSS.getPlatformFontsForNode", {"nodeId": node})["fonts"]
+                    self.assertIn(expected, [font["postScriptName"] for font in fonts if font["isCustomFont"]])
+                nodes = session.send("DOM.querySelectorAll", {"nodeId": root, "selector": "h1,h2"})["nodeIds"]
+                self.assertTrue(nodes)
+                for node in nodes:
+                    fonts = session.send("CSS.getPlatformFontsForNode", {"nodeId": node})["fonts"]
+                    self.assertTrue(fonts)
+                    for font in fonts:
+                        self.assertNotRegex(font["postScriptName"], r"(?i)simsun|mingliu|songti|notoserif")
+                        if font["familyName"] in ("Microsoft YaHei", "Microsoft JhengHei"):
+                            self.assertIn("Bold", font["postScriptName"])
+                self.assertTrue(page.locator("h1,h2").evaluate_all(
+                    "els => els.every(e => getComputedStyle(e).fontWeight === '700')"))
+            browser.close()
+
     def test_video_credit(self):
         attribution = self.data["attribution"]
         attribution.update(author="测试作者", sourceUrl="https://www.bilibili.com/video/BV1234567890?private=1")
@@ -161,16 +224,98 @@ class AtlasTests(unittest.TestCase):
         point = next(n for n in tree["diagram"]["points"] if n["id"] == "10745")
         self.assertTrue(point["selected"])
         self.assertNotIn("number", point)
-        self.assertIn("<b>●</b>敕令余波", self.html())
+        self.assertIn('<span class="node-name">敕令余波</span>', self.html())
 
     def test_grid_observation(self):
         panel = self.trees[-1]
         panel["observedSlots"] = [2, 8]
         self.assertIn('<span class="lit">8</span>', self.html())
+        panel["slotNodeIds"] = [x["nodeId"] for x in reversed(panel["selections"])]
+        self.assertNotIn('<span class="lit">8</span>', self.html())
+        panel["slotNodeIds"] = ["invalid"]
+        with self.assertRaises(ContractError):
+            validate(self.data)
+        del panel["slotNodeIds"]
         for invalid in ([1], [1, 13], [2, 2]):
             panel["observedSlots"] = invalid
             with self.assertRaises(ContractError):
                 validate(self.data)
+
+    def test_currency_icons_and_names(self):
+        for locale in ("zh-CN", "zh-TW"):
+            for currency in ("divine", "chaos", "exalted"):
+                data = public_strategy(validate(self.data))
+                data["_icons"] = {currency: "demo-icon"}
+                row = next(x for x in data["income"] if x.get("group") == "stat")
+                row.update(currency=currency, amount=33, text={locale: "單價"})
+                html = render_html(data, "standard-full", locale, get_locales()[locale])
+                label = get_locales()[locale][currency]
+                self.assertIn(f'<strong class="money">33 <img src="demo-icon" alt="{label}"></strong>', html)
+                self.assertIn(f"單價 · {label}", html)
+
+    def test_reader_labels(self):
+        for locale in ("zh-CN", "zh-TW"):
+            data = public_strategy(validate(self.data))
+            data["_icons"] = {"divine": "demo"}
+            row = next(x for x in data["income"] if x.get("group") == "stat")
+            row.update(currency="divine", text={locale: "<b>6–7 次"})
+            html = render_html(data, "standard-full", locale, get_locales()[locale])
+            self.assertIn('&lt;b&gt;<span class="num-range">6–7 次</span> · ' + get_locales()[locale]["divine"], html)
+            self.assertNotIn('class="tag source_confirmed"', html)
+            self.assertNotIn('class="tag confirmed"', html)
+            self.assertNotIn('class="tag default"', html)
+            self.assertIn("墨客 MOK3 · 整理制作", html)
+
+    def test_subheadings_and_separate_tree_note(self):
+        self.trees[0]["partial"] = True
+        self.data["facts"].append(dict(id="missing", provenance="not_provided", confidence=None,
+                                       evidenceIds=[], text={"zh-CN": "子树未展示", "zh-TW": "子樹未展示"}))
+        self.trees[0]["factIds"].append("missing")
+        html = self.html()
+        self.assertIn('子树未展示</aside>', html)
+        self.assertEqual(html.count("子树未展示"), 1)
+        for title in ("基础属性", "词缀筛选", "作者展示的战利品", "惊喜掉落"):
+            self.assertIn(">" + title + "</h3>", html)
+        self.assertEqual(html.count('<span class="serial">01</span>'), 1)
+        for kind in ("atlas", "season", "master", "loot", "waystone", "tablet", "build", "highlights"):
+            self.assertIn(f'data-emblem="{kind}"', html)
+
+    def test_badge_fallback(self):
+        from analyzer.render import ENV
+        badge = ENV.get_template("badges.html").module.badge
+        from analyzer.render import badge_uri
+        self.assertIn(badge_uri("generic"), badge("new-module"))
+        self.assertNotIn(badge_uri("generic"), badge("master"))
+
+    def test_adjacent_filter_labels(self):
+        row = next(f for f in self.data["facts"] if f["id"] == "filter")
+        row["label"] = {"zh-CN": "必选词缀", "zh-TW": "必選詞綴"}
+        extra = dict(row, id="more", text={"zh-CN": "另一条", "zh-TW": "另一條"})
+        self.data["facts"].append(extra)
+        self.data["modules"]["maps"]["factIds"].append("more")
+        self.assertIn(row["text"]["zh-CN"] + "，另一条", self.html())
+        self.assertIn(row["text"]["zh-TW"] + "，另一條", self.html("zh-TW"))
+
+    def test_tablet_charges(self):
+        self.data["guide"]["tablets"][0]["observed"] = {"zh-CN": "增加 2 次，余 4 次", "zh-TW": "剩 3 次"}
+        self.assertIn("增加 2 次", self.html())
+        self.assertNotIn("余 4 次", self.html())
+        self.assertNotIn("剩 3 次", self.html("zh-TW"))
+
+    def test_review_footer(self):
+        from analyzer.review import decide, digest
+        del self.data["review"]
+        for loc in ("zh-CN", "zh-TW"):
+            self.assertIn(get_locales()[loc]["not_reviewed"], self.html(loc))
+        self.data = decide(self.data, digest(self.data), "Reviewer", "approved")
+        self.data["review"]["reviewedAt"] = "2026-12-22T00:00:00-07:00"
+        for loc in ("zh-CN", "zh-TW"):
+            self.assertIn(get_locales()[loc]["approved"], self.html(loc))
+            self.assertIn(get_locales()[loc]["reviewed_at"] + " 2026/12/22", self.html(loc))
+        self.data["title"]["zh-CN"] += "修订"
+        for loc in ("zh-CN", "zh-TW"):
+            self.assertIn(get_locales()[loc]["not_reviewed"], self.html(loc))
+            self.assertNotIn(get_locales()[loc]["reviewed_at"], self.html(loc))
 
     def test_retired_options(self):
         self.assertEqual(list(TEMPLATES), ["standard-full"])

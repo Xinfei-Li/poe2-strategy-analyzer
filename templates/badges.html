@@ -1,0 +1,3 @@
+{% macro badge(kind, small=false) -%}
+  <img class="emblem{{ ' inline-emblem' if small else '' }}" data-emblem="{{ kind }}" alt="" src="{{ badge_uri(kind, small) }}">
+{%- endmacro %}

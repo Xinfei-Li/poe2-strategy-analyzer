@@ -2,7 +2,19 @@
   {{ node.label[locale] or '#' ~ node.id ~ ' · ' ~ t('pending_node') }}
 {%- endmacro %}
 
+{% macro marker(point, radius) -%}
+  {% if point.start is defined %}
+    <circle r="64"/><path d="M0 -43 L34 0 0 43 -34 0Z"/>
+  {% elif point.number is defined %}
+    <circle r="{{ radius }}"/>
+    <text text-anchor="middle" dominant-baseline="central">{{ point.number }}</text>
+  {% else %}
+    <circle r="40"/>
+  {% endif %}
+{%- endmacro %}
+
 {% macro chart(diagram, tree_kind) %}
+  {% set radius = 85 if tree_kind == 'atlas' else 75 %}
   {% set points = diagram.points | index_by_id %}
   <div class="atlas-chart">
     <svg class="atlas-map" viewBox="{{ diagram.viewBox }}" role="img" aria-label="{{ t('passives') }}">
@@ -12,21 +24,20 @@
       {% endfor %}
       {% for point in diagram.points %}
         <g class="atlas-dot{{ ' lit' if point.important | default(false) else '' }}" transform="translate({{ point.x }} {{ point.y }})">
-          {% if point.start is defined %}
-            <circle r="64"/><path d="M0 -43 L34 0 0 43 -34 0Z"/>
-          {% elif point.number is defined %}
-            <circle r="{{ 85 if tree_kind == 'atlas' else 75 }}"/>
-            <text text-anchor="middle" dy=".34em">{{ point.number }}</text>
-          {% else %}
-            <circle r="40"/>
-          {% endif %}
+          {{ marker(point, radius) }}
         </g>
       {% endfor %}
     </svg>
     <div><ol class="node-key">
       {% for point in diagram.legend if point.important %}
-        <li class="{{ 'lit' if point.important else 'dim' }}"><b>{{ point.number | default("●") }}</b>{{ label(point) }}
-          {% if point.note is defined %}<small>{{ point.note.text[locale] }} {{ tags([point.note.provenance]) }}</small>{% endif %}
+        <li>
+          <div class="key">
+            <svg class="node-mark atlas-dot" viewBox="-92 -92 184 184">{{ marker(point, radius) }}</svg>
+            <span class="node-name">{{ label(point) }}</span>
+          </div>
+          {% if point.note is defined %}
+            <div class="val">{{ point.note.text[locale] | ranges }} {{ tags([point.note.provenance]) }}</div>
+          {% endif %}
         </li>
       {% endfor %}
     </ol></div>
@@ -34,7 +45,7 @@
 {% endmacro %}
 
 <section class="card tree-section">
-  <div class="section-head"><h2>{{ t({'atlas':'atlas','mechanic':'season','rune':'master'}[applicable[0].kind]) }}</h2>
+  <div class="section-head"><h2>{{ badge({'atlas':'atlas','mechanic':'season','rune':'master'}[applicable[0].kind]) }}{{ t({'atlas':'atlas','mechanic':'season','rune':'master'}[applicable[0].kind]) }}</h2>
     {% if applicable[0].kind != 'rune' %}<span class="muted">{{ t('importance') }}</span>{% endif %}
   </div>
   <div class="allocations">
@@ -42,7 +53,7 @@
       {% for tree in applicable | selectattr('kind', 'equalto', kind) %}
         <section class="allocation {{ kind }}{{ ' observed' if tree.details is defined and tree.details else '' }}">
           <header class="tree-head">
-            <h3>{{ tree.mechanic[locale] if tree.mechanic is defined and tree.mechanic else t('atlas') }}</h3>
+            {{ subheading(tree.mechanic[locale] if tree.mechanic is defined and tree.mechanic else t('atlas')) }}
             {% if tree.nodes %}<strong>{{ t('partial_tree') if tree.partial else tree.spent ~ ' / ' ~ tree.budget }}</strong>{% endif %}
           </header>
           {% if tree.activity is defined and tree.activity %}<p>{{ tree.activity[locale] }} · {{ tree.condition[locale] }}</p>{% endif %}
@@ -51,16 +62,19 @@
           {% elif kind == 'rune' %}
             <div class="rune-board" aria-label="{{ t('runes') }}">
               {% for slot in tree.diagram.slots %}
-                <span class="{{ 'lit' if slot.selected else 'dim' }}">{{ slot.position if slot.position is defined else label(slot) }}</span>
+                <span class="{{ 'lit' if slot.selected else 'dim' }}">{{ slot.position if slot.position is defined and slot.label is not defined else label(slot) }}</span>
               {% endfor %}
             </div>
           {% else %}
             {{ chart(tree.diagram, kind) }}
           {% endif %}
           {% if tree.details is defined and tree.details %}
-            {{ facts(tree.details) }}
+            {{ facts(tree.details | rejectattr('provenance', 'equalto', 'not_provided')) }}
           {% else %}{{ tags(tree.tags) }}{% endif %}
         </section>
+        {% for note in tree.details | default([]) if note.provenance == 'not_provided' and has_value(note.text[locale]) %}
+          <aside class="panel tree-note">{{ badge('cautions', true) }}{% if note.label is defined %}{{ note.label[locale] }} · {% endif %}{{ note.text[locale] | ranges }}</aside>
+        {% endfor %}
       {% endfor %}
     {% endfor %}
   </div>
