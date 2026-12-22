@@ -92,8 +92,9 @@
 {% macro setup(title, entry, verbose) %}
   {% if entry.status != 'not_applicable' %}
     <section class="card setup">
-      <header class="section-head"><h2>{{ t(title) }}</h2></header>
-      {% if entry.status != 'provided' and not entry.facts %}<p class="quiet">{{ t(entry.status) }}</p>{% endif %}
+      <header class="section-head"><h2>{{ t(title) }}</h2>
+        {% if entry.status != 'provided' and not entry.facts %}{{ tags([entry.status]) }}{% endif %}
+      </header>
       {% for label in entry.labels | default([]) %}<p>{{ label[locale] }}</p>{% endfor %}
       {{ facts(entry.facts, not verbose) }}
     </section>

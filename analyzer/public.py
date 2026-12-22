@@ -28,10 +28,11 @@ def atlas_diagram(graph, selections, tree):
 
     nodes.sort(key=lambda node: (node["y"], node["x"]))
     legend = [node for node in nodes if node["selected"] or (node.get("major") and not tree.get("partial"))]
+    choices = any("choice" in selection for selection in selections.values())
     for number, node in enumerate(legend, 1):
         selection = selections.get(node["id"], {})
-        node["number"] = selection.get("choice", number)
-        node["important"] = selection.get("important", True)
+        node["number"] = selection.get("choice", "?" if choices else number)
+        node["important"] = selection.get("important", not choices or node["selected"])
 
     x, y = graph["origin"]
     nodes.append({"id": graph["start"], "x": x, "y": y, "selected": not tree.get("partial"), "start": True})
