@@ -90,7 +90,7 @@
     <div class="{{ 'step' if ordered else 'line' }}">
       {% if ordered %}<b>{{ '%02d'|format(loop.index) }}</b>{% endif %}
       {% if fact.label is defined %}<span class="key">{{ fact.label[locale] }}</span>{% endif %}
-      <span class="val">{% if has_value(fact.text[locale]) %}{{ fact.text[locale] | ranges }}{% if fact.amount is defined and icons.get(fact.currency) and t(fact.currency) not in fact.text[locale] %} · {{ t(fact.currency) }}{% endif %}{% elif fact.amount is not defined %}{{ t('not_provided') }}{% endif %}{% if fact.amount is defined %} {{ money(fact.amount, fact.currency) }}{% endif %}</span>
+      <span class="val">{% if has_value(fact.text[locale]) %}{{ fact.text[locale] | ranges }}{% elif fact.amount is not defined %}{{ t('not_provided') }}{% endif %}{% if fact.amount is defined %} <span class="price">{% if icons.get(fact.currency) and t(fact.currency) not in fact.text[locale] %}{{ t(fact.currency) }} {% endif %}{{ money(fact.amount, fact.currency) }}</span>{% endif %}</span>
       {{ tags([fact.provenance]) }}
     </div>
   {% endfor %}

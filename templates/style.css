@@ -111,6 +111,8 @@ h3 {margin:0;color:#e7d1a6;font-size:28px}
 .rune-board span,.master-slot {display:grid;place-items:center;text-align:center;min-height:86px;background:#22231e;border:1px solid #494a40;border-radius:5px;color:#a7a89c}
 .rune-board .lit,.master-slot.picked {border:2px solid #d4b675;background:#393021;color:#e6cd99}
 .master-grid {padding:0;list-style:none}
+.economy .panel.full .key {min-width:144px}
+.price {white-space:nowrap}
 .money {color:#ecd2a1;font: bold 37px Georgia,serif}
 .money img {width:44px;height:44px;vertical-align:middle}
 .metric .tags {justify-content:center}
