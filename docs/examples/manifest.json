@@ -1,5 +1,5 @@
 {
-  "productCommit": "2d62b1e5a54a6654092b9077e3086e502d5b4811",
+  "productCommit": "89003a115e41ecb55e74d90164df9d770636582c",
   "iconSha256": {},
   "rendererVersion": "1.2.2",
   "strategySchemaVersion": "1.1.0",
@@ -8,7 +8,7 @@
   "reviewStatus": "not_reviewed",
   "analysisCalls": 0,
   "networkRequests": 0,
-  "exportedAt": "2026-12-22T09:07:18.805321+00:00",
+  "exportedAt": "2026-12-22T09:08:51.913952+00:00",
   "environment": {
     "python": "3.13.3",
     "chromium": "153.0.8010.12",
@@ -17,7 +17,7 @@
   },
   "publicStrategy": {
     "file": "strategy.public.json",
-    "sha256": "63fb83c8c22613311020bfdf5f6d64d10cdf00eaecba2d4a685f2ce9754ff407"
+    "sha256": "5c678f45081c2b7a0391c7b7a73aa99c0ab803414520eb84decc036e7db97eba"
   },
   "outputs": [
     {
