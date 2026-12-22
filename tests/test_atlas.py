@@ -33,6 +33,13 @@ class AtlasTests(unittest.TestCase):
                 page.evaluate("document.fonts.ready")
                 self.assertEqual(page.locator("h2").count(), page.locator("h2 > .emblem").count())
                 self.assertEqual(page.locator("h3 .emblem, .tablet-title .emblem").count(), 0)
+                self.assertTrue(page.locator(".node-mark").evaluate_all("""marks => marks.length > 0 &&
+                    marks.every(mark => {
+                        const style = getComputedStyle(mark, mark.textContent ? null : '::before');
+                        const box = mark.getBoundingClientRect(), title = mark.nextElementSibling.getBoundingClientRect();
+                        return style.borderRadius === '50%' &&
+                            Math.abs(box.y + box.height / 2 - title.y - title.height / 2) < 1;
+                    })"""))
                 root = session.send("DOM.getDocument")["root"]["nodeId"]
                 nodes = session.send("DOM.querySelectorAll", {"nodeId": root, "selector": "h1,h2"})["nodeIds"]
                 self.assertTrue(nodes)
@@ -187,7 +194,7 @@ class AtlasTests(unittest.TestCase):
         point = next(n for n in tree["diagram"]["points"] if n["id"] == "10745")
         self.assertTrue(point["selected"])
         self.assertNotIn("number", point)
-        self.assertIn("<b>●</b>敕令余波", self.html())
+        self.assertIn('<b class="node-mark"></b><span class="node-name">敕令余波</span>', self.html())
 
     def test_grid_observation(self):
         panel = self.trees[-1]

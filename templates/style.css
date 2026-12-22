@@ -33,7 +33,7 @@ main>section{border:1px solid #4c4737;background:#1a1b17;padding:23px 25px;margi
 .panel h3{font-size:28px;color:#e7d1a6;margin:0 0 10px}
 .line{display:flex;align-items:baseline;gap:10px;padding:8px 0;border-bottom:1px solid #383930;line-height:1.45}
 .line:last-child{border-bottom:0}
-.key{color:#aba99e;min-width:130px;font-size:23px}
+.key{color:#aba99e;min-width:130px;font-size:26px}
 .val{flex:1;font-size:26px;overflow-wrap:anywhere}
 .line .tag{font-size:18px;flex-shrink:0}
 .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -106,7 +106,10 @@ h3 {margin:0;color:#e7d1a6;font-size:28px}
 .node.selected circle {stroke:#daba77}
 .node-key {margin:0;list-style:none;padding:0}
 .node-key li {display:flex;gap:12px;align-items:center;font-size:23px;margin-bottom:7px}
-.node-key b {min-width:36px;text-align:center;border:1px solid #b39760;color:#dfc187}
+.node-key .node-mark {display:grid;place-items:center;flex:0 0 1.4em;height:1.4em;font-family:"Segoe UI",sans-serif;line-height:1}
+.node-mark:not(:empty),.node-mark:empty::before {border:2px solid currentColor;border-radius:50%;background:#332e22}
+.node-mark:empty::before {content:"";width:.56em;height:.56em}
+.node-name {flex:1;min-width:0}
 .num-range {white-space:nowrap}
 .rune-board {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
 .rune-board span,.master-slot {display:grid;place-items:center;text-align:center;min-height:86px;background:#22231e;border:1px solid #494a40;border-radius:5px;color:#a7a89c}
@@ -150,7 +153,7 @@ body .tag{border-color:var(--dim)}
 body .chip,body .chip span,body .lede,body .val,body .tree-note,body .node-key small,body .signature strong,body .tree-head strong,body .price {color:var(--copy)}
 body .val.claim{font-size:27px;color:var(--copy)}
 body .key.essential,body .money,body .price .money,body .node-key li.lit,body .node-key li.lit b,body .rune-board .lit,body .val.claim b {color:var(--gold)}
-body .key.essential{font-weight:400;font-size:22px}
+body .key.essential{font-weight:400;color:color-mix(in srgb,var(--gold) 75%,var(--dim))}
 body .alert,body .rune-board .lit{border-color:var(--gold)}
 body .rune-board .dim{font-size:23px}
 body .watermark .watermark-author{font-size:24px}
