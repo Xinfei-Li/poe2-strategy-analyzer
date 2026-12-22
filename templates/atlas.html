@@ -30,7 +30,7 @@
     </svg>
     <div><ol class="node-key">
       {% for point in diagram.legend if point.important %}
-        <li class="line">
+        <li>
           <div class="key">
             <svg class="node-mark atlas-dot" viewBox="-92 -92 184 184">{{ marker(point, radius) }}</svg>
             <span class="node-name">{{ label(point) }}</span>

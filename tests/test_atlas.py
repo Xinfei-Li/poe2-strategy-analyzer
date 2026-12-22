@@ -37,7 +37,7 @@ class AtlasTests(unittest.TestCase):
                 self.assertTrue(page.locator(".node-mark").evaluate_all("""marks => marks.length > 0 &&
                     marks.every(mark => {
                         const digit = mark.querySelector('text');
-                        const row = mark.closest('.line');
+                        const row = mark.closest('.node-key li');
                         const box = mark.getBoundingClientRect();
                         const title = mark.nextElementSibling.getBoundingClientRect();
                         const dim = document.querySelector('.atlas-map .atlas-dot:not(.lit) circle');
@@ -53,7 +53,17 @@ class AtlasTests(unittest.TestCase):
                     notes.length > 0 && notes.every(note => {
                         const label = note.parentElement.querySelector('.key').getBoundingClientRect();
                         const body = note.getBoundingClientRect();
-                        return Math.abs(label.top - body.top) < 1 && body.left > label.right;
+                        return Math.abs(body.top - label.bottom - 4) < 1 &&
+                            Math.abs(body.left - label.left) < 1 && Math.abs(body.right - label.right) < 1;
+                    })"""))
+                self.assertTrue(page.locator(".atlas .atlas-chart").evaluate_all("""charts =>
+                    charts.length > 0 && charts.every(chart => {
+                        const tree = chart.querySelector('.atlas-map');
+                        const start = tree.querySelector('.atlas-dot path');
+                        const first = chart.querySelector('.node-key .key');
+                        const dim = tree.querySelector('.atlas-dot:not(.lit) circle');
+                        return Math.abs(tree.getBoundingClientRect().top - first.getBoundingClientRect().top) < 1 &&
+                            getComputedStyle(start).fill === getComputedStyle(dim).stroke;
                     })"""))
                 root = session.send("DOM.getDocument")["root"]["nodeId"]
                 expected = "NotoSansSC-Regular" if locale == "zh-CN" else "NotoSansTC-Regular"

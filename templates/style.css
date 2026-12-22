@@ -96,23 +96,22 @@ h3 {margin:0;color:#e7d1a6;font-size:28px}
 .conflicting {color:#e6a09b}
 .allocation+.allocation,.tree+.tree {margin-top:20px}
 .atlas-chart {display:grid;grid-template-columns:60% minmax(0,1fr);gap:18px;align-items:start}
-.atlas .atlas-chart:has(.node-key .val) {grid-template-columns:52% minmax(0,1fr);align-items:center}
 .atlas-map,.graph {display:block;width:100%;background:#141510;border:1px solid #3d3a2e}
 .atlas-map line,.graph line {stroke:#56564b;stroke-width:2px;vector-effect:non-scaling-stroke}
-.atlas-dot circle,.node circle {fill:#252621;stroke:#67675c;stroke-width:7}
+.atlas-dot,.node {--node-dim:#67675c}
+.atlas-dot circle,.node circle {fill:#252621;stroke:var(--node-dim);stroke-width:7}
+.atlas-dot path {fill:var(--node-dim)}
 .atlas-dot.lit circle {stroke:#daba77;fill:#332e22;stroke-width:9}
 .atlas-dot text {font:bold 104px Arial,sans-serif;fill:#aaa99f}
-.atlas-dot.lit text,.atlas-dot path,.node text {fill:#efd597}
+.atlas-dot.lit text,.node text {fill:#efd597}
 .node text {font:bold 18px sans-serif}
 .node circle {stroke-width:2}
 .node.selected circle {stroke:#daba77}
 .node-key {margin:0;list-style:none;padding:0}
-.node-key .line {align-items:flex-start}
-.node-key .key {display:flex;align-items:flex-start;gap:6px}
-.node-key .line:has(.val) .key {flex:0 0 calc(5em + 44px)}
-.node-mark {flex:none;width:38px;height:38px;margin-top:1px}
-.node-name {min-width:0;text-wrap:balance}
-.node-key .val {min-width:0}
+.node-key li {display:grid;grid-template-columns:minmax(0,1fr);row-gap:4px;margin-bottom:12px}
+.node-key .key {display:flex;align-items:center;gap:10px}
+.node-mark {flex:none;width:38px;height:38px}
+.node-name {min-width:0}
 .num-range {white-space:nowrap}
 .rune-board {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
 .rune-board span,.master-slot {display:grid;place-items:center;text-align:center;min-height:86px;background:#22231e;border:1px solid #494a40;border-radius:5px;color:#a7a89c}
@@ -161,5 +160,5 @@ body .tree-head strong{font-size:24px}
 body .alert{color:var(--copy);border-left:5px solid var(--gold)}
 body h2 .emblem{flex:none;width:39px;height:39px}
 .atlas-dot text {fill:var(--dim)}
-.atlas-dot.lit text,.atlas-dot path,.node text {fill:var(--gold)}
+.atlas-dot.lit text,.node text {fill:var(--gold)}
 .atlas-dot.lit circle {stroke:var(--gold)}
