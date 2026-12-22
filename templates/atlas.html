@@ -30,10 +30,14 @@
     </svg>
     <div><ol class="node-key">
       {% for point in diagram.legend if point.important %}
-        <li>
-          <svg class="node-mark atlas-dot lit" viewBox="-92 -92 184 184">{{ marker(point, radius) }}</svg>
-          <span class="node-name key">{{ label(point) }}</span>
-          {% if point.note is defined %}<small>{{ point.note.text[locale] | ranges }} {{ tags([point.note.provenance]) }}</small>{% endif %}
+        <li class="line">
+          <div class="key">
+            <svg class="node-mark atlas-dot" viewBox="-92 -92 184 184">{{ marker(point, radius) }}</svg>
+            <span class="node-name">{{ label(point) }}</span>
+          </div>
+          {% if point.note is defined %}
+            <div class="val">{{ point.note.text[locale] | ranges }} {{ tags([point.note.provenance]) }}</div>
+          {% endif %}
         </li>
       {% endfor %}
     </ol></div>

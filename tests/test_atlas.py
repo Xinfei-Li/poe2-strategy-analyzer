@@ -22,6 +22,7 @@ class AtlasTests(unittest.TestCase):
                            locale, get_locales()[locale])
 
     def test_chapter_hierarchy_and_rendered_fonts(self):
+        self.trees[0]["partial"] = True
         with sync_playwright() as pw:
             browser = pw.chromium.launch()
             page = browser.new_page(viewport={"width": 1080, "height": 720})
@@ -36,14 +37,23 @@ class AtlasTests(unittest.TestCase):
                 self.assertTrue(page.locator(".node-mark").evaluate_all("""marks => marks.length > 0 &&
                     marks.every(mark => {
                         const digit = mark.querySelector('text');
-                        const box = mark.getBoundingClientRect(), title = mark.nextElementSibling.getBoundingClientRect();
-                        return mark.matches('svg.atlas-dot.lit') && mark.querySelector('circle') &&
+                        const row = mark.closest('.line');
+                        const box = mark.getBoundingClientRect();
+                        const title = mark.nextElementSibling.getBoundingClientRect();
+                        const dim = document.querySelector('.atlas-map .atlas-dot:not(.lit) circle');
+                        return row && mark.parentElement.matches('.key') && mark.matches('svg.atlas-dot:not(.lit)') &&
+                            getComputedStyle(mark.querySelector('circle')).stroke === getComputedStyle(dim).stroke &&
                             (!digit || (digit.getAttribute('text-anchor') === 'middle' &&
                                         digit.getAttribute('dominant-baseline') === 'central')) &&
-                            mark.nextElementSibling.matches('.node-name.key') &&
-                            getComputedStyle(mark.nextElementSibling).color !==
-                                getComputedStyle(mark.querySelector('circle')).stroke &&
-                            Math.abs(box.y + box.height / 2 - title.y - title.height / 2) < 1;
+                            mark.nextElementSibling.matches('.node-name') &&
+                            Math.abs(box.y + box.height / 2 - title.y -
+                                parseFloat(getComputedStyle(mark.nextElementSibling).lineHeight) / 2) < 1;
+                    })"""))
+                self.assertTrue(page.locator(".atlas .node-key .val").evaluate_all("""notes =>
+                    notes.length > 0 && notes.every(note => {
+                        const label = note.parentElement.querySelector('.key').getBoundingClientRect();
+                        const body = note.getBoundingClientRect();
+                        return Math.abs(label.top - body.top) < 1 && body.left > label.right;
                     })"""))
                 root = session.send("DOM.getDocument")["root"]["nodeId"]
                 expected = "NotoSansSC-Regular" if locale == "zh-CN" else "NotoSansTC-Regular"
@@ -204,7 +214,7 @@ class AtlasTests(unittest.TestCase):
         point = next(n for n in tree["diagram"]["points"] if n["id"] == "10745")
         self.assertTrue(point["selected"])
         self.assertNotIn("number", point)
-        self.assertIn('<span class="node-name key">敕令余波</span>', self.html())
+        self.assertIn('<span class="node-name">敕令余波</span>', self.html())
 
     def test_grid_observation(self):
         panel = self.trees[-1]
