@@ -2,7 +2,7 @@
 
 从策略 JSON 离线生成详细一图流。默认输出简体和繁体两张 PNG，英文暂缓。安装后无需账号或密钥。请自行填写简繁字段，程序不自动翻译或解析视频。
 
-游戏 1.0 支持主树竖条、子树和符文面板。节点按游戏坐标排布，暖金色标出已选路径，编号对应旁边的名称图例。符文面板按三列四行展示。旧版演示数据仍可校验。参阅[版本升级手册](docs/wiki/Upgrade.md)。
+游戏 1.0 支持主树竖条、子树和符文面板。节点按游戏坐标排布，亮框只标重要节点，选项数字直接写在图上。地图、赛季和大师天赋按出现顺序编号。符文面板按三列四行展示。旧版演示数据仍可校验。参阅[版本升级手册](docs/wiki/Upgrade.md)。
 
 ## 安装
 
@@ -41,6 +41,12 @@ Set-Location $work
 
 打开 `detailed` 中两张 PNG。图上会保留合成数据与实际审核状态标签；人工填写数据并不等于经过人工审核。完整字段说明、支持范围和失败处理见 [QUICKSTART.md](QUICKSTART.md)。安装后的 `poe2-strategy` 命令与 `python -m analyzer` 等价。
 
+## v2 模板与数据来源
+
+[原始 v2 HTML](templates/poe2-full-guide-template-v2.html) 保留设计样稿和占位内容。离线渲染使用从样稿拆出的 base.html、style.css 和分节模板，按输入生成摘要、石板卡片、引路石双栏和收益统计。字段见 [JSON 与输出](docs/wiki/JSON-and-outputs.md)。
+
+感谢 [PoE2DB](https://poe2db.tw/tw/atlas-skill-tree/) 提供 1.0 地图天赋的坐标、连线和简繁名称。公开规则包 [atlas.json](registry/1.0/atlas.json) 的 sources 列出数据地址。游戏内容权利归其权利人，项目与 GGG 无隶属关系。
+
 ## 自备通货图标
 
 可选参数 `--icon-dir` 指向使用者自备的本机目录，例如 `python -m analyzer render my-strategy.json --out guide --icon-dir ./my-icons`。神圣石、混沌石、崇高石分别使用 divine.webp、chaos.webp、exalted.webp，也支持同名 PNG。建议透明方图，每张上限 1 MiB。缺图时显示通货全称。请自行确认素材使用许可，公开源码和安装包均不附带游戏图标。
@@ -75,3 +81,7 @@ Set-Location $work
 [Wiki 源文档](docs/wiki/Home.md) · [GitHub Wiki](https://github.com/Xinfei-Li/poe2-strategy-analyzer/wiki) · [快速开始](QUICKSTART.md)
 
 在公开源码根目录运行 `python -m unittest discover -s tests -v`。构建前安装 `setuptools==80.7.1 wheel==0.45.1`，再运行 `python -m pip wheel . --no-deps --no-build-isolation --wheel-dir dist`。构建只接受带公开白名单的源码。
+
+### 可选的联网准备步骤
+
+确认用途符合 [GGG 使用条款](https://www.pathofexile.com/legal/terms-of-use-and-privacy-policy) 和 [PoE2DB 声明](https://poe2db.tw/us/General_disclaimer) 后，可在源码目录用 `python scripts/download_icons.py ./my-icons` 单独下载三张 WebP 到本机。脚本需要 curl，通过 HTTPS 访问 cdn.poe2db.tw，跳过已有文件。请将素材放在仓库外或忽略目录中。脚本不随渲染运行，下载也不授予再分发许可。

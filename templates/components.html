@@ -1,5 +1,5 @@
 {% macro tags(values) %}
-  {% if values %}<div class="tags">{% for value in values %}<span class="{{ value }}">{{ t(value) }}</span>{% endfor %}</div>{% endif %}
+  {% if values %}<div class="tags">{% for value in values %}<span class="tag {{ value }}">{{ t(value) }}</span>{% endfor %}</div>{% endif %}
 {% endmacro %}
 
 {% macro master(module) %}
@@ -77,16 +77,14 @@
 {% endmacro %}
 
 {% macro facts(entries, condensed=false, ordered=false) %}
-  {% set tag = 'ol' if ordered else 'ul' %}
-  {% if entries %}<{{ tag }} class="facts">
-    {% for fact in entries %}
-      <li>
-        {% if fact.label is defined %}<span class="row-key">{{ fact.label[locale] }}</span>{% endif %}
-        <p>{{ fact.text[locale] | excerpt if condensed else fact.text[locale] }}{% if fact.amount is defined %} {{ money(fact.amount, fact.currency) }}{% endif %}</p>
-        {{ tags([fact.provenance]) }}
-      </li>
-    {% endfor %}
-  </{{ tag }}>{% endif %}
+  {% for fact in entries %}
+    <div class="{{ 'step' if ordered else 'line' }}">
+      {% if ordered %}<b>{{ '%02d'|format(loop.index) }}</b>{% endif %}
+      {% if fact.label is defined %}<span class="key">{{ fact.label[locale] }}</span>{% endif %}
+      <span class="val">{{ fact.text[locale] }}{% if fact.amount is defined %} {{ money(fact.amount, fact.currency) }}{% endif %}</span>
+      {{ tags([fact.provenance]) }}
+    </div>
+  {% endfor %}
 {% endmacro %}
 
 {% macro setup(title, entry, verbose) %}

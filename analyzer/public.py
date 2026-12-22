@@ -37,7 +37,7 @@ def atlas_diagram(graph, selections, tree):
             node["number"] = selection["choice"]
         elif node.get("major") and node["selected"]:
             node["number"] = "?"
-        node["important"] = selection.get("important", not choices or node["selected"])
+        node["important"] = selection.get("important", node["selected"])
 
     x, y = graph["origin"]
     nodes.append({"id": graph["start"], "x": x, "y": y, "selected": not tree.get("partial"), "start": True})
@@ -53,7 +53,7 @@ def atlas_diagram(graph, selections, tree):
 def public_strategy(data):
     """Build the rendering DTO. Source URLs and evidence are intentionally absent."""
     registry = registry_for(data)
-    facts = {fact["id"]: {k: fact[k] for k in ("text", "provenance", "label", "amount", "currency", "income")
+    facts = {fact["id"]: {k: fact[k] for k in ("text", "provenance", "label", "amount", "currency", "income", "group")
                           if k in fact}
              for fact in data["facts"]}
     modules = data["modules"]
@@ -89,17 +89,22 @@ def public_strategy(data):
             labels = {node["id"]: {lang: node["label"].get(lang, "") for lang in LANGUAGES}
                       for node in graph["nodes"]}
             diagram = atlas_diagram(graph, selections, tree)
+            annotated = tree.get("partial") or any("choice" in item for item in selections.values())
+            described = set()
+            if annotated:
+                for node in diagram["legend"]:
+                    if node["important"]:
+                        ref = selections[node["id"]]["factId"]
+                        if ref not in described:
+                            node["note"] = facts[ref]
+                            described.add(ref)
             trees.append({
                 "kind": tree["kind"], "mechanic": graph["label"], "status": tree["status"],
                 "tags": tags(refs), "activity": tree.get("activity"), "condition": tree.get("condition"),
                 "diagram": diagram,
                 "partial": tree.get("partial", False),
-                "notes": [facts[selections[node["id"]]["factId"]] for node in diagram["legend"] if node["important"]]
-                         if tree.get("partial") else [],
-                "details": [facts[ref] for ref in tree["factIds"]
-                            if not tree.get("partial") or ref not in {i["factId"] for i in selections.values()}]
-                           if tree.get("partial") or tree.get("observedSlots")
-                           or any("choice" in item for item in selections.values()) else [],
+                "details": [facts[ref] for ref in tree["factIds"] if ref not in described]
+                           if annotated or tree.get("observedSlots") else [],
                 "spent": sum(item["rank"] for item in selections.values()), "budget": graph["budget"],
                 "nodes": [{"id": key, "label": labels.get(key), "rank": item["rank"]}
                           for key, item in selections.items()],
@@ -141,6 +146,7 @@ def public_strategy(data):
         registry["tabletIds"][key] for key in modules["tablets"].get("tabletIds", [])
     ]
     return {
+        "guide": data.get("guide", {}),
         "schemaVersion": data["schemaVersion"], "demo": data["demo"], "title": data["title"],
         "sourceLabel": data["attribution"].get("sourceLabel"),
         "author": data["attribution"]["author"], "sourcePublishedAt": data["sourcePublishedAt"],

@@ -29,7 +29,7 @@ class AtlasTests(unittest.TestCase):
         self.trees[:] = self.trees[:1]
         self.data["mechanics"] = []
         html = self.html()
-        self.assertIn("项目译文", html)
+        self.assertNotIn("项目译文", html)
         self.assertIn("示例来源", html)
         self.assertNotIn("專案譯文", self.html("zh-TW"))
         self.assertIn("总点数未知", html)
@@ -47,7 +47,7 @@ class AtlasTests(unittest.TestCase):
         self.trees[0]["factIds"].append("f1")
         tree = public_strategy(validate(self.data))["trees"][0]
         index = [p["id"] for p in tree["diagram"]["legend"]].index("10745")
-        self.assertEqual(tree["notes"][index]["text"], self.data["facts"][0]["text"])
+        self.assertEqual(tree["diagram"]["legend"][index]["note"]["text"], self.data["facts"][0]["text"])
 
     def test_guide_sections_currency_and_privacy(self):
         self.data["modules"]["boss"].update(status="provided", factIds=["f4"])
@@ -55,9 +55,23 @@ class AtlasTests(unittest.TestCase):
         self.assertEqual(html.count("优先处理示例目标"), 1)
         self.assertNotIn("服别", html)
         self.assertIn("1.0.0a · 合成赛季", html)
-        self.assertLess(html.index("石板配置"), html.index("大师天赋"))
+        self.assertLess(html.index("赛季节点"), html.index("大师天赋"))
+        self.assertLess(html.index("大师天赋"), html.index("石板配置"))
+        self.assertNotIn("项目译文", html)
+        for value in ("额外保险箱", "词缀筛选", "基础属性", "惊喜掉落", "作者展示的战利品",
+                      "单人 · 低投入", "亮框为重要节点", "整理制作"):
+            self.assertIn(value, html)
+        self.assertEqual(html.count('class="metric"'), 3)
+        self.assertEqual(html.count('class="alert"'), 1)
         for name in ("神圣石", "混沌石", "崇高石"):
             self.assertIn(name, html)
+
+    def test_skip_empty_season_and_keep_stacked_masters(self):
+        self.trees[:] = [tree for tree in self.trees if tree["kind"] != "mechanic"]
+        html = self.html()
+        self.assertNotIn("赛季节点", html)
+        self.assertEqual(html.count('class="rune-board"'), 2)
+        self.assertLess(html.index("地图天赋"), html.index("大师天赋"))
 
     def test_choice_and_visibility(self):
         self.trees[0]["selections"][0].update(choice=6, important=False)
@@ -130,7 +144,7 @@ class AtlasTests(unittest.TestCase):
         self.data.pop("demoRealms")
         self.data.update(demo=False, projectTranslation=True)
         html = self.html()
-        for term in ("项目译文", "缝合血肉", "敕令余波", "万古激化", "8 / 75"):
+        for term in ("缝合血肉", "敕令余波", "万古激化", "8 / 75"):
             self.assertIn(term, html)
         self.assertIn('<span class="dim">陈年腐化</span>', html)
         self.assertIn('<span class="lit">缝合血肉</span>', html)

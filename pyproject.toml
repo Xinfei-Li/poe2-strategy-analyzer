@@ -31,6 +31,7 @@ include-package-data = false
     "fixtures/economy-complete.json", "fixtures/economy-missing-cost.json",
     "fixtures/invalid/duplicate-master.json", "fixtures/invalid/excess-master.json",
     "fixtures/invalid/missing-translation.json",
+    "templates/poe2-full-guide-template-v2.html",
     "templates/standard-full.html", "templates/atlas.html",
     "templates/base.html", "templates/components.html", "templates/economy.html", "templates/style.css",
     "templates/shared/watermark.html", "templates/shared/watermark.css",

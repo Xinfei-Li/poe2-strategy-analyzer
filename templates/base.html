@@ -7,27 +7,20 @@
   <title>{{ data.title[locale] }} · {{ t(template_label) }}</title>
   <style>{% include 'style.css' %}{% include 'shared/watermark.css' %}</style>
 </head>
-<body class="{{ template_name }}">
-  <header class="hero">
-    <div class="eyebrow">{% if template_name == 'standard-full' %}PATH OF EXILE II <span>/</span>{% endif %}{{ t(template_label) }} <span>·</span> {{ t('strategy.' ~ data.strategyType) }}</div>
-    <h1>{{ data.title[locale] }}</h1>
-    <div class="hero-details">
-      {% if data.sourceLabel %}<span>{{ data.sourceLabel[locale] }}</span>
-      {% else %}<span>{{ t('author') }} <strong>{{ data.author }}</strong></span>{% endif %}
-      <span>{{ t('patch') }} <strong>{{ data.patchLabel or data.game.patch[locale] }} · {{ (data.leagueLabel or data.game.league)[locale] }}</strong></span>
-    </div>
-    {% if data.projectTranslation or locale in data.projectTranslationLocales %}<p class="translation">{{ t("project_translation") }}</p>{% endif %}
-    {% if data.demo %}<p class="demo">{{ t('data_demo') }}</p>{% endif %}
-  </header>
-  <main>{% block modules %}{% endblock %}</main>
-  <footer class="guide-footer">
-    <div class="tags">{% for key in ['source_confirmed','author_supplement','ai_inferred','default_recommendation','not_provided','conflicting'] %}<span class="{{ key }}">{{ t(key) }}</span>{% endfor %}</div>
-  <div class="output-meta">
-    <span>{{ t('generated') }} {{ date(data.generatedAt) }}</span>
-    {% if data.sourcePublishedAt %}<span>{{ t('published') }} {{ date(data.sourcePublishedAt) }}</span>{% endif %}
-    <span>{{ t(data.reviewStatus) }}</span>
-  </div>
-  </footer>
+<body><main>
+<header class="hero"><div class="eyebrow">PATH OF EXILE II / STRATEGY ANALYZER</div>
+<h1>{{ data.title[locale] }}</h1>
+<div class="chips">
+  <span class="chip">{{ t('patch') }} {{ data.patchLabel or data.game.patch[locale] }} · {{ (data.leagueLabel or data.game.league)[locale] }}</span>
+  {% for chip in data.guide.chips|default([]) %}<span class="chip">{{ chip[locale] }}</span>{% endfor %}
+  <span class="chip">{{ data.sourceLabel[locale] if data.sourceLabel else data.author }}</span>
+</div>
+{% if data.demo %}<div class="demo">{{ t('data_demo') }}</div>{% endif %}
+{% if data.guide.summary is defined %}<p class="lede">{{ data.guide.summary[locale] }}</p>{% endif %}
+</header>
+{% block modules %}{% endblock %}
+<footer class="footer">
+  <div class="legend">{% for key in ['source_confirmed','author_supplement','ai_inferred','default_recommendation','not_provided','conflicting'] %}<span class="tag {{ key }}">{{ t(key) }}</span>{% endfor %}</div>
   {% include 'shared/watermark.html' %}
-</body>
-</html>
+</footer>
+</main></body></html>

@@ -92,7 +92,8 @@
       "label": {
         "zh-CN": "区域",
         "zh-TW": "區域"
-      }
+      },
+      "group": "base"
     },
     {
       "id": "example-divine",
@@ -109,7 +110,8 @@
       "label": {
         "zh-CN": "示例掉落",
         "zh-TW": "範例掉落"
-      }
+      },
+      "group": "stat"
     },
     {
       "id": "example-chaos",
@@ -126,7 +128,8 @@
       "label": {
         "zh-CN": "示例掉落",
         "zh-TW": "範例掉落"
-      }
+      },
+      "group": "stat"
     },
     {
       "id": "example-exalted",
@@ -143,7 +146,73 @@
       "label": {
         "zh-CN": "示例掉落",
         "zh-TW": "範例掉落"
-      }
+      },
+      "group": "stat"
+    },
+    {
+      "id": "filter",
+      "text": {
+        "zh-CN": "物品稀有度",
+        "zh-TW": "物品稀有度"
+      },
+      "provenance": "default_recommendation",
+      "confidence": null,
+      "evidenceIds": [],
+      "label": {
+        "zh-CN": "优先",
+        "zh-TW": "優先"
+      },
+      "group": "filter"
+    },
+    {
+      "id": "claim",
+      "text": {
+        "zh-CN": "每小时",
+        "zh-TW": "每小時"
+      },
+      "provenance": "default_recommendation",
+      "confidence": null,
+      "evidenceIds": [],
+      "label": {
+        "zh-CN": "收益",
+        "zh-TW": "收益"
+      },
+      "group": "claim",
+      "income": true,
+      "amount": 10,
+      "currency": "divine"
+    },
+    {
+      "id": "loot",
+      "text": {
+        "zh-CN": "稀有装备",
+        "zh-TW": "稀有裝備"
+      },
+      "provenance": "default_recommendation",
+      "confidence": null,
+      "evidenceIds": [],
+      "label": {
+        "zh-CN": "底材",
+        "zh-TW": "底材"
+      },
+      "group": "loot",
+      "income": true
+    },
+    {
+      "id": "jackpot",
+      "text": {
+        "zh-CN": "猎首",
+        "zh-TW": "獵首"
+      },
+      "provenance": "default_recommendation",
+      "confidence": null,
+      "evidenceIds": [],
+      "label": {
+        "zh-CN": "传奇",
+        "zh-TW": "傳奇"
+      },
+      "group": "jackpot",
+      "income": true
     }
   ],
   "modules": {
@@ -283,15 +352,14 @@
       }
     ],
     "tablets": {
-      "status": "not_provided",
-      "factIds": [
-        "f3"
-      ]
+      "status": "provided",
+      "factIds": []
     },
     "maps": {
       "status": "provided",
       "factIds": [
-        "map"
+        "map",
+        "filter"
       ]
     },
     "boss": {
@@ -306,7 +374,10 @@
       "f4",
       "example-divine",
       "example-chaos",
-      "example-exalted"
+      "example-exalted",
+      "claim",
+      "loot",
+      "jackpot"
     ],
     "cautions": [
       "f5"
@@ -342,5 +413,63 @@
   "leagueLabel": {
     "zh-CN": "合成赛季",
     "zh-TW": "合成賽季"
+  },
+  "guide": {
+    "summary": {
+      "zh-CN": "用召唤法阵增加首领战机会，优先筛选能稳定通关的地图。",
+      "zh-TW": "用召喚法陣增加頭目戰機會，優先篩選能穩定通關的地圖。"
+    },
+    "chips": [
+      {
+        "zh-CN": "单人 · 低投入",
+        "zh-TW": "單人 · 低投入"
+      },
+      {
+        "zh-CN": "中等难度",
+        "zh-TW": "中等難度"
+      }
+    ],
+    "tablets": [
+      {
+        "name": {
+          "zh-CN": "霸主石板",
+          "zh-TW": "總督碑牌"
+        },
+        "quantity": 1,
+        "usage": "suggested",
+        "rarity": {
+          "zh-CN": "稀有",
+          "zh-TW": "稀有"
+        },
+        "required": {
+          "zh-CN": "额外 1 个召唤法阵",
+          "zh-TW": "額外 1 個召喚法陣"
+        },
+        "recommended": {
+          "zh-CN": "物品稀有度",
+          "zh-TW": "物品稀有度"
+        },
+        "optional": {
+          "zh-CN": "经验加成",
+          "zh-TW": "經驗加成"
+        },
+        "alternative": {
+          "zh-CN": "裂隙石板",
+          "zh-TW": "裂痕碑牌"
+        },
+        "avoid": {
+          "zh-CN": "超出构筑承受范围的词缀",
+          "zh-TW": "超出構築承受範圍的詞綴"
+        },
+        "unused": {
+          "zh-CN": "额外保险箱",
+          "zh-TW": "額外保險箱"
+        }
+      }
+    ],
+    "disclosure": {
+      "zh-CN": "合成数据，仅供展示。",
+      "zh-TW": "合成資料，僅供展示。"
+    }
   }
 }

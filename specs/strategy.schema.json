@@ -532,6 +532,75 @@
     },
     "leagueLabel": {
       "$ref": "#/$defs/localized"
+    },
+    "guide": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "summary": {
+          "$ref": "#/$defs/localized"
+        },
+        "chips": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/localized"
+          }
+        },
+        "tablets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "$ref": "#/$defs/localized"
+              },
+              "rarity": {
+                "$ref": "#/$defs/localized"
+              },
+              "required": {
+                "$ref": "#/$defs/localized"
+              },
+              "recommended": {
+                "$ref": "#/$defs/localized"
+              },
+              "optional": {
+                "$ref": "#/$defs/localized"
+              },
+              "alternative": {
+                "$ref": "#/$defs/localized"
+              },
+              "avoid": {
+                "$ref": "#/$defs/localized"
+              },
+              "unused": {
+                "$ref": "#/$defs/localized"
+              },
+              "quantity": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "usage": {
+                "enum": [
+                  "used",
+                  "suggested"
+                ]
+              },
+              "observed": {
+                "$ref": "#/$defs/localized"
+              }
+            },
+            "required": [
+              "name",
+              "quantity",
+              "usage"
+            ]
+          }
+        },
+        "disclosure": {
+          "$ref": "#/$defs/localized"
+        }
+      }
     }
   },
   "required": [
@@ -628,6 +697,16 @@
         },
         "income": {
           "type": "boolean"
+        },
+        "group": {
+          "enum": [
+            "base",
+            "filter",
+            "loot",
+            "jackpot",
+            "claim",
+            "stat"
+          ]
         }
       },
       "required": [

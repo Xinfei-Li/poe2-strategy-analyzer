@@ -2,21 +2,32 @@
 {% set economy = data.economy %}
 <section class="card economy">
   <header class="section-head"><h2>{{ t('economy') }}</h2></header>
-  {% set totals = data.income | selectattr('amount','defined') | list %}
+  {% set grouped = data.income | selectattr('group','defined') | selectattr('group','in',['claim','stat','loot','jackpot']) | list %}
+  {% set other = data.income | reject('in',grouped) | list %}
+  {% for item in grouped | selectattr('group','equalto','claim') %}
+    <div class="line"><span class="key">{{ t('author_reported') }}</span>
+      <div class="val claim">{{ item.text[locale] }} {% if item.amount is defined %}{{ money(item.amount,item.currency) }}{% endif %}</div>
+      {{ tags([item.provenance]) }}</div>
+  {% endfor %}
+  {% set totals = (grouped | selectattr('group','equalto','stat') | list) + (other | selectattr('amount','defined') | list) %}
   {% if totals %}
-    <dl class="metrics">
+    <div class="metrics">
       {% for item in totals %}
-        <div><dt>{{ item.label[locale] if item.label is defined else t('author_reported') }}</dt>
-          <dd>{{ money(item.amount, item.currency) }}</dd>
-          <p>{{ item.text[locale] }}</p>{{ tags([item.provenance]) }}</div>
+        <div class="metric"><div class="label">{{ item.label[locale] if item.label is defined else t('author_reported') }}</div>
+          {% if item.amount is defined %}{{ money(item.amount, item.currency) }}{% endif %}
+          <small>{{ item.text[locale] }}</small>{{ tags([item.provenance]) }}</div>
       {% endfor %}
-    </dl>
+    </div>
   {% endif %}
-  {{ facts(data.income | rejectattr('amount','defined') | list) }}
+  {% for key in ['loot','jackpot'] %}
+    {% set rows = grouped | selectattr('group','equalto',key) | list %}
+    {% if rows %}<div class="panel full"><h3>{{ t(key) }}</h3>{{ facts(rows) }}</div>{% endif %}
+  {% endfor %}
+  {{ facts(other | rejectattr('amount','defined')) }}
   {% if economy.basis == 'not_provided' and not economy.authorClaim and not economy.hasRows %}
     {% if not data.income %}<p class="quiet">{{ t('not_provided') }}</p>{% endif %}
   {% else %}
-    <p class="quiet">{{ t('economy_hint') }}</p>
+    {% if data.guide.disclosure is not defined %}<p class="quiet">{{ t('economy_hint') }}</p>{% endif %}
     {% if economy.authorClaim %}<p><strong>{{ t('author_reported') }}</strong> · {{ economy.authorClaim[locale] }}</p>{% endif %}
     {% if economy.hasRows %}
       <div class="tags">

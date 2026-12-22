@@ -37,6 +37,7 @@ include registry/0.x/demo.json
 include registry/1.0/atlas.json
 include registry/index.json
 include requirements.txt
+include scripts/download_icons.py
 include setup.py
 include specs/strategy-1.0.0.schema.json
 include specs/strategy.schema.json
@@ -44,6 +45,7 @@ include templates/atlas.html
 include templates/base.html
 include templates/components.html
 include templates/economy.html
+include templates/poe2-full-guide-template-v2.html
 include templates/shared/watermark.css
 include templates/shared/watermark.html
 include templates/standard-full.html
