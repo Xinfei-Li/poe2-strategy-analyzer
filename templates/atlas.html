@@ -26,7 +26,7 @@
     <div><ol class="node-key">
       {% for point in diagram.legend if point.important %}
         <li class="{{ 'lit' if point.important else 'dim' }}"><b>{{ point.number | default("●") }}</b>{{ label(point) }}
-          {% if point.note is defined %}<small>{{ point.note.text[locale] }} {{ tags([point.note.provenance]) }}</small>{% endif %}
+          {% if point.note is defined %}<small>{{ point.note.text[locale] | ranges }} {{ tags([point.note.provenance]) }}</small>{% endif %}
         </li>
       {% endfor %}
     </ol></div>
@@ -51,7 +51,7 @@
           {% elif kind == 'rune' %}
             <div class="rune-board" aria-label="{{ t('runes') }}">
               {% for slot in tree.diagram.slots %}
-                <span class="{{ 'lit' if slot.selected else 'dim' }}">{{ slot.position if slot.position is defined else label(slot) }}</span>
+                <span class="{{ 'lit' if slot.selected else 'dim' }}">{{ slot.position if slot.position is defined and slot.label is not defined else label(slot) }}</span>
               {% endfor %}
             </div>
           {% else %}

@@ -6,7 +6,11 @@ import json
 import math
 from pathlib import Path
 import platform
+import re
 import struct
+import subprocess
+from base64 import b64decode
+from markupsafe import Markup, escape
 from tempfile import TemporaryDirectory
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
@@ -20,7 +24,7 @@ TEMPLATES = {
 MAX_HEIGHT = 24_000
 MAX_PIXELS = 34_560_000
 PUBLIC_VERSION = "1.0.0"
-RENDERER_VERSION = "1.2.1"
+RENDERER_VERSION = "1.2.2"
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 
 ENV = Environment(loader=FileSystemLoader(ROOT / "templates"),
@@ -91,6 +95,24 @@ def currency_icons(directory):
                     images[name] = f"data:image/{extension};base64," + b64encode(raw).decode("ascii")
                     break
     return images
+
+
+def protect_ranges(text):
+    pattern = r"(?<![\d.])\d+(?:\.\d+)?%?\s*[–—~～至-]\s*\d+(?:\.\d+)?%?(?: ?(?:次|枚|块|塊|级|級|个|個|混沌石|神圣石|神聖石))?"
+    return Markup(re.sub(pattern, r'<span class="num-range">\g<0></span>', str(escape(text))))
+
+
+ENV.filters["ranges"] = protect_ranges
+
+
+def product_commit():
+    if (ROOT / ".git").exists():
+        try:
+            return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT,
+                                           timeout=5, text=True, stderr=subprocess.DEVNULL).strip()
+        except (OSError, subprocess.SubprocessError):
+            pass
+    return None
 
 
 def render_html(data, template_name, locale, messages):
@@ -180,7 +202,7 @@ def layout(page, width):
     footer = measures["watermark"]
     require(footer["fits"] and footer["textOnly"] and footer["singleLine"]
             and footer["leftText"] == "Made with GitHub · PoE2 Strategy Analyzer"
-            and footer["rightText"] == "by 墨客 Mok3" and footer["baselineDelta"] <= 1
+            and footer["rightText"] == "墨客 MOK3 · 整理制作" and footer["baselineDelta"] <= 1
             and footer["gap"] >= 24 and footer["height"] <= 84
             and footer["leftInset"] == footer["rightInset"] == 40, "watermark_geometry")
     minimum = measures["minNodeFontPx"]
@@ -292,6 +314,9 @@ def export(data, output, templates, languages, width_override=None, *, checkpoin
         public_file = stage / "strategy.public.json"
         write_json(public_file, {"publicVersion": PUBLIC_VERSION, **data})
         write_json(stage / "manifest.json", {
+            "productCommit": product_commit(),
+            "iconSha256": {key: sha256(b64decode(uri.split(",", 1)[1])).hexdigest()
+                           for key, uri in render_data["_icons"].items()},
             "rendererVersion": RENDERER_VERSION, "strategySchemaVersion": data["schemaVersion"],
             "registryVersion": data["registryVersion"], "demo": data["demo"],
             "reviewStatus": data["reviewStatus"], "analysisCalls": 0, "networkRequests": len(network),

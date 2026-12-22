@@ -104,6 +104,7 @@ h3 {margin:0;color:#e7d1a6;font-size:28px}
 .node-key {margin:0;list-style:none;padding:0}
 .node-key li {display:flex;gap:12px;align-items:center;font-size:23px;margin-bottom:7px}
 .node-key b {min-width:36px;text-align:center;border:1px solid #b39760;color:#dfc187}
+.num-range {white-space:nowrap}
 .rune-board {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
 .rune-board span,.master-slot {display:grid;place-items:center;text-align:center;min-height:86px;background:#22231e;border:1px solid #494a40;border-radius:5px;color:#a7a89c}
 .rune-board .lit,.master-slot.picked {border:2px solid #d4b675;background:#393021;color:#e6cd99}

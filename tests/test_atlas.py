@@ -167,10 +167,27 @@ class AtlasTests(unittest.TestCase):
         panel = self.trees[-1]
         panel["observedSlots"] = [2, 8]
         self.assertIn('<span class="lit">8</span>', self.html())
+        panel["slotNodeIds"] = [x["nodeId"] for x in reversed(panel["selections"])]
+        self.assertNotIn('<span class="lit">8</span>', self.html())
+        panel["slotNodeIds"] = ["invalid"]
+        with self.assertRaises(ContractError):
+            validate(self.data)
+        del panel["slotNodeIds"]
         for invalid in ([1], [1, 13], [2, 2]):
             panel["observedSlots"] = invalid
             with self.assertRaises(ContractError):
                 validate(self.data)
+
+    def test_reader_labels(self):
+        for locale in ("zh-CN", "zh-TW"):
+            data = public_strategy(validate(self.data))
+            data["_icons"] = {"divine": "demo"}
+            row = next(x for x in data["income"] if x.get("group") == "stat")
+            row.update(currency="divine", text={locale: "<b>6–7 次"})
+            html = render_html(data, "standard-full", locale, get_locales()[locale])
+            self.assertIn('&lt;b&gt;<span class="num-range">6–7 次</span> · ' + get_locales()[locale]["divine"], html)
+            self.assertNotIn('class="tag source_confirmed"', html)
+            self.assertIn("墨客 MOK3 · 整理制作", html)
 
     def test_retired_options(self):
         self.assertEqual(list(TEMPLATES), ["standard-full"])

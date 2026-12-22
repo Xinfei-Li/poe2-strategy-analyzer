@@ -7,7 +7,7 @@
   {% set other = income | reject('in',grouped) | list %}
   {% for item in grouped | selectattr('group','equalto','claim') %}
     <div class="line"><span class="key">{{ t('author_reported') }}</span>
-      <div class="val claim">{{ item.text[locale] }} {% if item.amount is defined %}{{ money(item.amount,item.currency) }}{% endif %}</div>
+      <div class="val claim">{{ item.text[locale] | ranges }}{% if item.amount is defined and icons.get(item.currency) and t(item.currency) not in item.text[locale] %} · {{ t(item.currency) }}{% endif %} {% if item.amount is defined %}{{ money(item.amount,item.currency) }}{% endif %}</div>
       {{ tags([item.provenance]) }}</div>
   {% endfor %}
   {% set totals = (grouped | selectattr('group','equalto','stat') | list) + (other | selectattr('amount','defined') | list) %}
@@ -16,7 +16,7 @@
       {% for item in totals %}
         <div class="metric"><div class="label">{{ item.label[locale] if item.label is defined else t('author_reported') }}</div>
           {% if item.amount is defined %}{{ money(item.amount, item.currency) }}{% endif %}
-          <small>{{ item.text[locale] }}</small>{{ tags([item.provenance]) }}</div>
+          <small>{{ item.text[locale] | ranges }}{% if item.amount is defined and icons.get(item.currency) and t(item.currency) not in item.text[locale] %} · {{ t(item.currency) }}{% endif %}</small>{{ tags([item.provenance]) }}</div>
       {% endfor %}
     </div>
   {% endif %}
@@ -29,7 +29,7 @@
     {% if not income %}<p class="quiet">{{ t('not_provided') }}</p>{% endif %}
   {% else %}
     {% if data.guide.disclosure is not defined %}<p class="quiet">{{ t('economy_hint') }}</p>{% endif %}
-    {% if economy.authorClaim %}<p><strong>{{ t('author_reported') }}</strong> · {{ economy.authorClaim[locale] }}</p>{% endif %}
+    {% if economy.authorClaim %}<p><strong>{{ t('author_reported') }}</strong> · {{ economy.authorClaim[locale] | ranges }}</p>{% endif %}
     {% if economy.hasRows %}
       <div class="tags">
         <span>{{ t(economy.basis) }}</span>

@@ -1,4 +1,5 @@
 {% macro tags(values) %}
+  {% set values = values | reject('in', ['source_confirmed', 'author_supplement']) | list %}
   {% if values %}<div class="tags">{% for value in values %}<span class="tag {{ value }}">{{ t(value) }}</span>{% endfor %}</div>{% endif %}
 {% endmacro %}
 
@@ -81,7 +82,7 @@
     <div class="{{ 'step' if ordered else 'line' }}">
       {% if ordered %}<b>{{ '%02d'|format(loop.index) }}</b>{% endif %}
       {% if fact.label is defined %}<span class="key">{{ fact.label[locale] }}</span>{% endif %}
-      <span class="val">{% if has_value(fact.text[locale]) %}{{ fact.text[locale] }}{% elif fact.amount is not defined %}{{ t('not_provided') }}{% endif %}{% if fact.amount is defined %} {{ money(fact.amount, fact.currency) }}{% endif %}</span>
+      <span class="val">{% if has_value(fact.text[locale]) %}{{ fact.text[locale] | ranges }}{% if fact.amount is defined and icons.get(fact.currency) and t(fact.currency) not in fact.text[locale] %} · {{ t(fact.currency) }}{% endif %}{% elif fact.amount is not defined %}{{ t('not_provided') }}{% endif %}{% if fact.amount is defined %} {{ money(fact.amount, fact.currency) }}{% endif %}</span>
       {{ tags([fact.provenance]) }}
     </div>
   {% endfor %}

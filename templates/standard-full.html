@@ -19,7 +19,10 @@
           <div class="tablet-title">
             <span class="stone">{{ '%02d'|format(loop.index) }}</span>
             <div><h3>{{ card.name[locale] }}</h3>
-              <p class="muted">{{ t('quantity') }} × {{ card.quantity }} · {{ t('rarity') }} {{ card.rarity[locale] if card.rarity is defined else t('unknown') }}</p>
+              {% set rarity = card.rarity[locale] if card.rarity is defined else '' %}
+              {% if card.quantity != 1 or has_value(rarity) %}
+                <p class="muted">{{ t('quantity') }} × {{ card.quantity }}{% if has_value(rarity) %} · {{ t('rarity') }} {{ rarity }}{% endif %}</p>
+              {% endif %}
             </div>
             <span class="tag {{ 'confirmed' if card.usage == 'used' else 'default' }}">{{ t(card.usage) }}</span>
           </div>
@@ -27,7 +30,7 @@
             {% set value = card[key][locale] if key in card else '' %}
             {% if key == 'required' or has_value(value) %}
               <div class="line"><span class="key">{{ t(key) }}</span>
-                <span class="val">{{ value if has_value(value) else t('not_provided') }}</span></div>
+                <span class="val">{{ value | ranges if has_value(value) else t('not_provided') }}</span></div>
             {% endif %}
           {% endfor %}
         </div>
@@ -59,5 +62,5 @@
   {{ notes('highlights', data.highlights) }}
   {% include 'economy.html' %}
   {{ notes('cautions', data.cautions) }}
-  {% if data.guide.disclosure is defined %}<div class="alert">{{ data.guide.disclosure[locale] }}</div>{% endif %}
+  {% if data.guide.disclosure is defined %}<div class="alert">{{ data.guide.disclosure[locale] | ranges }}</div>{% endif %}
 {% endblock %}

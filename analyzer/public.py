@@ -22,7 +22,11 @@ def atlas_diagram(graph, selections, tree):
     ]
     if graph["kind"] == "rune":
         if "observedSlots" in tree:
-            return {"slots": [{"position": i, "selected": i in tree["observedSlots"]}
+            # Older observations identify lit positions without identifying their skills.
+            labels = {node["id"]: node["label"] for node in nodes}
+            picked = dict(zip(tree["observedSlots"], tree.get("slotNodeIds", [])))
+            return {"slots": [{"position": i, "selected": i in tree["observedSlots"],
+                               **({"label": labels[picked[i]]} if i in picked else {})}
                               for i in range(1, len(nodes) + 1)]}
         return {"slots": nodes}
 
