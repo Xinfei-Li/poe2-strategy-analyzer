@@ -1,3 +1,4 @@
+from collections import Counter
 from datetime import datetime, timezone
 from decimal import Decimal
 import json
@@ -10,7 +11,7 @@ from jsonschema import Draft202012Validator, FormatChecker, validators
 PACKAGE = Path(__file__).resolve().parent
 ROOT = PACKAGE / "assets" if (PACKAGE / "assets").is_dir() else PACKAGE.parent
 CURRENT_VERSION = "1.1.0"
-LANGUAGES = ("zh-CN", "zh-TW", "en")
+LANGUAGES = ("zh-CN", "zh-TW")
 SETUPS = ("tablets", "maps", "boss", "build")
 
 
@@ -81,7 +82,29 @@ VALIDATOR = StrategyValidator(SCHEMA, format_checker=SOURCE_FORMATS)
 LEGACY_VALIDATOR = StrategyValidator(
     read_json(ROOT / "specs/strategy-1.0.0.schema.json"), format_checker=SOURCE_FORMATS
 )
-REGISTRY = read_json(ROOT / "specs/demo-registry.json")
+
+
+def registry_entry(game, demo):
+    for entry in read_json(ROOT / "registry/index.json"):
+        if entry["game"] == game and (demo or not entry["demoOnly"]):
+            return entry
+    raise ContractError("game: registry_unavailable")
+
+
+def registry_for(data):
+    entry = registry_entry(data["game"], data["demo"])
+    registry = read_json(ROOT / "registry" / entry["file"])
+    if "realmLabel" in entry:
+        registry["display"]["realm"] = entry["realmLabel"]
+    if "demoRealms" in data:
+        require(data["demo"], "demoRealms: synthetic_only")
+        for language in LANGUAGES:
+            game = {**data["game"], "realm": data["demoRealms"][language]}
+            alternate = registry_entry(game, True)
+            require(entry["file"] == alternate["file"] and "realmLabel" in alternate,
+                    "demoRealms: incompatible_rules")
+            registry["display"]["realm"][language] = alternate["realmLabel"][language]
+    return registry
 
 
 def unique(values, code):
@@ -90,7 +113,7 @@ def unique(values, code):
 
 def validate_localized(value, path=""):
     if isinstance(value, dict):
-        if set(value) == set(LANGUAGES) and all(isinstance(t, str) for t in value.values()):
+        if set(LANGUAGES) <= set(value) and all(isinstance(t, str) for t in value.values()):
             for lang, text in value.items():
                 require(text.strip(), f"{path}.{lang}: blank_translation")
         else:
@@ -101,29 +124,41 @@ def validate_localized(value, path=""):
             validate_localized(item, f"{path}[{index}]")
 
 
-def validate_tree(tree, strategy):
+def validate_tree(tree, strategy, registry):
     mechanic = tree["mechanicId"]
-    if tree["kind"] == "mechanic":
+    if tree["kind"] in ("mechanic", "rune"):
         require(mechanic in strategy["mechanics"], "undeclared_mechanic")
     else:
         require(mechanic is None, "atlas_has_mechanic")
+    if tree.get("partial") or "observedSlots" in tree:
+        require(registry["layout"] == "vertical" and tree["status"] == "provided"
+                and tree["selections"] and tree["factIds"], "missing_observation_evidence")
+    if tree.get("partial"):
+        require(tree["kind"] == "atlas", "invalid_partial_tree")
     if tree["status"] != "provided":
         require(tree["treeId"] is None and tree["version"] is None and not tree["selections"],
                 "unprovided_tree_has_data")
         return
 
-    graph = REGISTRY["trees"].get(tree["treeId"])
+    graph = registry["trees"].get(tree["treeId"])
     require(graph and graph["kind"] == tree["kind"] and graph["mechanicId"] == mechanic
-            and tree["version"] == REGISTRY["context"]["registryVersion"], "unknown_tree_version")
+            and tree["version"] == strategy["game"]["registryVersion"], "unknown_tree_version")
     selected = {selection["nodeId"] for selection in tree["selections"]}
     unique([selection["nodeId"] for selection in tree["selections"]], "duplicate_selected_node")
     require(sum(selection["rank"] for selection in tree["selections"]) <= graph["budget"],
             "tree_budget_exceeded")
-    ranks = {node["id"]: node["maxRank"] for node in graph["nodes"] if node["state"] == "unselected"}
+    ranks = {node["id"]: node["maxRank"] for node in graph["nodes"]
+             if node.get("state", "unselected") == "unselected"}
     for selection in tree["selections"]:
         require(selection["nodeId"] in ranks and selection["rank"] <= ranks[selection["nodeId"]],
                 "invalid_node_or_rank")
-    if selected:
+    if "observedSlots" in tree:
+        slots = tree["observedSlots"]
+        require(tree["kind"] == "rune" and len(slots) == len(selected)
+                and max(slots) <= len(graph["nodes"]), "invalid_observed_slots")
+    if selected and "start" in graph and not tree.get("partial"):
+        if registry["layout"] == "vertical":
+            selected.add(graph["start"])
         reached = {graph["start"]} & selected
         while True:
             neighbors = {b for a, b in graph["edges"] if a in reached}
@@ -153,11 +188,20 @@ def validate(raw):
     data = migrate(raw)
     check_schema(VALIDATOR, data)
     validate_localized(data)
-    require(data["demo"] and data["game"] == REGISTRY["context"], "game: registry_unavailable")
+    registry = registry_for(data)
     modules = data["modules"]
+    tablets = modules["tablets"]
+    if tablets.get("tabletIds"):
+        require(tablets["status"] == "provided" and
+                set(tablets["tabletIds"]) <= set(registry["tabletIds"]), "unknown_tablet")
     master = modules["master"]
     if master["status"] == "provided":
-        require(set(master["optionIds"]) == set(REGISTRY["masters"]), "modules.master.optionIds: unknown_master_option")
+        require(registry.get("masters"), "modules.master: master_options_unavailable")
+        limit = registry.get("masterLimit")
+        require(type(limit) is int and limit > 0, "modules.master: master_limit_unavailable")
+        require(len(master["selectedIds"]) == limit,
+                "modules.master.selectedIds: invalid_master_count")
+        require(set(master["optionIds"]) == set(registry["masters"]), "modules.master.optionIds: unknown_master_option")
         require(set(master["selectedIds"]) <= set(master["optionIds"]), "modules.master.selectedIds: unknown_master_selection")
 
     facts = [fact["id"] for fact in data["facts"]]
@@ -173,10 +217,15 @@ def validate(raw):
 
     check_refs(master["factIds"], "modules.master.factIds")
     unique([tree["id"] for tree in modules["trees"]], "modules.trees: duplicate_tree")
+    counts = Counter(t["treeId"] for t in modules["trees"] if t["status"] == "provided")
     for index, tree in enumerate(modules["trees"]):
         path = f"modules.trees[{index}]"
         try:
-            validate_tree(tree, data)
+            if registry["layout"] == "vertical":
+                require(("activity" in tree) == ("condition" in tree), "incomplete_setup")
+                if tree["status"] == "provided":
+                    require(counts[tree["treeId"]] == 1 or "activity" in tree, "missing_activity_condition")
+            validate_tree(tree, data, registry)
         except ContractError as error:
             raise ContractError(f"{path}: {error}") from error
         check_refs(tree["factIds"], path + ".factIds")

@@ -1,4 +1,4 @@
-from .contract import LANGUAGES, REGISTRY, SETUPS, require
+from .contract import LANGUAGES, registry_for, SETUPS, require
 from .economy import estimate
 
 
@@ -6,19 +6,59 @@ def select_languages(value, languages):
     if isinstance(value, list):
         return [select_languages(item, languages) for item in value]
     if isinstance(value, dict):
-        if set(value) == set(LANGUAGES):
+        if set(LANGUAGES) <= set(value) and all(isinstance(v, str) for v in value.values()):
             return {lang: value[lang] for lang in languages}
         return {k: item if k == "values" else select_languages(item, languages) for k, item in value.items()}
     return value
 
 
+def atlas_diagram(graph, selections, tree):
+    """Preserve registry geometry and assign matching map and legend numbers."""
+    nodes = [
+        {"id": node["id"], "selected": node["id"] in selections,
+         **{key: node[key] for key in ("x", "y", "major") if key in node},
+         "label": {lang: node["label"].get(lang, "") for lang in LANGUAGES}}
+        for node in graph["nodes"]
+    ]
+    if graph["kind"] == "rune":
+        if "observedSlots" in tree:
+            return {"slots": [{"position": i, "selected": i in tree["observedSlots"]}
+                              for i in range(1, len(nodes) + 1)]}
+        return {"slots": nodes}
+
+    nodes.sort(key=lambda node: (node["y"], node["x"]))
+    legend = [node for node in nodes if node["selected"] or (node.get("major") and not tree.get("partial"))]
+    choices = any("choice" in selection for selection in selections.values())
+    for number, node in enumerate(legend, 1):
+        selection = selections.get(node["id"], {})
+        if not choices:
+            node["number"] = number
+        elif "choice" in selection:
+            node["number"] = selection["choice"]
+        elif node.get("major") and node["selected"]:
+            node["number"] = "?"
+        node["important"] = selection.get("important", node["selected"])
+
+    x, y = graph["origin"]
+    nodes.append({"id": graph["start"], "x": x, "y": y, "selected": not tree.get("partial"), "start": True})
+    bounds = []
+    for axis in ("x", "y"):
+        coords = [node[axis] for node in nodes]
+        bounds.append((min(coords) - 135, max(coords) - min(coords) + 270))
+    (left, width), (top, height) = bounds
+    return {"partial": tree.get("partial", False), "points": nodes, "edges": graph["edges"], "legend": legend,
+            "viewBox": f"{left} {top} {width} {height}"}
+
+
 def public_strategy(data):
     """Build the rendering DTO. Source URLs and evidence are intentionally absent."""
-    facts = {fact["id"]: {"text": fact["text"], "provenance": fact["provenance"]}
+    registry = registry_for(data)
+    facts = {fact["id"]: {k: fact[k] for k in ("text", "provenance", "label", "amount", "currency", "income", "group")
+                          if k in fact}
              for fact in data["facts"]}
     modules = data["modules"]
-    for group in ("display", "masters", "mechanics"):
-        for key, labels in REGISTRY[group].items():
+    for group in ("display", "masters", "mechanics", "tabletIds"):
+        for key, labels in registry[group].items():
             for language in LANGUAGES:
                 text = labels.get(language)
                 require(isinstance(text, str) and text.strip(),
@@ -30,13 +70,46 @@ def public_strategy(data):
     master = modules["master"]
     trees = []
     for tree in modules["trees"]:
-        graph = REGISTRY["trees"].get(tree["treeId"])
+        graph = registry["trees"].get(tree["treeId"])
         selections = {entry["nodeId"]: entry for entry in tree["selections"]}
         refs = tree["factIds"] + [entry["factId"] for entry in selections.values()]
         mechanic = tree["mechanicId"]
-        name = REGISTRY["mechanics"].get(mechanic)
+        name = registry["mechanics"].get(mechanic)
         if name is None and mechanic is not None:
             name = dict.fromkeys(LANGUAGES, mechanic)
+        if registry["layout"] == "vertical" and graph:
+            if not selections:
+                if tree["kind"] == "atlas":
+                    trees.append({
+                        "kind": "atlas", "mechanic": graph["label"], "status": "not_provided",
+                        "tags": tags(refs), "nodes": [], "edges": [],
+                        "activity": tree.get("activity"), "condition": tree.get("condition"),
+                    })
+                continue
+            labels = {node["id"]: {lang: node["label"].get(lang, "") for lang in LANGUAGES}
+                      for node in graph["nodes"]}
+            diagram = atlas_diagram(graph, selections, tree)
+            annotated = tree.get("partial") or any("choice" in item for item in selections.values())
+            described = set()
+            if annotated:
+                for node in diagram["legend"]:
+                    if node["important"]:
+                        ref = selections[node["id"]]["factId"]
+                        if ref not in described:
+                            node["note"] = facts[ref]
+                            described.add(ref)
+            trees.append({
+                "kind": tree["kind"], "mechanic": graph["label"], "status": tree["status"],
+                "tags": tags(refs), "activity": tree.get("activity"), "condition": tree.get("condition"),
+                "diagram": diagram,
+                "partial": tree.get("partial", False),
+                "details": [facts[ref] for ref in tree["factIds"] if ref not in described]
+                           if annotated or tree.get("observedSlots") else [],
+                "spent": sum(item["rank"] for item in selections.values()), "budget": graph["budget"],
+                "nodes": [{"id": key, "label": labels.get(key), "rank": item["rank"]}
+                          for key, item in selections.items()],
+            })
+            continue
         trees.append({
             "kind": tree["kind"], "mechanic": name, "status": tree["status"], "tags": tags(refs),
             "edges": graph["edges"] if graph else [],
@@ -47,30 +120,51 @@ def public_strategy(data):
             } for node in graph["nodes"]] if graph else [],
         })
     described = {tree["mechanicId"] for tree in modules["trees"]}
+    vertical = registry["layout"] == "vertical"
+    if vertical and data["strategyType"] == "mapping" and None not in described:
+        trees.insert(0, {"kind": "atlas", "status": "not_provided", "nodes": [], "tags": []})
     for mechanic in data["mechanics"]:
+        if vertical and mechanic not in registry["mechanics"]:
+            continue
         if mechanic not in described:
-            name = REGISTRY["mechanics"].get(mechanic, dict.fromkeys(LANGUAGES, mechanic))
+            name = registry["mechanics"].get(mechanic, dict.fromkeys(LANGUAGES, mechanic))
             trees.append({"kind": "mechanic", "mechanic": name, "status": "not_provided",
                           "tags": [], "nodes": [], "edges": []})
 
+    boss = modules["boss"]
+    boss_ids = boss["factIds"] if boss["status"] != "not_applicable" else []
+    placed = {ref for key in ("maps", "tablets", "build")
+              if modules[key]["status"] != "not_applicable" for ref in modules[key]["factIds"]}
+    guide_ids = [ref for ref in dict.fromkeys(boss_ids + modules["highlights"]) if ref not in placed]
+    income = [key for key in guide_ids if facts[key].get("income")]
+    guide_ids = [key for key in guide_ids if key not in income]
     setups = {
         key: {"status": modules[key]["status"], "facts": [facts[ref] for ref in modules[key]["factIds"]]}
         for key in SETUPS
     }
+    setups["tablets"]["labels"] = [
+        registry["tabletIds"][key] for key in modules["tablets"].get("tabletIds", [])
+    ]
     return {
+        "guide": data.get("guide", {}),
         "schemaVersion": data["schemaVersion"], "demo": data["demo"], "title": data["title"],
+        "sourceLabel": data["attribution"].get("sourceLabel"),
         "author": data["attribution"]["author"], "sourcePublishedAt": data["sourcePublishedAt"],
         "generatedAt": data["generatedAt"], "strategyType": data["strategyType"],
-        "registryVersion": REGISTRY["context"]["registryVersion"], "game": REGISTRY["display"],
+        "registryVersion": data["game"]["registryVersion"], "game": registry["display"],
         "reviewStatus": data["review"]["humanStatus"],
         "master": {
             "status": master["status"], "tags": tags(master["factIds"]),
             "facts": [facts[ref] for ref in master["factIds"]],
-            "options": [{"label": REGISTRY["masters"][option], "selected": option in master["selectedIds"]}
-                        for option in REGISTRY["masters"] if option in master["optionIds"]],
+            "options": [{"label": registry["masters"][option], "selected": option in master["selectedIds"]}
+                        for option in registry["masters"] if option in master["optionIds"]],
         },
+        "projectTranslationLocales": data.get("projectTranslationLocales", []),
+        "vertical": vertical, "projectTranslation": data.get("projectTranslation", False),
         "trees": trees, "setups": setups,
-        "highlights": [facts[ref] for ref in modules["highlights"]],
+        "patchLabel": data.get("patchLabel"), "leagueLabel": data.get("leagueLabel"),
+        "income": [facts[key] for key in income],
+        "highlights": [facts[key] for key in guide_ids],
         "cautions": [facts[ref] for ref in modules["cautions"]],
         "economy": estimate(data["economy"]),
     }

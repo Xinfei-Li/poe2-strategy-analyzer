@@ -80,9 +80,9 @@ class MarketReviewTests(unittest.TestCase):
         self.assertIsNone(self.summary()["netRegular"])
 
     def test_required_cost_removed_and_author_only(self):
-        messages = get_locales()["en"]
+        messages = get_locales()["zh-CN"]
         def html():
-            return render_html(public_strategy(validate(self.data)), "standard-full", "en", messages)
+            return render_html(public_strategy(validate(self.data)), "standard-full", "zh-CN", messages)
         self.assertIn(messages["market_estimate"], html())
         self.e["requiredCostIds"] = [self.e["costs"][0]["id"], "missing-tablet"]
         self.assertIsNone(self.summary()["hourlyWithJackpot"])

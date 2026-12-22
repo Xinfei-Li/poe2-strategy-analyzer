@@ -61,6 +61,9 @@
             "null"
           ],
           "format": "uri"
+        },
+        "sourceLabel": {
+          "$ref": "#/$defs/localized"
         }
       },
       "required": [
@@ -158,18 +161,6 @@
                   }
                 }
               },
-              "then": {
-                "properties": {
-                  "optionIds": {
-                    "minItems": 12,
-                    "maxItems": 12
-                  },
-                  "selectedIds": {
-                    "minItems": 4,
-                    "maxItems": 4
-                  }
-                }
-              },
               "else": {
                 "properties": {
                   "optionIds": {
@@ -190,7 +181,36 @@
           }
         },
         "tablets": {
-          "$ref": "#/$defs/setup"
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "provided",
+                "not_provided",
+                "not_applicable",
+                "conflicting"
+              ]
+            },
+            "factIds": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "tabletIds": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "status",
+            "factIds"
+          ]
         },
         "maps": {
           "$ref": "#/$defs/setup"
@@ -488,6 +508,99 @@
           }
         }
       }
+    },
+    "projectTranslation": {
+      "type": "boolean"
+    },
+    "demoRealms": {
+      "$ref": "#/$defs/localized"
+    },
+    "projectTranslationLocales": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "zh-CN",
+          "zh-TW"
+        ]
+      },
+      "uniqueItems": true,
+      "minItems": 1
+    },
+    "patchLabel": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+[a-z]?$"
+    },
+    "leagueLabel": {
+      "$ref": "#/$defs/localized"
+    },
+    "guide": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "summary": {
+          "$ref": "#/$defs/localized"
+        },
+        "chips": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/localized"
+          }
+        },
+        "tablets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "$ref": "#/$defs/localized"
+              },
+              "rarity": {
+                "$ref": "#/$defs/localized"
+              },
+              "required": {
+                "$ref": "#/$defs/localized"
+              },
+              "recommended": {
+                "$ref": "#/$defs/localized"
+              },
+              "optional": {
+                "$ref": "#/$defs/localized"
+              },
+              "alternative": {
+                "$ref": "#/$defs/localized"
+              },
+              "avoid": {
+                "$ref": "#/$defs/localized"
+              },
+              "unused": {
+                "$ref": "#/$defs/localized"
+              },
+              "quantity": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "usage": {
+                "enum": [
+                  "used",
+                  "suggested"
+                ]
+              },
+              "observed": {
+                "$ref": "#/$defs/localized"
+              }
+            },
+            "required": [
+              "name",
+              "quantity",
+              "usage"
+            ]
+          }
+        },
+        "disclosure": {
+          "$ref": "#/$defs/localized"
+        }
+      }
     }
   },
   "required": [
@@ -528,8 +641,7 @@
       },
       "required": [
         "zh-CN",
-        "zh-TW",
-        "en"
+        "zh-TW"
       ]
     },
     "fact": {
@@ -568,6 +680,33 @@
             "minLength": 1
           },
           "uniqueItems": true
+        },
+        "label": {
+          "$ref": "#/$defs/localized"
+        },
+        "amount": {
+          "type": "number",
+          "minimum": 0
+        },
+        "currency": {
+          "enum": [
+            "divine",
+            "chaos",
+            "exalted"
+          ]
+        },
+        "income": {
+          "type": "boolean"
+        },
+        "group": {
+          "enum": [
+            "base",
+            "filter",
+            "loot",
+            "jackpot",
+            "claim",
+            "stat"
+          ]
         }
       },
       "required": [
@@ -576,7 +715,15 @@
         "provenance",
         "confidence",
         "evidenceIds"
-      ]
+      ],
+      "dependentRequired": {
+        "amount": [
+          "currency"
+        ],
+        "currency": [
+          "amount"
+        ]
+      }
     },
     "selection": {
       "type": "object",
@@ -593,6 +740,14 @@
         "factId": {
           "type": "string",
           "minLength": 1
+        },
+        "choice": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 99
+        },
+        "important": {
+          "type": "boolean"
         }
       },
       "required": [
@@ -612,7 +767,8 @@
         "kind": {
           "enum": [
             "atlas",
-            "mechanic"
+            "mechanic",
+            "rune"
           ]
         },
         "mechanicId": {
@@ -653,6 +809,24 @@
             "type": "string",
             "minLength": 1
           }
+        },
+        "activity": {
+          "$ref": "#/$defs/localized"
+        },
+        "condition": {
+          "$ref": "#/$defs/localized"
+        },
+        "partial": {
+          "type": "boolean"
+        },
+        "observedSlots": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "uniqueItems": true,
+          "minItems": 1
         }
       },
       "required": [

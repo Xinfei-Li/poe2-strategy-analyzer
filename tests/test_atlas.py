@@ -1,0 +1,283 @@
+from copy import deepcopy
+from contextlib import redirect_stderr
+from io import StringIO
+import unittest
+from unittest.mock import patch
+
+from analyzer.contract import ContractError, ROOT, read_json, registry_for, validate
+from analyzer.offline import main
+from analyzer.public import public_strategy
+from analyzer.render import get_locales, render_html, TEMPLATES
+
+
+class AtlasTests(unittest.TestCase):
+    def setUp(self):
+        self.data = read_json(ROOT / "fixtures/atlas.json")
+        self.trees = self.data["modules"]["trees"]
+
+    def html(self, locale="zh-CN"):
+        return render_html(public_strategy(validate(self.data)), "standard-full",
+                           locale, get_locales()[locale])
+
+    def test_partial_observations(self):
+        self.data.pop("demoRealms")
+        self.data.update(demo=False, projectTranslationLocales=["zh-CN"])
+        self.data["game"]["realm"] = "unconfirmed"
+        self.data["attribution"]["sourceLabel"] = {"zh-CN": "示例来源", "zh-TW": "範例來源"}
+        self.trees[0].update(partial=True, factIds=["f2", "f4"],
+                             selections=[dict(nodeId="46509", rank=1, factId="f2")])
+        self.trees[:] = self.trees[:1]
+        self.data["mechanics"] = []
+        html = self.html()
+        self.assertNotIn("项目译文", html)
+        self.assertIn("示例来源", html)
+        self.assertNotIn("專案譯文", self.html("zh-TW"))
+        self.assertIn("总点数未知", html)
+        self.assertIn("万古激化", html)
+        self.assertNotIn("敕令余波", html)
+        self.assertEqual(html.count('class="atlas-dot lit"'), 1)
+        self.assertNotIn('class="lit"/>', html)
+        self.trees[0].pop("partial")
+        with self.assertRaisesRegex(ContractError, "disconnected_selection"):
+            validate(self.data)
+
+    def test_observations_follow_legend_order(self):
+        self.trees[0]["partial"] = True
+        self.trees[0]["selections"][0]["factId"] = "f1"
+        self.trees[0]["factIds"].append("f1")
+        tree = public_strategy(validate(self.data))["trees"][0]
+        index = [p["id"] for p in tree["diagram"]["legend"]].index("10745")
+        self.assertEqual(tree["diagram"]["legend"][index]["note"]["text"], self.data["facts"][0]["text"])
+
+    def test_guide_sections_currency_and_privacy(self):
+        self.data["modules"]["boss"].update(status="provided", factIds=["f4"])
+        html = self.html()
+        self.assertEqual(html.count("优先处理示例目标"), 1)
+        self.assertNotIn("服别", html)
+        self.assertIn("1.0.0a · 合成赛季", html)
+        self.assertLess(html.index("赛季节点"), html.index("大师天赋"))
+        self.assertLess(html.index("大师天赋"), html.index("石板配置"))
+        self.assertNotIn("项目译文", html)
+        for value in ("额外保险箱", "词缀筛选", "基础属性", "惊喜掉落", "作者展示的战利品",
+                      "单人 · 低投入", "亮框为重要节点", "整理制作"):
+            self.assertIn(value, html)
+        self.assertEqual(html.count('class="metric"'), 3)
+        self.assertEqual(html.count('class="alert"'), 1)
+        for name in ("神圣石", "混沌石", "崇高石"):
+            self.assertIn(name, html)
+
+    def test_tablet_missing_rows_keep_required_only(self):
+        card = self.data["guide"]["tablets"][0]
+        for key in ("required", "optional", "avoid", "unused"):
+            del card[key]
+        card["recommended"] = {"zh-CN": "未提供", "zh-TW": "未知"}
+        for locale in ("zh-CN", "zh-TW"):
+            words = get_locales()[locale]
+            panel = self.html(locale).split('class="panel tablet"', 1)[1].split("</section>", 1)[0]
+            self.assertEqual(panel.count('class="line"'), 2)
+            self.assertIn(words["required"], panel)
+            self.assertIn(words["alternative"], panel)
+            self.assertEqual(panel.count(words["not_provided"]), 1)
+            for key in ("recommended", "optional", "avoid", "unused", "observed"):
+                self.assertNotIn(words[key], panel)
+
+    def test_key_value_rows_drop_placeholders_without_losing_explanations(self):
+        rows = {fact["id"]: fact for fact in self.data["facts"]}
+        rows["filter"]["text"] = {"zh-CN": "未提供", "zh-TW": "未知"}
+        rows["loot"]["text"] = {"zh-CN": "未知", "zh-TW": "未提供"}
+        rows["map"].update(provenance="not_provided")
+        html = self.html()
+        self.assertNotIn("词缀筛选", html)
+        self.assertNotIn("作者展示的战利品", html)
+        self.assertIn("示例区域", html)
+        rows["filter"]["label"] = {"zh-CN": "必选词缀", "zh-TW": "必選詞綴"}
+        self.assertIn("词缀筛选", self.html())
+        self.assertRegex(self.html("zh-TW"), r'必選詞綴</span>\s*<span class="val">未提供')
+
+    def test_skip_empty_season_and_keep_stacked_masters(self):
+        self.trees[:] = [tree for tree in self.trees if tree["kind"] != "mechanic"]
+        html = self.html()
+        self.assertNotIn("赛季节点", html)
+        self.assertEqual(html.count('class="rune-board"'), 2)
+        self.assertLess(html.index("地图天赋"), html.index("大师天赋"))
+
+    def test_choice_and_visibility(self):
+        self.trees[0]["selections"][0].update(choice=6, important=False)
+        tree = public_strategy(validate(self.data))["trees"][0]
+        point = next(n for n in tree["diagram"]["points"] if n["id"] == "10745")
+        self.assertEqual(point["number"], 6)
+        self.assertFalse(point["important"])
+        self.assertNotIn("敕令余波", self.html())
+
+    def test_selected_non_choice_is_a_dot(self):
+        self.trees[0]["selections"][1]["choice"] = 2
+        tree = public_strategy(validate(self.data))["trees"][0]
+        point = next(n for n in tree["diagram"]["points"] if n["id"] == "10745")
+        self.assertTrue(point["selected"])
+        self.assertNotIn("number", point)
+        self.assertIn("<b>●</b>敕令余波", self.html())
+
+    def test_grid_observation(self):
+        panel = self.trees[-1]
+        panel["observedSlots"] = [2, 8]
+        self.assertIn('<span class="lit">8</span>', self.html())
+        for invalid in ([1], [1, 13], [2, 2]):
+            panel["observedSlots"] = invalid
+            with self.assertRaises(ContractError):
+                validate(self.data)
+
+    def test_retired_options(self):
+        self.assertEqual(list(TEMPLATES), ["standard-full"])
+        for name in ("all", "compact-strategy", "atlas-large"):
+            err = StringIO()
+            with redirect_stderr(err), self.assertRaises(SystemExit):
+                main(["render", "input", "--templates", name, "--out", "out"])
+            self.assertIn("retired", err.getvalue())
+            self.assertFalse((ROOT / "templates" / (name + ".html")).exists())
+
+    def test_context_and_legacy(self):
+        for realm in ("CN", "TW"):
+            self.data["game"]["realm"] = realm
+            self.assertEqual(registry_for(validate(self.data))["trees"]["main"]["budget"], 75)
+        for key in ("realm", "league", "patch", "registryVersion"):
+            raw = deepcopy(self.data)
+            raw["game"][key] = "other"
+            with self.assertRaisesRegex(ContractError, "registry_unavailable"):
+                validate(raw)
+        self.assertTrue(validate(read_json(ROOT / "fixtures/mapping.json"))["demo"])
+
+    def test_tablet_labels(self):
+        tablets = self.data["modules"]["tablets"]
+        tablets.update(status="provided", tabletIds=["BreachAugment"], factIds=[])
+        self.assertIn("裂隙石板", self.html())
+        self.assertIn("裂痕碑牌", self.html("zh-TW"))
+        tablets["tabletIds"] = ["unregistered"]
+        with self.assertRaisesRegex(ContractError, "unknown_tablet"):
+            validate(self.data)
+
+    def test_limits(self):
+        for tree in self.trees:
+            budget = registry_for(self.data)["trees"][tree["treeId"]]["budget"]
+            saved = tree["selections"]
+            tree["selections"] = [dict(nodeId=f"pending-{i+1}", rank=1, factId="f2")
+                                  for i in range(budget + 1)]
+            with self.assertRaisesRegex(ContractError, "tree_budget_exceeded"):
+                validate(self.data)
+            tree["selections"] = saved
+        self.trees[-1]["selections"][0]["nodeId"] = "invented"
+        with self.assertRaisesRegex(ContractError, "invalid_node"):
+            validate(self.data)
+
+    def test_selection_and_translation(self):
+        self.data.pop("demoRealms")
+        self.data.update(demo=False, projectTranslation=True)
+        html = self.html()
+        for term in ("缝合血肉", "敕令余波", "万古激化", "8 / 75"):
+            self.assertIn(term, html)
+        self.assertIn('<span class="dim">陈年腐化</span>', html)
+        self.assertIn('<span class="lit">缝合血肉</span>', html)
+        self.assertIn("血肉縫補", self.html("zh-TW"))
+
+    def test_demo_realms_and_date(self):
+        for locale, realm in (("zh-CN", "国服"), ("zh-TW", "台服")):
+            html = self.html(locale)
+            self.assertNotIn(f"<strong>{realm}</strong>", html)
+            self.assertIn("2026/12/21", html)
+        self.data["demo"] = False
+        with self.assertRaisesRegex(ContractError, "synthetic_only"):
+            validate(self.data)
+        self.data.pop("demoRealms")
+        self.assertNotIn("陸服", self.html("zh-TW"))
+
+    def test_geometry_and_legend(self):
+        dto = public_strategy(validate(self.data))
+        self.assertNotIn("poe2db.tw", str(dto))
+        graph = dto["trees"][0]["diagram"]
+        self.assertEqual(len(graph["points"]), 76)
+        self.assertEqual(len(graph["edges"]), 99)
+        self.assertEqual(len({(n["x"], n["y"]) for n in graph["points"]}), 76)
+        self.assertEqual(len([n for n in graph["legend"] if n.get("major")]), 30)
+        for node in graph["points"][:-1]:
+            for locale in ("zh-CN", "zh-TW"):
+                self.assertRegex(node["label"][locale], "[一-鿿]")
+            if node["selected"]:
+                self.assertIn(node, graph["legend"])
+        for tree in dto["trees"][2:]:
+            slots = tree["diagram"]["slots"]
+            self.assertEqual(len(slots), 12)
+            self.assertEqual(sum(slot["selected"] for slot in slots), tree["spent"])
+        html = self.html()
+        self.assertEqual(html.count('class="atlas-map"'), 2)
+        self.assertEqual(html.count('class="rune-board"'), 2)
+        self.assertIn('class="atlas-dot lit"', html)
+
+    def test_unavailable_master_rules_return_cli_errors(self):
+        registry = registry_for(self.data)
+        self.assertEqual(registry["masterLimit"], 4)
+        self.data["modules"]["master"].update(status="provided")
+        for masters, limit, code in [
+            ({}, 4, "master_options_unavailable"),
+            ({"one": {}}, None, "master_limit_unavailable"),
+            ({"one": {}}, "missing", "master_limit_unavailable"),
+        ]:
+            rules = dict(registry, masters=masters, masterLimit=limit)
+            if limit == "missing":
+                del rules["masterLimit"]
+            err = StringIO()
+            with (
+                self.subTest(code=code, limit=limit),
+                redirect_stderr(err),
+                patch("analyzer.offline.read_json", return_value=self.data),
+                patch("analyzer.contract.registry_for", return_value=rules),
+            ):
+                self.assertEqual(main(["validate", "example.json"]), 1)
+                self.assertEqual(err.getvalue().strip(), f"ERROR: modules.master: {code}")
+
+    def test_empty_provided_atlas_is_unknown(self):
+        self.trees[:] = self.trees[:1]
+        self.data["mechanics"] = []
+        self.trees[0]["selections"] = []
+        tree, = public_strategy(validate(self.data))["trees"]
+        self.assertEqual(tree["status"], "not_provided")
+        for locale in ("zh-CN", "zh-TW"):
+            html = self.html(locale)
+            self.assertIn(tree["mechanic"][locale], html)
+            self.assertIn('<p class="quiet">未知</p>', html)
+            self.assertNotIn('class="atlas-map"', html)
+
+    def test_missing_and_inapplicable(self):
+        self.trees.clear()
+        self.data["mechanics"] = []
+        self.assertIn("未知", self.html())
+        self.data["strategyType"] = "bossing"
+        self.assertNotIn("tree-section", self.html())
+        self.trees.append(dict(id="a", kind="atlas", status="not_provided", treeId=None,
+                               version=None, mechanicId=None, selections=[], factIds=[]))
+        self.assertIn("tree-section", self.html())
+        self.trees[0]["status"] = "not_applicable"
+        self.assertNotIn("tree-section", self.html())
+
+    def test_registered_graphs(self):
+        registry = registry_for(self.data)
+        for key, tree in registry["trees"].items():
+            if "start" not in tree:
+                continue
+            self.assertEqual(len(tree["nodes"]), tree["budget"])
+            self.data["mechanics"] = [key]
+            self.trees[:] = [dict(self.trees[0], treeId=key, mechanicId=tree["mechanicId"],
+                                  kind=tree["kind"], selections=[
+                                      dict(nodeId=n["id"], rank=1, factId="f2") for n in tree["nodes"]])]
+            validate(self.data)
+        self.trees[:] = read_json(ROOT / "fixtures/atlas.json")["modules"]["trees"][:1]
+        self.trees[0]["selections"] = [dict(nodeId="46509", rank=1, factId="f2")]
+        with self.assertRaisesRegex(ContractError, "disconnected_selection"):
+            validate(self.data)
+
+    def test_alternatives(self):
+        self.trees.append(dict(self.trees[0], id="alternative"))
+        with self.assertRaisesRegex(ContractError, "missing_activity_condition"):
+            validate(self.data)
+        for i in (0, -1):
+            self.trees[i].update(activity={"zh-CN": "刷图", "zh-TW": "刷圖"},
+                                 condition={"zh-CN": f"条件{i}", "zh-TW": f"條件{i}"})
+        self.assertIn("刷图 · 条件-1", self.html())

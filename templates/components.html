@@ -1,5 +1,5 @@
 {% macro tags(values) %}
-  {% if values %}<div class="tags">{% for value in values %}<span class="{{ value }}">{{ t(value) }}</span>{% endfor %}</div>{% endif %}
+  {% if values %}<div class="tags">{% for value in values %}<span class="tag {{ value }}">{{ t(value) }}</span>{% endfor %}</div>{% endif %}
 {% endmacro %}
 
 {% macro master(module) %}
@@ -24,7 +24,7 @@
       {% else %}
         <p class="quiet">{{ t(module.status) }}</p>
       {% endif %}
-      {% if template_name == 'standard-full' and module.facts %}
+      {% if template_name == 'standard-full' and visible_rows(module.facts) %}
         <div class="selection-details"><h3>{{ t('selection_notes') }}</h3>{{ facts(module.facts) }}</div>
       {% else %}{{ tags(module.tags) }}{% endif %}
     </section>
@@ -33,7 +33,9 @@
 
 {% macro trees(entries) %}
   {% set applicable = entries | rejectattr('status', 'equalto', 'not_applicable') | list %}
-  {% if applicable or template_name == 'atlas-large' %}
+  {% if applicable and data.vertical %}
+    {% include 'atlas.html' %}
+  {% elif applicable %}
     <section class="card tree-section">
       <header class="section-head"><h2>{{ t('passives') }}</h2></header>
       {% for tree in applicable %}
@@ -55,8 +57,6 @@
             <p class="quiet">{{ t(tree.status) }}</p>
           {% endif %}
         </section>
-      {% else %}
-        <p class="quiet">{{ t('not_applicable') }}</p>
       {% endfor %}
       {% if applicable | selectattr('nodes') | list %}
         <div class="legend"><span>{{ t('tree_legend') }}</span>
@@ -68,7 +68,7 @@
 {% endmacro %}
 
 {% macro notes(title, entries) %}
-  {% if entries %}
+  {% if visible_rows(entries) %}
     <section class="card">
       <header class="section-head"><h2>{{ t(title) }}</h2></header>
       {{ facts(entries, ordered=(title == 'highlights')) }}
@@ -77,22 +77,23 @@
 {% endmacro %}
 
 {% macro facts(entries, condensed=false, ordered=false) %}
-  {% set tag = 'ol' if ordered else 'ul' %}
-  {% if entries %}<{{ tag }} class="facts">
-    {% for fact in entries %}
-      <li>
-        <p>{{ fact.text[locale] | excerpt if condensed else fact.text[locale] }}</p>
-        {{ tags([fact.provenance]) }}
-      </li>
-    {% endfor %}
-  </{{ tag }}>{% endif %}
+  {% for fact in visible_rows(entries) %}
+    <div class="{{ 'step' if ordered else 'line' }}">
+      {% if ordered %}<b>{{ '%02d'|format(loop.index) }}</b>{% endif %}
+      {% if fact.label is defined %}<span class="key">{{ fact.label[locale] }}</span>{% endif %}
+      <span class="val">{% if has_value(fact.text[locale]) %}{{ fact.text[locale] }}{% elif fact.amount is not defined %}{{ t('not_provided') }}{% endif %}{% if fact.amount is defined %} {{ money(fact.amount, fact.currency) }}{% endif %}</span>
+      {{ tags([fact.provenance]) }}
+    </div>
+  {% endfor %}
 {% endmacro %}
 
 {% macro setup(title, entry, verbose) %}
   {% if entry.status != 'not_applicable' %}
     <section class="card setup">
-      <header class="section-head"><h2>{{ t(title) }}</h2></header>
-      {% if entry.status != 'provided' %}<p class="quiet">{{ t(entry.status) }}</p>{% endif %}
+      <header class="section-head"><h2>{{ t(title) }}</h2>
+        {% if entry.status != 'provided' and not visible_rows(entry.facts) %}{{ tags([entry.status]) }}{% endif %}
+      </header>
+      {% for label in entry.labels | default([]) %}<p>{{ label[locale] }}</p>{% endfor %}
       {{ facts(entry.facts, not verbose) }}
     </section>
   {% endif %}
@@ -112,4 +113,8 @@
                 </g>
               {% endfor %}
             </svg>
+{% endmacro %}
+
+{% macro money(value, currency) %}
+  <strong class="money">{{ number(value) }} {% if icons.get(currency) %}<img src="{{ icons[currency] }}" alt="{{ t(currency) }}">{% else %}{{ t(currency) }}{% endif %}</strong>
 {% endmacro %}

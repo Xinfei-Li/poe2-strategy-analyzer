@@ -1,10 +1,63 @@
 {% extends 'base.html' %}
-{% from 'components.html' import master, trees, setup, notes with context %}
+{% from 'components.html' import master, trees, setup, notes, facts, tags with context %}
 {% block modules %}
+  {% for kind in ['atlas','mechanic','rune'] %}
+    {% set group = data.trees | selectattr('kind','equalto',kind) | list %}
+    {% if kind == 'mechanic' and data.vertical %}
+      {% set group = group | selectattr('nodes') | list %}
+    {% endif %}
+    {{ trees(group) }}
+  {% endfor %}
   {{ master(data.master) }}
-  {{ trees(data.trees) }}
-  <div class="setup-grid">{% for key, entry in data.setups.items() %}{{ setup(key, entry, true) }}{% endfor %}</div>
+
+  {% set tablets = data.setups.tablets %}
+  {% if tablets.status != 'not_applicable' %}
+    <section>
+      <div class="section-head"><h2>{{ t('tablets') }}</h2></div>
+      {% for card in data.guide.tablets | default([]) %}
+        <div class="panel tablet">
+          <div class="tablet-title">
+            <span class="stone">{{ '%02d'|format(loop.index) }}</span>
+            <div><h3>{{ card.name[locale] }}</h3>
+              <p class="muted">{{ t('quantity') }} × {{ card.quantity }} · {{ t('rarity') }} {{ card.rarity[locale] if card.rarity is defined else t('unknown') }}</p>
+            </div>
+            <span class="tag {{ 'confirmed' if card.usage == 'used' else 'default' }}">{{ t(card.usage) }}</span>
+          </div>
+          {% for key in ['required','recommended','optional','alternative','avoid','unused','observed'] %}
+            {% set value = card[key][locale] if key in card else '' %}
+            {% if key == 'required' or has_value(value) %}
+              <div class="line"><span class="key">{{ t(key) }}</span>
+                <span class="val">{{ value if has_value(value) else t('not_provided') }}</span></div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% endfor %}
+      {% for label in tablets.labels %}<p>{{ label[locale] }}</p>{% endfor %}
+      {{ facts(tablets.facts) }}
+      {% if tablets.status != 'provided' and not visible_rows(tablets.facts) %}{{ tags([tablets.status]) }}{% endif %}
+    </section>
+  {% endif %}
+
+  {% set maps = data.setups.maps %}
+  {% if maps.status != 'not_applicable' %}
+    <section>
+      <div class="section-head"><h2>{{ t('maps') }}</h2></div>
+      {% set grouped = visible_rows(maps.facts) | selectattr('group','defined') | selectattr('group','in',['base','filter']) | list %}
+      {% if grouped %}
+        <div class="grid">
+          {% for key in ['base','filter'] %}
+            {% set rows = grouped | selectattr('group','equalto',key) | list %}
+            {% if rows %}<div class="panel"><h3>{{ t(key) }}</h3>{{ facts(rows) }}</div>{% endif %}
+          {% endfor %}
+        </div>
+      {% endif %}
+      {{ facts(maps.facts | reject('in',grouped)) }}
+      {% if maps.status != 'provided' %}{{ tags([maps.status]) }}{% endif %}
+    </section>
+  {% endif %}
+  {{ setup('build', data.setups.build, true) }}
   {{ notes('highlights', data.highlights) }}
   {% include 'economy.html' %}
   {{ notes('cautions', data.cautions) }}
+  {% if data.guide.disclosure is defined %}<div class="alert">{{ data.guide.disclosure[locale] }}</div>{% endif %}
 {% endblock %}

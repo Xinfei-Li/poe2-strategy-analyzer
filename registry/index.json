@@ -1,0 +1,58 @@
+[
+  {
+    "game": {
+      "id": "poe2",
+      "patch": "DEMO-NOT-LIVE",
+      "league": "demo-league",
+      "realm": "demo-realm",
+      "registryVersion": "demo-1"
+    },
+    "file": "0.x/demo.json",
+    "demoOnly": true
+  },
+  {
+    "game": {
+      "id": "poe2",
+      "patch": "1.0",
+      "league": "unconfirmed",
+      "realm": "CN",
+      "registryVersion": "atlas-1"
+    },
+    "file": "1.0/atlas.json",
+    "realmLabel": {
+      "zh-CN": "国服",
+      "zh-TW": "陸服"
+    },
+    "demoOnly": false
+  },
+  {
+    "game": {
+      "id": "poe2",
+      "patch": "1.0",
+      "league": "unconfirmed",
+      "realm": "TW",
+      "registryVersion": "atlas-1"
+    },
+    "file": "1.0/atlas.json",
+    "realmLabel": {
+      "zh-CN": "台服",
+      "zh-TW": "台服"
+    },
+    "demoOnly": false
+  },
+  {
+    "game": {
+      "id": "poe2",
+      "patch": "1.0",
+      "league": "unconfirmed",
+      "realm": "unconfirmed",
+      "registryVersion": "atlas-1"
+    },
+    "file": "1.0/atlas.json",
+    "realmLabel": {
+      "zh-CN": "待核实",
+      "zh-TW": "待核實"
+    },
+    "demoOnly": false
+  }
+]

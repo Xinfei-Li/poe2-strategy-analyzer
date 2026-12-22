@@ -1,10 +1,34 @@
+{% from 'components.html' import facts, money, tags with context %}
 {% set economy = data.economy %}
+{% set income = visible_rows(data.income) %}
 <section class="card economy">
   <header class="section-head"><h2>{{ t('economy') }}</h2></header>
+  {% set grouped = income | selectattr('group','defined') | selectattr('group','in',['claim','stat','loot','jackpot']) | list %}
+  {% set other = income | reject('in',grouped) | list %}
+  {% for item in grouped | selectattr('group','equalto','claim') %}
+    <div class="line"><span class="key">{{ t('author_reported') }}</span>
+      <div class="val claim">{{ item.text[locale] }} {% if item.amount is defined %}{{ money(item.amount,item.currency) }}{% endif %}</div>
+      {{ tags([item.provenance]) }}</div>
+  {% endfor %}
+  {% set totals = (grouped | selectattr('group','equalto','stat') | list) + (other | selectattr('amount','defined') | list) %}
+  {% if totals %}
+    <div class="metrics">
+      {% for item in totals %}
+        <div class="metric"><div class="label">{{ item.label[locale] if item.label is defined else t('author_reported') }}</div>
+          {% if item.amount is defined %}{{ money(item.amount, item.currency) }}{% endif %}
+          <small>{{ item.text[locale] }}</small>{{ tags([item.provenance]) }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+  {% for key in ['loot','jackpot'] %}
+    {% set rows = grouped | selectattr('group','equalto',key) | list %}
+    {% if rows %}<div class="panel full"><h3>{{ t(key) }}</h3>{{ facts(rows) }}</div>{% endif %}
+  {% endfor %}
+  {{ facts(other | rejectattr('amount','defined')) }}
   {% if economy.basis == 'not_provided' and not economy.authorClaim and not economy.hasRows %}
-    <p class="quiet">{{ t('not_provided') }}</p>
+    {% if not income %}<p class="quiet">{{ t('not_provided') }}</p>{% endif %}
   {% else %}
-    <p class="quiet">{{ t('economy_hint') }}</p>
+    {% if data.guide.disclosure is not defined %}<p class="quiet">{{ t('economy_hint') }}</p>{% endif %}
     {% if economy.authorClaim %}<p><strong>{{ t('author_reported') }}</strong> · {{ economy.authorClaim[locale] }}</p>{% endif %}
     {% if economy.hasRows %}
       <div class="tags">
@@ -19,7 +43,7 @@
           ('net_jackpot',economy.netWithJackpot), ('hourly_regular',economy.hourlyRegular),
           ('hourly_jackpot',economy.hourlyWithJackpot), ('per_run_regular',economy.perRunRegular),
           ('per_run_jackpot',economy.perRunWithJackpot)) if value is not none %}
-        <div><dt>{{ t(key) }}</dt><dd>{{ t('amount', value=number(value)) }}</dd></div>
+        <div><dt>{{ t(key) }}</dt><dd>{{ money(value, 'divine') }}</dd></div>
       {% endfor %}
       </dl>
       {% if economy.historicalRevaluation %}<p>{{ t('historical_revaluation') }}</p>{% endif %}

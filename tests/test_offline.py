@@ -72,11 +72,23 @@ class OfflineReleaseTests(unittest.TestCase):
         with self.assertRaises(ContractError):
             validate(data)
 
-    def test_nine_text_watermarks_and_offline_manifest(self):
+    def test_optional_icons_stay_out_of_projection(self):
+        from base64 import b64decode
         with TemporaryDirectory() as tmp:
-            destination = Path(tmp) / "nine"
+            directory = Path(tmp)
+            image = b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=")
+            (directory / "divine.png").write_bytes(image)
+            output = directory / "images"
+            data = public_strategy(validate(read_json(ROOT / "fixtures/atlas.json")))
+            self.assertEqual(export(data, output, TEMPLATES, ["zh-CN"], icon_dir=directory), 1)
+            self.assertEqual(read_json(output / "manifest.json")["networkRequests"], 0)
+            self.assertNotIn("_icons", read_json(output / "strategy.public.json"))
+
+    def test_two_text_watermarks_and_offline_manifest(self):
+        with TemporaryDirectory() as tmp:
+            destination = Path(tmp) / "two"
             data = public_strategy(validate(read_json(ROOT / "fixtures/mapping.json")))
-            self.assertEqual(export(data, destination, TEMPLATES, LANGUAGES), 9)
+            self.assertEqual(export(data, destination, TEMPLATES, LANGUAGES), 2)
             manifest = json.loads((destination / "manifest.json").read_text(encoding="utf-8"))
             self.assertEqual(manifest["networkRequests"], 0)
             self.assertEqual(manifest["analysisCalls"], 0)

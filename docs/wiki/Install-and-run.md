@@ -9,11 +9,11 @@ py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m analyzer example --out my-strategy.json
 ```
 
-编辑 JSON 的三语标题和配置，再运行：
+编辑 JSON 的简繁标题和配置，再运行：
 
 ```powershell
 .\.venv\Scripts\python.exe -m analyzer validate my-strategy.json
-.\.venv\Scripts\python.exe -m analyzer render my-strategy.json --out nine --templates all --languages all
+.\.venv\Scripts\python.exe -m analyzer render my-strategy.json --out detailed
 ```
 
 项目外运行时使用虚拟环境 Python 的绝对路径；无需把作者机器路径写入自己的文件。完整流程见 [README](https://github.com/Xinfei-Li/poe2-strategy-analyzer/blob/main/README.md)。[回到主页](https://github.com/Xinfei-Li/poe2-strategy-analyzer/wiki/Home)

@@ -1,0 +1,67 @@
+{% macro label(node) -%}
+  {{ node.label[locale] or '#' ~ node.id ~ ' · ' ~ t('pending_node') }}
+{%- endmacro %}
+
+{% macro chart(diagram, tree_kind) %}
+  {% set points = diagram.points | index_by_id %}
+  <div class="atlas-chart">
+    <svg class="atlas-map" viewBox="{{ diagram.viewBox }}" role="img" aria-label="{{ t('passives') }}">
+      {% for a, b in diagram.edges %}
+        <line x1="{{ points[a].x }}" y1="{{ points[a].y }}" x2="{{ points[b].x }}" y2="{{ points[b].y }}"
+              class="{{ 'lit' if not diagram.partial and points[a].selected and points[b].selected else 'dim' }}"/>
+      {% endfor %}
+      {% for point in diagram.points %}
+        <g class="atlas-dot{{ ' lit' if point.important | default(false) else '' }}" transform="translate({{ point.x }} {{ point.y }})">
+          {% if point.start is defined %}
+            <circle r="64"/><path d="M0 -43 L34 0 0 43 -34 0Z"/>
+          {% elif point.number is defined %}
+            <circle r="{{ 85 if tree_kind == 'atlas' else 75 }}"/>
+            <text text-anchor="middle" dy=".34em">{{ point.number }}</text>
+          {% else %}
+            <circle r="40"/>
+          {% endif %}
+        </g>
+      {% endfor %}
+    </svg>
+    <div><ol class="node-key">
+      {% for point in diagram.legend if point.important %}
+        <li class="{{ 'lit' if point.important else 'dim' }}"><b>{{ point.number | default("●") }}</b>{{ label(point) }}
+          {% if point.note is defined %}<small>{{ point.note.text[locale] }} {{ tags([point.note.provenance]) }}</small>{% endif %}
+        </li>
+      {% endfor %}
+    </ol></div>
+  </div>
+{% endmacro %}
+
+<section class="card tree-section">
+  <div class="section-head"><h2>{{ t({'atlas':'atlas','mechanic':'season','rune':'master'}[applicable[0].kind]) }}</h2>
+    {% if applicable[0].kind != 'rune' %}<span class="muted">{{ t('importance') }}</span>{% endif %}
+  </div>
+  <div class="allocations">
+    {% for kind in ['atlas', 'mechanic', 'rune'] %}
+      {% for tree in applicable | selectattr('kind', 'equalto', kind) %}
+        <section class="allocation {{ kind }}{{ ' observed' if tree.details is defined and tree.details else '' }}">
+          <header class="tree-head">
+            <h3>{{ tree.mechanic[locale] if tree.mechanic is defined and tree.mechanic else t('atlas') }}</h3>
+            {% if tree.nodes %}<strong>{{ t('partial_tree') if tree.partial else tree.spent ~ ' / ' ~ tree.budget }}</strong>{% endif %}
+          </header>
+          {% if tree.activity is defined and tree.activity %}<p>{{ tree.activity[locale] }} · {{ tree.condition[locale] }}</p>{% endif %}
+          {% if not tree.nodes %}
+            <p class="quiet">{{ t('unknown' if tree.status == 'not_provided' else tree.status) }}</p>
+          {% elif kind == 'rune' %}
+            <div class="rune-board" aria-label="{{ t('runes') }}">
+              {% for slot in tree.diagram.slots %}
+                <span class="{{ 'lit' if slot.selected else 'dim' }}">{{ slot.position if slot.position is defined else label(slot) }}</span>
+              {% endfor %}
+            </div>
+          {% else %}
+            {{ chart(tree.diagram, kind) }}
+          {% endif %}
+          {% if tree.details is defined and tree.details %}
+            {{ facts(tree.details) }}
+          {% else %}{{ tags(tree.tags) }}{% endif %}
+        </section>
+      {% endfor %}
+    {% endfor %}
+  </div>
+</section>

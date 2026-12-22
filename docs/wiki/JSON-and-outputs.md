@@ -1,13 +1,44 @@
 # JSON 与输出
 
-使用 `example` 复制 mapping、bossing 或 missing-information 合成样例。填写 title 和 facts 的 zh-CN、zh-TW、en 三种文字；不会调用 AI 补全翻译。选项与节点须存在于随包合成注册表，未知值保持未知。
+运行 `python -m analyzer example --name atlas --out mine.json` 获取 1.0 合成样例。输入契约用 1.1.0，标题及每条事实的 text 都填 zh-CN、zh-TW。英文暂缓。旧契约 1.0.0 可迁移。示例保留 demo=true，真实样本使用项目译文时设顶层 projectTranslation=true，仅在数据中记录，不在图上显示译文标签。
 
-`schemaVersion` 指输入契约；当前支持 1.0.0 / 1.1.0。游戏版本与注册表版本分别记录，不能将旧数据冒充为游戏 1.0 核验结果。实际当前赛季节点和译名尚未随首发交付。
+game 与 registry/index.json 精确匹配。1.0 的 league 暂用 unconfirmed，realm 为 CN 或 TW，registryVersion 为 atlas-1。真实样本的服别与图片语言独立。合成示例通过顶层 demoRealms 指定 zh-CN 用 CN、zh-TW 用 TW。只有 demo=true 且两个服别共用同一规则包时才可使用。generatedAt 是示例中明确填写的日期。
 
-默认生成 standard-full、compact-strategy、atlas-large 各三语 PNG，以及公共字段 JSON 和带哈希/尺寸的清单。输入内部证据和来源 URL 不进入正式投影；你主动写进标题或展示正文的私人信息仍会显示。
+## 天赋输入
 
-图片显示实际审核状态，不把机器校验当成人工审核。改动已批准的内容会使旧批准失效。输出已有时拒绝覆盖。
+modules.trees 数组的一项如下。f2 必须在 facts 中存在。
 
-水印统一为左侧 `Made with GitHub · PoE2 Strategy Analyzer`，右侧 `by 墨客 Mok3`，没有图标。手机上可以先看全图，再缩放查看原图细节。
+```json
+{"id":"a","kind":"atlas","mechanicId":null,"status":"provided","treeId":"main","version":"atlas-1","selections":[{"nodeId":"10745","rank":1,"factId":"f2"}],"factIds":["f2"]}
+```
 
-[完整字段说明](https://github.com/Xinfei-Li/poe2-strategy-analyzer/blob/main/QUICKSTART.md) · [回到主页](https://github.com/Xinfei-Li/poe2-strategy-analyzer/wiki/Home)
+- 主树用 atlas。子树用 mechanic，treeId 可选 purple、blue、grey、red、green、triangle。符文用 rune，可选 doryani、hilda、jado。后两类的 mechanicId 与 treeId 相同，并在顶层 mechanics 中声明。
+- 主树和子树用 registry/1.0/atlas.json 内的数字字符串，须从起点连通，起点本身不填。缺少译名时显示编号和待核实。符文用包中列出的标识，例如 DoryaniKeystone1。只列已选项，每项 rank 为 1。图中显示对应树的完整结构，亮框表示重要节点。图例编号按位置排列，仅用于读图。
+- 同一棵树的多套方案分项填写，id 唯一，各填简繁对象 activity 和 condition 说明活动与条件。
+- 适用但缺资料用 not_provided，明确不适用用 not_applicable。两者 treeId 和 version 填 null，selections 填 []。刷图省略主树时显示未知。无天赋玩法无需声明天赋，显式不适用时不占版面。
+- 1.0 大师符文通过 rune 填写，旧大师选择模块设 not_applicable。已登记的裂隙石板可用 tablets.status=provided 和 tabletIds=["BreachAugment"]。未核实的碑牌用 tablets.factIds 描述已知事实，暂不填 tabletIds。
+
+默认输出 standard-full 简繁两张 PNG、strategy.public.json 和 manifest.json。内部证据和来源 URL 不进入公开字段，展示文字仍需自行脱敏。
+
+## 局部记录
+
+当服别未经确认时可将 1.0 包的 realm 设为 unconfirmed。只标记部分语言为项目译文时，在顶层指定 projectTranslationLocales 数组，例如 ["zh-CN"]。署名无法确定时，可用 attribution.sourceLabel 的简繁对象显示公开来源，避免误认作者。
+
+- 主树仅能核对零散选项时，设置 partial=true，selections 只填实际观察到的选项，factIds 列出相关事实。图中不推断路径或总点数，暗色不代表一定未点。仅讲解的节点写入事实，注明是否点亮待核实，不放入 selections。
+- 符文名与亮格分别可辨、对应关系未核实时，使用 observedSlots 数组，按从左至右、从上至下从 1 编号。亮格数须与 selections 数一致。用 factIds 分别说明选项来源。两种局部记录均使用 provided 状态，保留节点 ID 和预算校验。
+
+## 详细图的排版字段
+
+- 版本和赛季同栏。已核实的小版本可填顶层 patchLabel（如 1.0.0a），leagueLabel 填简繁名称。未核实则沿用注册表；服别供后台匹配使用。角色、分流、过滤器等只作内部证据，不放入展示事实。
+- 主树、赛季节点、大师面板纵排，空赛季跳过。省略不适用的章节时自动连续编号。selection 可填 choice（1–99 的选项号），填 important=false 会隐藏右侧详情但保留图上数字。同树有选项号时，没有多选的已点节点以实心圆表示，仅已点多选节点的缺失选项以问号表示。整棵树没有选项号时沿用位置编号。不要把位置编号当成选项依据。
+- facts 可用简繁 label 提供行名。攻坚和策略要点按事实 ID 合并。收益类事实放入 highlights 并填 income=true，需要数字卡时同时填 amount 和 currency（divine、chaos 或 exalted）。正文用通货全称。数字卡展示原始金额，不进行汇率换算。
+- `render --icon-dir ./my-icons` 从使用者自备目录按上述英文名加载透明 WebP 或 PNG，缺少时显示文字。长图随内容增加高度，超出安全上限时报错，不缩放正文。
+
+### v2 卡片
+
+以 fixtures/atlas.json 为完整样例。guide 可省略，文字都用 zh-CN 和 zh-TW 对象。
+
+- summary 是一句话总结，chips 是难度、投入等标签数组，disclosure 汇总一次性说明。使用可公开的文字，避免放入内部证据。
+- modules.tablets 设 provided，guide.tablets 每张填写 name、quantity、usage（used 实用或 suggested 推荐）。可填 rarity、required、recommended、optional、alternative、avoid、unused、observed。unused 只写明确无用的实带词缀，observed 记录实物内容。其余说明放 tablets.factIds。必选词缀缺失时保留该行并标为「未提供」。其他可选行没有内容或仅填「未提供」「未知」时省略。引路石只有一栏有内容时，该栏占满卡片宽度。含实际说明或金额的行仍保留。
+- maps.factIds 引用的事实填 group 为 base 或 filter，分别进入基础属性、词缀筛选。无分组的事实排在双栏后。
+- 收益事实的 group 可选 claim、stat、loot、jackpot，分别表示作者声称、统计格、战利品、惊喜掉落。分清报价、单次战利品与每小时收益，缺少计时不要推算时薪。数字格每行三项。

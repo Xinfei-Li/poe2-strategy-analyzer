@@ -1,4 +1,8 @@
-<footer class="watermark" aria-label="Made with GitHub · PoE2 Strategy Analyzer by 墨客 Mok3">
-  <span class="watermark-project">Made with GitHub · PoE2 Strategy Analyzer<i class="baseline" aria-hidden="true"></i></span>
-  <span class="watermark-author">by 墨客 Mok3<i class="baseline" aria-hidden="true"></i></span>
-</footer>
+<div class="signature">
+  <div><strong>{{ t('compiled') }} · {{ t(data.reviewStatus) }}</strong>
+    <p class="tiny">{{ t('generated') }} {{ date(data.generatedAt) }} · {{ data.patchLabel or data.game.patch[locale] }}</p>
+    {% if data.sourcePublishedAt %}<p class="tiny">{{ t('published') }} {{ date(data.sourcePublishedAt) }}</p>{% endif %}
+  </div>
+  <div class="watermark"><span class="watermark-project">Made with GitHub · PoE2 Strategy Analyzer<i class="baseline"></i></span>
+    <span class="watermark-author" data-credit="{{ t('credit') }}">by 墨客 Mok3<i class="baseline"></i></span></div>
+</div>

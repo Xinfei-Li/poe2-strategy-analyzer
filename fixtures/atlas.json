@@ -1,0 +1,475 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "atlas-demo",
+  "demo": true,
+  "game": {
+    "id": "poe2",
+    "patch": "1.0",
+    "league": "unconfirmed",
+    "realm": "CN",
+    "registryVersion": "atlas-1"
+  },
+  "title": {
+    "zh-CN": "多玩法刷图示例",
+    "zh-TW": "多玩法刷圖範例"
+  },
+  "attribution": {
+    "author": "Demo author",
+    "sourceUrl": null
+  },
+  "sourcePublishedAt": null,
+  "generatedAt": "2026-12-21T10:00:00-07:00",
+  "strategyType": "mapping",
+  "mechanics": [
+    "purple",
+    "doryani",
+    "hilda"
+  ],
+  "facts": [
+    {
+      "id": "f1",
+      "text": {
+        "zh-CN": "示例大师选择，非真实攻略",
+        "zh-TW": "範例大師選擇，非真實攻略"
+      },
+      "provenance": "source_confirmed",
+      "confidence": null,
+      "evidenceIds": []
+    },
+    {
+      "id": "f2",
+      "text": {
+        "zh-CN": "示例节点配置",
+        "zh-TW": "範例節點配置"
+      },
+      "provenance": "source_confirmed",
+      "confidence": null,
+      "evidenceIds": []
+    },
+    {
+      "id": "f3",
+      "text": {
+        "zh-CN": "成本未知",
+        "zh-TW": "成本未知"
+      },
+      "provenance": "not_provided",
+      "confidence": null,
+      "evidenceIds": [],
+      "label": {
+        "zh-CN": "石板",
+        "zh-TW": "碑牌"
+      }
+    },
+    {
+      "id": "f4",
+      "text": {
+        "zh-CN": "优先处理示例目标",
+        "zh-TW": "優先處理範例目標"
+      },
+      "provenance": "source_confirmed",
+      "confidence": null,
+      "evidenceIds": []
+    },
+    {
+      "id": "f5",
+      "text": {
+        "zh-CN": "此数据仅用于布局测试",
+        "zh-TW": "此資料僅用於版面測試"
+      },
+      "provenance": "default_recommendation",
+      "confidence": null,
+      "evidenceIds": []
+    },
+    {
+      "id": "map",
+      "text": {
+        "zh-CN": "示例区域",
+        "zh-TW": "範例區域"
+      },
+      "provenance": "source_confirmed",
+      "confidence": null,
+      "evidenceIds": [],
+      "label": {
+        "zh-CN": "区域",
+        "zh-TW": "區域"
+      },
+      "group": "base"
+    },
+    {
+      "id": "example-divine",
+      "text": {
+        "zh-CN": "合成示例",
+        "zh-TW": "合成範例"
+      },
+      "provenance": "default_recommendation",
+      "confidence": null,
+      "evidenceIds": [],
+      "income": true,
+      "amount": 10,
+      "currency": "divine",
+      "label": {
+        "zh-CN": "示例掉落",
+        "zh-TW": "範例掉落"
+      },
+      "group": "stat"
+    },
+    {
+      "id": "example-chaos",
+      "text": {
+        "zh-CN": "合成示例",
+        "zh-TW": "合成範例"
+      },
+      "provenance": "default_recommendation",
+      "confidence": null,
+      "evidenceIds": [],
+      "income": true,
+      "amount": 8,
+      "currency": "chaos",
+      "label": {
+        "zh-CN": "示例掉落",
+        "zh-TW": "範例掉落"
+      },
+      "group": "stat"
+    },
+    {
+      "id": "example-exalted",
+      "text": {
+        "zh-CN": "合成示例",
+        "zh-TW": "合成範例"
+      },
+      "provenance": "default_recommendation",
+      "confidence": null,
+      "evidenceIds": [],
+      "income": true,
+      "amount": 2,
+      "currency": "exalted",
+      "label": {
+        "zh-CN": "示例掉落",
+        "zh-TW": "範例掉落"
+      },
+      "group": "stat"
+    },
+    {
+      "id": "filter",
+      "text": {
+        "zh-CN": "物品稀有度",
+        "zh-TW": "物品稀有度"
+      },
+      "provenance": "default_recommendation",
+      "confidence": null,
+      "evidenceIds": [],
+      "label": {
+        "zh-CN": "优先",
+        "zh-TW": "優先"
+      },
+      "group": "filter"
+    },
+    {
+      "id": "claim",
+      "text": {
+        "zh-CN": "每小时",
+        "zh-TW": "每小時"
+      },
+      "provenance": "default_recommendation",
+      "confidence": null,
+      "evidenceIds": [],
+      "label": {
+        "zh-CN": "收益",
+        "zh-TW": "收益"
+      },
+      "group": "claim",
+      "income": true,
+      "amount": 10,
+      "currency": "divine"
+    },
+    {
+      "id": "loot",
+      "text": {
+        "zh-CN": "稀有装备",
+        "zh-TW": "稀有裝備"
+      },
+      "provenance": "default_recommendation",
+      "confidence": null,
+      "evidenceIds": [],
+      "label": {
+        "zh-CN": "底材",
+        "zh-TW": "底材"
+      },
+      "group": "loot",
+      "income": true
+    },
+    {
+      "id": "jackpot",
+      "text": {
+        "zh-CN": "猎首",
+        "zh-TW": "獵首"
+      },
+      "provenance": "default_recommendation",
+      "confidence": null,
+      "evidenceIds": [],
+      "label": {
+        "zh-CN": "传奇",
+        "zh-TW": "傳奇"
+      },
+      "group": "jackpot",
+      "income": true
+    }
+  ],
+  "modules": {
+    "master": {
+      "status": "not_applicable",
+      "optionIds": [],
+      "selectedIds": [],
+      "factIds": []
+    },
+    "trees": [
+      {
+        "id": "main",
+        "kind": "atlas",
+        "mechanicId": null,
+        "status": "provided",
+        "treeId": "main",
+        "version": "atlas-1",
+        "selections": [
+          {
+            "nodeId": "10745",
+            "rank": 1,
+            "factId": "f2"
+          },
+          {
+            "nodeId": "53033",
+            "rank": 1,
+            "factId": "f2"
+          },
+          {
+            "nodeId": "46509",
+            "rank": 1,
+            "factId": "f2"
+          },
+          {
+            "nodeId": "47296",
+            "rank": 1,
+            "factId": "f2"
+          },
+          {
+            "nodeId": "9447",
+            "rank": 1,
+            "factId": "f2"
+          },
+          {
+            "nodeId": "53605",
+            "rank": 1,
+            "factId": "f2"
+          },
+          {
+            "nodeId": "62781",
+            "rank": 1,
+            "factId": "f2"
+          },
+          {
+            "nodeId": "63810",
+            "rank": 1,
+            "factId": "f2"
+          }
+        ],
+        "factIds": [
+          "f2"
+        ]
+      },
+      {
+        "id": "purple",
+        "kind": "mechanic",
+        "mechanicId": "purple",
+        "status": "provided",
+        "treeId": "purple",
+        "version": "atlas-1",
+        "selections": [
+          {
+            "nodeId": "1686",
+            "rank": 1,
+            "factId": "f2"
+          },
+          {
+            "nodeId": "48183",
+            "rank": 1,
+            "factId": "f2"
+          },
+          {
+            "nodeId": "13553",
+            "rank": 1,
+            "factId": "f2"
+          }
+        ],
+        "factIds": [
+          "f2"
+        ]
+      },
+      {
+        "id": "doryani",
+        "kind": "rune",
+        "mechanicId": "doryani",
+        "status": "provided",
+        "treeId": "doryani",
+        "version": "atlas-1",
+        "selections": [
+          {
+            "nodeId": "DoryaniKeystone1",
+            "rank": 1,
+            "factId": "f2"
+          },
+          {
+            "nodeId": "DoryaniKeystone4",
+            "rank": 1,
+            "factId": "f2"
+          }
+        ],
+        "factIds": [
+          "f2"
+        ]
+      },
+      {
+        "id": "hilda",
+        "kind": "rune",
+        "mechanicId": "hilda",
+        "status": "provided",
+        "treeId": "hilda",
+        "version": "atlas-1",
+        "selections": [
+          {
+            "nodeId": "HildaKeystone1",
+            "rank": 1,
+            "factId": "f2"
+          },
+          {
+            "nodeId": "HildaKeystone7",
+            "rank": 1,
+            "factId": "f2"
+          }
+        ],
+        "factIds": [
+          "f2"
+        ]
+      }
+    ],
+    "tablets": {
+      "status": "provided",
+      "factIds": []
+    },
+    "maps": {
+      "status": "provided",
+      "factIds": [
+        "map",
+        "filter"
+      ]
+    },
+    "boss": {
+      "status": "not_applicable",
+      "factIds": []
+    },
+    "build": {
+      "status": "not_provided",
+      "factIds": []
+    },
+    "highlights": [
+      "f4",
+      "example-divine",
+      "example-chaos",
+      "example-exalted",
+      "claim",
+      "loot",
+      "jackpot"
+    ],
+    "cautions": [
+      "f5"
+    ]
+  },
+  "economy": {
+    "basis": "not_provided",
+    "coverage": "none",
+    "costsComplete": false,
+    "durationHours": null,
+    "runCount": null,
+    "timingScope": {
+      "zh-CN": "未提供",
+      "zh-TW": "未提供"
+    },
+    "authorClaim": null,
+    "items": [],
+    "costs": []
+  },
+  "review": {
+    "mode": "auto",
+    "humanStatus": "not_reviewed",
+    "reviewer": null,
+    "reviewedAt": null,
+    "dataHash": null
+  },
+  "internal": {},
+  "demoRealms": {
+    "zh-CN": "CN",
+    "zh-TW": "TW"
+  },
+  "patchLabel": "1.0.0a",
+  "leagueLabel": {
+    "zh-CN": "合成赛季",
+    "zh-TW": "合成賽季"
+  },
+  "guide": {
+    "summary": {
+      "zh-CN": "用召唤法阵增加首领战机会，优先筛选能稳定通关的地图。",
+      "zh-TW": "用召喚法陣增加頭目戰機會，優先篩選能穩定通關的地圖。"
+    },
+    "chips": [
+      {
+        "zh-CN": "单人 · 低投入",
+        "zh-TW": "單人 · 低投入"
+      },
+      {
+        "zh-CN": "中等难度",
+        "zh-TW": "中等難度"
+      }
+    ],
+    "tablets": [
+      {
+        "name": {
+          "zh-CN": "霸主石板",
+          "zh-TW": "總督碑牌"
+        },
+        "quantity": 1,
+        "usage": "suggested",
+        "rarity": {
+          "zh-CN": "稀有",
+          "zh-TW": "稀有"
+        },
+        "required": {
+          "zh-CN": "额外 1 个召唤法阵",
+          "zh-TW": "額外 1 個召喚法陣"
+        },
+        "recommended": {
+          "zh-CN": "物品稀有度",
+          "zh-TW": "物品稀有度"
+        },
+        "optional": {
+          "zh-CN": "经验加成",
+          "zh-TW": "經驗加成"
+        },
+        "alternative": {
+          "zh-CN": "裂隙石板",
+          "zh-TW": "裂痕碑牌"
+        },
+        "avoid": {
+          "zh-CN": "超出构筑承受范围的词缀",
+          "zh-TW": "超出構築承受範圍的詞綴"
+        },
+        "unused": {
+          "zh-CN": "额外保险箱",
+          "zh-TW": "額外保險箱"
+        }
+      }
+    ],
+    "disclosure": {
+      "zh-CN": "合成数据，仅供展示。",
+      "zh-TW": "合成資料，僅供展示。"
+    }
+  }
+}

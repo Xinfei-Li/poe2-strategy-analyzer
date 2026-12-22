@@ -25,12 +25,14 @@ include-package-data = false
 
 [tool.setuptools.package-data]
 "analyzer.assets" = [
-    "specs/strategy.schema.json", "specs/strategy-1.0.0.schema.json", "specs/demo-registry.json",
+    "specs/strategy.schema.json", "specs/strategy-1.0.0.schema.json", "registry/index.json",
+    "registry/0.x/demo.json", "registry/1.0/atlas.json", "fixtures/atlas.json",
     "fixtures/mapping.json", "fixtures/bossing.json", "fixtures/missing-information.json",
     "fixtures/economy-complete.json", "fixtures/economy-missing-cost.json",
     "fixtures/invalid/duplicate-master.json", "fixtures/invalid/excess-master.json",
     "fixtures/invalid/missing-translation.json",
-    "templates/standard-full.html", "templates/compact-strategy.html", "templates/atlas-large.html",
+    "templates/poe2-full-guide-template-v2.html",
+    "templates/standard-full.html", "templates/atlas.html",
     "templates/base.html", "templates/components.html", "templates/economy.html", "templates/style.css",
     "templates/shared/watermark.html", "templates/shared/watermark.css",
     "locales/en.json", "locales/zh-CN.json", "locales/zh-TW.json",
