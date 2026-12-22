@@ -43,6 +43,8 @@ Set-Location $work
 
 ## v2 模板与数据来源
 
+视频作者填入 `attribution.author`。图头将简繁 `sourceLabel` 或哔哩哔哩视频链接中的 BV 号显示为 `作者名 · BV1234567890`，不显示完整链接和查询参数。视频缺少作者名或仅填平台名（如 Bilibili）时，`validate` 会警告，仍可出图。作者未知时可用 `attribution.sourceLabel` 提供简繁来源文字。
+
 [原始 v2 HTML](templates/poe2-full-guide-template-v2.html) 保留设计样稿和占位内容。离线渲染使用从样稿拆出的 base.html、style.css 和分节模板，按输入生成摘要、石板卡片、引路石双栏和收益统计。字段见 [JSON 与输出](docs/wiki/JSON-and-outputs.md)。
 
 感谢 [PoE2DB](https://poe2db.tw/tw/atlas-skill-tree/) 提供 1.0 地图天赋的坐标、连线和简繁名称。公开规则包 [atlas.json](registry/1.0/atlas.json) 的 sources 列出数据地址。游戏内容权利归其权利人，项目与 GGG 无隶属关系。

@@ -19,6 +19,33 @@ class AtlasTests(unittest.TestCase):
         return render_html(public_strategy(validate(self.data)), "standard-full",
                            locale, get_locales()[locale])
 
+    def test_video_credit(self):
+        attribution = self.data["attribution"]
+        attribution.update(author="测试作者", sourceUrl="https://www.bilibili.com/video/BV1234567890?private=1")
+        for label in (None, {"zh-CN": "视频 BV1234567890", "zh-TW": "影片 BV1234567890"}):
+            if label:
+                attribution.update(sourceLabel=label, sourceUrl=None)
+            for locale in ("zh-CN", "zh-TW"):
+                html = self.html(locale)
+                self.assertIn(">测试作者 · BV1234567890</span>", html)
+                self.assertNotIn("private=1", html)
+
+    def test_video_missing_author(self):
+        attribution = self.data["attribution"]
+        attribution.update(sourceUrl="https://www.bilibili.com/video/BV1234567890")
+        attribution.pop("author")
+        for value in (None, "", "  ", "Bilibili"):
+            if value is not None:
+                attribution["author"] = value
+            errors = StringIO()
+            with patch("analyzer.offline.read_json", return_value=self.data), redirect_stderr(errors):
+                self.assertEqual(main(["validate", "example.json"]), 0)
+            self.assertIn("WARNING: 视频来源缺少作者名", errors.getvalue())
+            self.assertIn(">BV1234567890</span>", self.html())
+        attribution.update(sourceUrl=None, author="")
+        with self.assertRaises(ContractError):
+            validate(self.data)
+
     def test_partial_observations(self):
         self.data.pop("demoRealms")
         self.data.update(demo=False, projectTranslationLocales=["zh-CN"])

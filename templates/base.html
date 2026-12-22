@@ -13,7 +13,8 @@
 <div class="chips">
   <span class="chip">{{ t('patch') }} {{ data.patchLabel or data.game.patch[locale] }} · {{ (data.leagueLabel or data.game.league)[locale] }}</span>
   {% for chip in data.guide.chips|default([]) %}<span class="chip">{{ chip[locale] }}</span>{% endfor %}
-  <span class="chip">{{ data.sourceLabel[locale] if data.sourceLabel else data.author }}</span>
+  {% set source = data.sourceLabel[locale] if data.sourceLabel else '' %}
+  {% if source or data.author %}<span class="chip">{{ data.author }}{% if data.author and source %} · {% endif %}{{ source }}</span>{% endif %}
 </div>
 {% if data.demo %}<div class="demo">{{ t('data_demo') }}</div>{% endif %}
 {% if data.guide.summary is defined %}<p class="lede">{{ data.guide.summary[locale] }}</p>{% endif %}

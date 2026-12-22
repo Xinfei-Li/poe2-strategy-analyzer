@@ -184,9 +184,36 @@ def check_schema(validator, data):
         raise ContractError(f"schema_validation_failed ({path}, {error.validator})")
 
 
+def source_author(attribution):
+    author = (attribution.get("author") or "").strip()
+    if author.casefold() in {"bilibili", "哔哩哔哩", "youtube"} and video_source(attribution)[0]:
+        return ""
+    return author
+
+
+def video_source(attribution):
+    """Return video status and only the public BV identifier, never URL parameters."""
+    url = urlsplit(attribution["sourceUrl"] or "")
+    host = (url.hostname or "").lower()
+    labels = " ".join(attribution.get("sourceLabel", {}).values())
+    match = re.search(r"\bBV[A-Za-z0-9]{10}\b", labels)
+    if not match and (host == "bilibili.com" or host.endswith(".bilibili.com")):
+        match = re.match(r"/video/(BV[A-Za-z0-9]{10})(?:/|$)", url.path)
+        if match:
+            return True, match[1]
+    if match:
+        return True, match[0]
+    platforms = ("bilibili.com", "b23.tv", "youtube.com", "youtu.be")
+    video = any(host == site or host.endswith("." + site) for site in platforms)
+    return video or bool(re.search(r"视频|視頻|影片|\bvideo\b", labels, re.I) or "/video/" in url.path), None
+
+
 def validate(raw):
     data = migrate(raw)
     check_schema(VALIDATOR, data)
+    attribution = data["attribution"]
+    if not source_author(attribution):
+        require(video_source(attribution)[0], "attribution.author: missing_author")
     validate_localized(data)
     registry = registry_for(data)
     modules = data["modules"]

@@ -1,4 +1,4 @@
-from .contract import LANGUAGES, registry_for, SETUPS, require
+from .contract import LANGUAGES, registry_for, SETUPS, require, source_author, video_source
 from .economy import estimate
 
 
@@ -52,6 +52,11 @@ def atlas_diagram(graph, selections, tree):
 
 def public_strategy(data):
     """Build the rendering DTO. Source URLs and evidence are intentionally absent."""
+    attribution = data["attribution"]
+    _, bv = video_source(attribution)
+    label = attribution.get("sourceLabel")
+    if bv:
+        label = {lang: bv for lang in LANGUAGES}
     registry = registry_for(data)
     facts = {fact["id"]: {k: fact[k] for k in ("text", "provenance", "label", "amount", "currency", "income", "group")
                           if k in fact}
@@ -148,8 +153,8 @@ def public_strategy(data):
     return {
         "guide": data.get("guide", {}),
         "schemaVersion": data["schemaVersion"], "demo": data["demo"], "title": data["title"],
-        "sourceLabel": data["attribution"].get("sourceLabel"),
-        "author": data["attribution"]["author"], "sourcePublishedAt": data["sourcePublishedAt"],
+        "sourceLabel": label,
+        "author": source_author(attribution), "sourcePublishedAt": data["sourcePublishedAt"],
         "generatedAt": data["generatedAt"], "strategyType": data["strategyType"],
         "registryVersion": data["game"]["registryVersion"], "game": registry["display"],
         "reviewStatus": data["review"]["humanStatus"],
