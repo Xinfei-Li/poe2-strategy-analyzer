@@ -224,7 +224,7 @@ def public_json_text(data):
 
 
 def write_json(path, data):
-    path.write_text(public_json_text(data) + "\n", encoding="utf-8")
+    path.write_text(public_json_text(data) + "\n", encoding="utf-8", newline="\n")
 
 
 def png_size(path):

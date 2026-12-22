@@ -92,6 +92,7 @@ class OfflineReleaseTests(unittest.TestCase):
             manifest = json.loads((destination / "manifest.json").read_text(encoding="utf-8"))
             self.assertEqual(manifest["networkRequests"], 0)
             self.assertEqual(manifest["analysisCalls"], 0)
+            self.assertNotIn(b"\r", (destination / "strategy.public.json").read_bytes())
             self.assertIn("productCommit", manifest)
             self.assertEqual(manifest["iconSha256"], {})
             for row in manifest["outputs"]:
