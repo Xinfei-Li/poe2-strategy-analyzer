@@ -25,7 +25,7 @@ TEMPLATES = {
 MAX_HEIGHT = 24_000
 MAX_PIXELS = 34_560_000
 PUBLIC_VERSION = "1.0.0"
-RENDERER_VERSION = "1.2.4"
+RENDERER_VERSION = "1.2.5"
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 
 ENV = Environment(loader=FileSystemLoader(ROOT / "templates"),
@@ -145,6 +145,13 @@ def product_commit():
     return None
 
 
+@lru_cache(maxsize=2)
+def guide_font(locale):
+    region = "TC" if locale == "zh-TW" else "SC"
+    path = ROOT / "templates" / "fonts" / f"NotoSans{region}-Regular.otf"
+    return b64encode(path.read_bytes()).decode("ascii")
+
+
 def render_html(data, template_name, locale, messages):
     def t(key, **values):
         if key not in messages:
@@ -184,6 +191,7 @@ def render_html(data, template_name, locale, messages):
     return ENV.get_template(f"{template_name}.html").render(
         data=data, template_name=template_name, template_label=TEMPLATES[template_name][1],
         has_value=has_value, visible_rows=visible_rows, grouped_filters=grouped_filters,
+        guide_font=guide_font(locale),
         icons=data.get("_icons", {}), locale=locale, t=t, date=date, number=format_number,
     )
 
@@ -284,6 +292,7 @@ def draw(page, stage, data, template, locale, messages, width):
     html = render_html(data, template, locale, messages)
     page.set_viewport_size({"width": width, "height": 720})
     page.set_content(html, wait_until="load")
+    page.evaluate("Promise.all([...document.fonts].map(font => font.load()))")
     page.evaluate("document.fonts.ready")
     require(page.evaluate("Array.from(document.images).every(img => img.naturalWidth > 0)"),
             "invalid_currency_icon")

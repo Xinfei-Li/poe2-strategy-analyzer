@@ -35,12 +35,22 @@ class AtlasTests(unittest.TestCase):
                 self.assertEqual(page.locator("h3 .emblem, .tablet-title .emblem").count(), 0)
                 self.assertTrue(page.locator(".node-mark").evaluate_all("""marks => marks.length > 0 &&
                     marks.every(mark => {
-                        const style = getComputedStyle(mark, mark.textContent ? null : '::before');
+                        const digit = mark.querySelector('text');
                         const box = mark.getBoundingClientRect(), title = mark.nextElementSibling.getBoundingClientRect();
-                        return style.borderRadius === '50%' &&
+                        return mark.matches('svg.atlas-dot.lit') && mark.querySelector('circle') &&
+                            (!digit || (digit.getAttribute('text-anchor') === 'middle' &&
+                                        digit.getAttribute('dominant-baseline') === 'central')) &&
+                            mark.nextElementSibling.matches('.node-name.key') &&
+                            getComputedStyle(mark.nextElementSibling).color !==
+                                getComputedStyle(mark.querySelector('circle')).stroke &&
                             Math.abs(box.y + box.height / 2 - title.y - title.height / 2) < 1;
                     })"""))
                 root = session.send("DOM.getDocument")["root"]["nodeId"]
+                expected = "NotoSansSC-Regular" if locale == "zh-CN" else "NotoSansTC-Regular"
+                for selector in (".node-name", ".line .key", ".line .val"):
+                    node = session.send("DOM.querySelector", {"nodeId": root, "selector": selector})["nodeId"]
+                    fonts = session.send("CSS.getPlatformFontsForNode", {"nodeId": node})["fonts"]
+                    self.assertIn(expected, [font["postScriptName"] for font in fonts if font["isCustomFont"]])
                 nodes = session.send("DOM.querySelectorAll", {"nodeId": root, "selector": "h1,h2"})["nodeIds"]
                 self.assertTrue(nodes)
                 for node in nodes:
@@ -194,7 +204,7 @@ class AtlasTests(unittest.TestCase):
         point = next(n for n in tree["diagram"]["points"] if n["id"] == "10745")
         self.assertTrue(point["selected"])
         self.assertNotIn("number", point)
-        self.assertIn('<b class="node-mark"></b><span class="node-name">敕令余波</span>', self.html())
+        self.assertIn('<span class="node-name key">敕令余波</span>', self.html())
 
     def test_grid_observation(self):
         panel = self.trees[-1]

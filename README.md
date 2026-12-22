@@ -17,7 +17,7 @@ py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m pip check
 ```
 
-如另有同版本 wheel，可用 `python -m pip install <wheel路径>` 代替源码安装；仍需安装 Chromium。依赖版本固定在 [requirements.txt](requirements.txt)。字体使用操作系统已有的 Microsoft YaHei 或 Noto Sans CJK；包内不附字体。
+如另有同版本 wheel，可用 `python -m pip install <wheel路径>` 代替源码安装；仍需安装 Chromium。依赖版本固定在 [requirements.txt](requirements.txt)。标签、对应正文和节点说明使用包内的 Noto Sans SC / TC 常规体。标题、数字和生僻字仍可能使用系统字体，跨机器复现请保持字体环境一致。
 
 ## 运行
 

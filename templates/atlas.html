@@ -2,7 +2,19 @@
   {{ node.label[locale] or '#' ~ node.id ~ ' · ' ~ t('pending_node') }}
 {%- endmacro %}
 
+{% macro marker(point, radius) -%}
+  {% if point.start is defined %}
+    <circle r="64"/><path d="M0 -43 L34 0 0 43 -34 0Z"/>
+  {% elif point.number is defined %}
+    <circle r="{{ radius }}"/>
+    <text text-anchor="middle" dominant-baseline="central">{{ point.number }}</text>
+  {% else %}
+    <circle r="40"/>
+  {% endif %}
+{%- endmacro %}
+
 {% macro chart(diagram, tree_kind) %}
+  {% set radius = 85 if tree_kind == 'atlas' else 75 %}
   {% set points = diagram.points | index_by_id %}
   <div class="atlas-chart">
     <svg class="atlas-map" viewBox="{{ diagram.viewBox }}" role="img" aria-label="{{ t('passives') }}">
@@ -12,20 +24,15 @@
       {% endfor %}
       {% for point in diagram.points %}
         <g class="atlas-dot{{ ' lit' if point.important | default(false) else '' }}" transform="translate({{ point.x }} {{ point.y }})">
-          {% if point.start is defined %}
-            <circle r="64"/><path d="M0 -43 L34 0 0 43 -34 0Z"/>
-          {% elif point.number is defined %}
-            <circle r="{{ 85 if tree_kind == 'atlas' else 75 }}"/>
-            <text text-anchor="middle" dy=".34em">{{ point.number }}</text>
-          {% else %}
-            <circle r="40"/>
-          {% endif %}
+          {{ marker(point, radius) }}
         </g>
       {% endfor %}
     </svg>
     <div><ol class="node-key">
       {% for point in diagram.legend if point.important %}
-        <li class="{{ 'lit' if point.important else 'dim' }}"><b class="node-mark">{{ point.number | default("") }}</b><span class="node-name">{{ label(point) }}</span>
+        <li>
+          <svg class="node-mark atlas-dot lit" viewBox="-92 -92 184 184">{{ marker(point, radius) }}</svg>
+          <span class="node-name key">{{ label(point) }}</span>
           {% if point.note is defined %}<small>{{ point.note.text[locale] | ranges }} {{ tags([point.note.provenance]) }}</small>{% endif %}
         </li>
       {% endfor %}
