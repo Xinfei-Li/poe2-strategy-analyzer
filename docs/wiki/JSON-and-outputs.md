@@ -22,7 +22,9 @@ modules.trees 数组的一项如下。f2 必须在 facts 中存在。
 
 ## 局部记录
 
-当服别未经确认时可将 1.0 包的 realm 设为 unconfirmed。只标记部分语言为项目译文时，在顶层指定 projectTranslationLocales 数组，例如 ["zh-CN"]。署名无法确定时，可用 attribution.sourceLabel 的简繁对象显示公开来源，避免误认作者。
+当服别未经确认时可将 1.0 包的 realm 设为 unconfirmed。只标记部分语言为项目译文时，在顶层指定 projectTranslationLocales 数组，例如 ["zh-CN"]。
+
+视频作者填入 `attribution.author`。图头将简繁 `sourceLabel` 或哔哩哔哩视频链接中的 BV 号显示为 `作者名 · BV1234567890`，不显示完整链接和查询参数。视频缺少作者名或仅填平台名（如 Bilibili）时，`validate` 会警告，仍可出图。作者未知时可用 `attribution.sourceLabel` 提供简繁来源文字。
 
 - 主树仅能核对零散选项时，设置 partial=true，selections 只填实际观察到的选项，factIds 列出相关事实。图中不推断路径或总点数，暗色不代表一定未点。仅讲解的节点写入事实，注明是否点亮待核实，不放入 selections。
 - 符文名与亮格分别可辨、对应关系未核实时，使用 observedSlots 数组，按从左至右、从上至下从 1 编号。亮格数须与 selections 数一致。用 factIds 分别说明选项来源。两种局部记录均使用 provided 状态，保留节点 ID 和预算校验。

@@ -52,8 +52,7 @@
       "additionalProperties": false,
       "properties": {
         "author": {
-          "type": "string",
-          "minLength": 1
+          "type": ["string", "null"]
         },
         "sourceUrl": {
           "type": [
@@ -67,7 +66,6 @@
         }
       },
       "required": [
-        "author",
         "sourceUrl"
       ]
     },

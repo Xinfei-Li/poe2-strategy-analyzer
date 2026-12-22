@@ -7,7 +7,7 @@ import sys
 
 from playwright.sync_api import Error as BrowserError
 
-from .contract import ContractError, LANGUAGES, ROOT, migrate, read_json, validate
+from .contract import ContractError, LANGUAGES, ROOT, migrate, read_json, validate, source_author
 from .public import public_strategy, select_languages
 from .render import PUBLIC_VERSION, TEMPLATES, export, public_json_text
 from .review import pending, publication_status, strategy_json
@@ -69,6 +69,9 @@ def main(argv=None):
                 return 0
         data = validate(raw)
         if args.command == "validate":
+            attribution = data["attribution"]
+            if not source_author(attribution):
+                print("WARNING: 视频来源缺少作者名，请填写 attribution.author（仍可出图）", file=sys.stderr)
             print("OK: strategy validated against the bundled registry")
         elif args.command == "migrate":
             write_new(args.out, strategy_json(data))
