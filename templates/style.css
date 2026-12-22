@@ -150,7 +150,7 @@ body .tag{border-color:var(--dim)}
 body .chip,body .chip span,body .lede,body .val,body .tree-note,body .node-key small,body .signature strong,body .tree-head strong,body .price {color:var(--copy)}
 body .val.claim{font-size:27px;color:var(--copy)}
 body .key.essential,body .money,body .price .money,body .node-key li.lit,body .node-key li.lit b,body .rune-board .lit,body .val.claim b {color:var(--gold)}
-body .key.essential{font-weight:700}
+body .key.essential{font-weight:400;font-size:22px}
 body .alert,body .rune-board .lit{border-color:var(--gold)}
 body .rune-board .dim{font-size:23px}
 body .watermark .watermark-author{font-size:24px}
