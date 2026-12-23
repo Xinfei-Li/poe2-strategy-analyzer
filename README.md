@@ -54,7 +54,7 @@ Set-Location $work
 
 感谢 [PoE2DB](https://poe2db.tw/tw/atlas-skill-tree/) 提供 1.0 地图天赋的坐标、连线和简繁名称。公开规则包 [atlas.json](registry/1.0/atlas.json) 的 sources 列出数据地址。游戏内容权利归其权利人，项目与 GGG 无隶属关系。
 
-[简体示例](docs/examples/standard-full.zh-CN.png) · [繁體範例](docs/examples/standard-full.zh-TW.png) 使用 `python -m analyzer render fixtures/atlas.json --out example-output` 生成。合成示例覆盖作者更新、天赋、配置、攻坚和收益。每小时收益居中，假设与依据放在右下方。示例采用默认配置，以文字显示通货。渲染器改动后，请将新生成的两张图、公开 JSON 和清单同步到 `docs/examples/`，并运行 `python -m unittest discover -s tests -v` 检查。交付时请将两张图与同批生成的 `manifest.json`、`strategy.public.json` 一起保存。
+[简体示例](docs/examples/standard-full.zh-CN.png) · [繁體範例](docs/examples/standard-full.zh-TW.png) 使用 `python -m analyzer render fixtures/atlas.json --out example-output` 生成。合成示例覆盖作者更新、天赋、配置、攻坚和收益。每小时收益居中，假设与依据放在右下方。示例采用默认配置，以文字显示通货。合成示例的中文标题和正文统一使用内置字体，避免因 Windows 语言包不同而改变排版。渲染器改动后，请将新生成的两张图、公开 JSON 和清单同步到 `docs/examples/`，并运行 `python -m unittest discover -s tests -v` 检查。交付时请将两张图与同批生成的 `manifest.json`、`strategy.public.json` 一起保存。
 
 章节统一用粗体标题、序号和实心暗金图标。区块标题不配图标，石板保留两位纯数字。亮金用于必选项、重点节点、关键数字与警示。石板示范省略剩余使用次数，天赋缺项说明单独成框。页尾固定写「AI 整理 · 人工审核」或「AI 整理 · 人工審核」，日期沿用生成日期。修改内容无需重新审核即可保留署名。实际审核状态见 `manifest.json` 的 `reviewStatus`。详见[审核记录](docs/wiki/JSON-and-outputs.md#人工审核)。
 

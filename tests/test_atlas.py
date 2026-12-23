@@ -225,6 +225,9 @@ class AtlasTests(unittest.TestCase):
                     node = session.send("DOM.querySelector", {"nodeId": root, "selector": selector})["nodeId"]
                     fonts = session.send("CSS.getPlatformFontsForNode", {"nodeId": node})["fonts"]
                     self.assertIn(expected, [font["postScriptName"] for font in fonts if font["isCustomFont"]])
+                for selector in ("h1", ".rune-board .lit", ".rate-notes"):
+                    self.assertIn("Guide Sans", page.locator(selector).first.evaluate(
+                        "el => getComputedStyle(el).fontFamily"))
                 nodes = session.send("DOM.querySelectorAll", {"nodeId": root, "selector": "h1,h2"})["nodeIds"]
                 self.assertTrue(nodes)
                 for node in nodes:

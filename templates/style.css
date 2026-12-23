@@ -191,3 +191,8 @@ body .signature .tiny,body .watermark .watermark-project{font-size:24px;color:#e
 .rate-notes,.hourly small{font-size:22px;color:#c8bca7;line-height:1.52;text-align:right}
 .hourly small{display:block}
 .rate-notes{margin-top:14px;border-top:1px solid #564734;padding-top:10px}
+
+/* Keep downloadable examples reproducible without regional Windows font packs. */
+body:has(.hero .demo) {--heading:"Guide Sans",sans-serif;font-family:"Guide Sans",sans-serif}
+body:has(.hero .demo) .watermark-author {font-family:"Guide Sans",sans-serif}
+.allocation.rune .line {column-gap:24px}
