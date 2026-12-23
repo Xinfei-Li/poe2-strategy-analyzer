@@ -1,3 +1,5 @@
+from decimal import Decimal, ROUND_CEILING, ROUND_FLOOR
+
 from .contract import LANGUAGES, registry_for, SETUPS, require, source_author, video_source
 from .economy import estimate
 
@@ -149,6 +151,31 @@ def public_strategy(data):
     guide_ids = [ref for ref in dict.fromkeys(boss_ids + modules["highlights"]) if ref not in placed]
     income = [key for key in guide_ids if facts[key].get("income")]
     guide_ids = [key for key in guide_ids if key not in income]
+    hourly = data.get("guide", {}).get("hourly")
+    rate = None
+    if hourly:
+        if "factId" in hourly:
+            ref = hourly["factId"]
+            require(ref in income and "amount" in facts[ref]
+                    and facts[ref]["provenance"] in ("source_confirmed", "author_supplement"),
+                    "invalid_hourly_source")
+            rate = facts[ref]
+            income.remove(ref)
+        else:
+            scenario = hourly["scenario"]
+            require(scenario["priceMin"] <= scenario["priceMax"], "invalid_hourly_range")
+            units = Decimal(str(scenario["unitsPerMap"])) * 60
+            minutes = Decimal(str(scenario["minutes"]))
+
+            def endpoint(key, rounding):
+                value = units * Decimal(str(scenario[key])) / minutes
+                return float(value.quantize(Decimal("0.1"), rounding=rounding))
+
+            low = endpoint("priceMin", ROUND_FLOOR)
+            high = endpoint("priceMax", ROUND_CEILING)
+            rate = {"amount": low, "currency": scenario["currency"]}
+            if high != low:
+                rate["amountMax"] = high
     setups = {
         key: {"status": modules[key]["status"], "facts": [facts[ref] for ref in modules[key]["factIds"]]}
         for key in SETUPS
@@ -176,6 +203,7 @@ def public_strategy(data):
         "vertical": vertical, "projectTranslation": data.get("projectTranslation", False),
         "trees": trees, "setups": setups,
         "patchLabel": data.get("patchLabel"), "leagueLabel": data.get("leagueLabel"),
+        **({"rate": rate} if rate else {}),
         "income": [facts[key] for key in income],
         "highlights": [facts[key] for key in guide_ids],
         "cautions": [facts[ref] for ref in modules["cautions"]],

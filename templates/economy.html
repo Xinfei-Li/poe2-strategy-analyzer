@@ -3,6 +3,16 @@
 {% set income = visible_rows(data.income) %}
 <section class="card economy">
   <header class="section-head"><h2>{{ badge('loot') }}{{ t('economy') }}</h2></header>
+  {% if data.rate is defined %}
+    {% set h = data.guide.hourly %}
+    {% set r = data.rate %}
+    <div class="hourly">
+      {% if h.scenario is defined %}<b>{{ t('hourly_ai') }}</b>{% elif not h.floor | default(false) %}<b>{{ t('hourly_author') }}</b>{% endif %}
+      <div>{{ t('hourly_income') }}{% if h.floor | default(false) %} · {{ t('hourly_floor') }}{% endif %}{% if h.scenario is defined %} · {{ t('hourly_assumption', minutes=number(h.scenario.minutes)) }}{% endif %}</div>
+      <div class="amount">{% if h.floor | default(false) %}≥{% endif %}{{ money(r.amount, r.currency, r.amountMax | default(none), show_fallback=false) }}<span>{{ t(r.currency) }} / {{ t('hour_unit') }}　{{ h.scope[locale] }}</span></div>
+      <small>{{ h.note[locale] | ranges }}</small>
+    </div>
+  {% endif %}
   {% set grouped = income | selectattr('group','defined') | selectattr('group','in',['claim','stat','loot','jackpot']) | list %}
   {% set other = income | reject('in',grouped) | list %}
   {% for item in grouped | selectattr('group','equalto','claim') %}
