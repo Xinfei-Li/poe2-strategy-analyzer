@@ -21,6 +21,17 @@ class AtlasTests(unittest.TestCase):
         return render_html(public_strategy(validate(self.data)), "standard-full",
                            locale, get_locales()[locale])
 
+    def test_missing_atlas_omits_empty_chart_legend(self):
+        self.trees[0].update(status="not_provided", selections=[], factIds=[],
+                             treeId=None, version=None)
+        self.trees[:] = self.trees[:1]
+        for locale in ("zh-CN", "zh-TW"):
+            messages = get_locales()[locale]
+            html = self.html(locale)
+            self.assertNotIn(messages["importance"], html)
+            self.assertNotIn('<h3 class="subheading">' + messages["atlas"] + '</h3>', html)
+            self.assertIn(messages["missing_atlas"], html)
+
     def test_chapter_hierarchy_and_rendered_fonts(self):
         self.trees[0]["partial"] = True
         with sync_playwright() as pw:
@@ -226,12 +237,50 @@ class AtlasTests(unittest.TestCase):
         self.assertNotIn("number", point)
         self.assertIn('<span class="node-name">敕令余波</span>', self.html())
 
+    def test_unverified_league_is_omitted_by_locale(self):
+        self.data["patchLabel"] = "1.0.0c"
+        self.data.pop("leagueLabel", None)
+        for locale in ("zh-CN", "zh-TW"):
+            self.assertIn('版本 1.0.0c</span>', self.html(locale))
+        self.data["leagueLabel"] = {"zh-CN": "示例赛季"}
+        self.assertIn('版本 1.0.0c · 示例赛季</span>', self.html())
+        self.assertIn('版本 1.0.0c</span>', self.html("zh-TW"))
+
+    def test_master_missing_translation_keeps_node_id(self):
+        registry = deepcopy(registry_for(self.data))
+        nodes = registry["trees"]["hilda"]["nodes"]
+        with patch("analyzer.public.registry_for", return_value=registry):
+            for node, css in zip(nodes[:2], ("lit", "dim")):
+                del node["label"]["zh-TW"]
+                self.assertIn(f'<span class="{css}">#{node["id"]} · 待核實</span>',
+                              self.html("zh-TW"))
+                self.assertIn(f'<span class="{css}">{node["label"]["zh-CN"]}</span>',
+                              self.html("zh-CN"))
+
     def test_grid_observation(self):
         panel = self.trees[-1]
         panel["observedSlots"] = [2, 8]
-        self.assertIn('<span class="lit">8</span>', self.html())
+        for locale in ("zh-CN", "zh-TW"):
+            html = self.html(locale)
+            for pos in panel["observedSlots"]:
+                self.assertIn(f'<span class="lit">第 {pos} 格</span>', html)
+            self.assertEqual(html.count('<span class="dim"></span>'), 10)
         panel["slotNodeIds"] = [x["nodeId"] for x in reversed(panel["selections"])]
-        self.assertNotIn('<span class="lit">8</span>', self.html())
+        self.assertNotIn('<span class="lit">第 ', self.html())
+        self.assertNotIn('<span class="lit"></span>', self.html())
+        panel["inactiveSlots"] = {"1": "HildaKeystone2"}
+        for locale in ("zh-CN", "zh-TW"):
+            slots = public_strategy(validate(self.data))["trees"][-1]["diagram"]["slots"]
+            name = slots[0]["label"][locale]
+            self.assertIn(f'<span class="dim">{name}</span>', self.html(locale))
+            self.assertEqual(self.html(locale).count('<span class="dim"></span>'), 9)
+        for invalid in ({"2": "HildaKeystone2"}, {"13": "HildaKeystone2"},
+                        {"1": "HildaKeystone1"}, {"1": "invalid"},
+                        {"1": "HildaKeystone2", "3": "HildaKeystone2"}):
+            panel["inactiveSlots"] = invalid
+            with self.assertRaises(ContractError):
+                validate(self.data)
+        del panel["inactiveSlots"]
         panel["slotNodeIds"] = ["invalid"]
         with self.assertRaises(ContractError):
             validate(self.data)
@@ -432,8 +481,8 @@ class AtlasTests(unittest.TestCase):
         self.assertEqual(tree["status"], "not_provided")
         for locale in ("zh-CN", "zh-TW"):
             html = self.html(locale)
-            self.assertIn(tree["mechanic"][locale], html)
-            self.assertIn('<p class="quiet">未知</p>', html)
+            self.assertNotIn(tree["mechanic"][locale], html)
+            self.assertIn(get_locales()[locale]["missing_atlas"], html)
             self.assertNotIn('class="atlas-map"', html)
 
     def test_missing_and_inapplicable(self):
