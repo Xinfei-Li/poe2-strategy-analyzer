@@ -29,7 +29,7 @@ class AtlasTests(unittest.TestCase):
             for k, v in zip(("activity", "difficulty", "investment"), ("示例", "中", "低"))
         }
         html = self.html()
-        self.assertIn("25–30", html)
+        self.assertIn('<span class="num-range">25–30</span>', html)
         self.assertEqual(html.count("推断</small>"), 2)
         self.assertNotIn('class="selection-count"', html)
         self.assertLessEqual(html.count("亮框"), 1)
