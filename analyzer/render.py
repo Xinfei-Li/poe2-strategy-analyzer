@@ -158,6 +158,20 @@ def render_html(data, template_name, locale, messages):
             raise ContractError(f"missing_translation ({locale}, {key})")
         return messages[key].format(**values)
 
+    def localized_copy(value):
+        # Normalize legacy display text without rewriting evidence or review input.
+        if isinstance(value, list):
+            return [localized_copy(item) for item in value]
+        if isinstance(value, dict):
+            if isinstance(value.get(locale), str):
+                text = re.sub(r"作者[时時]薪下限", t("hourly_income") + "下限", value[locale])
+                return {**value, locale: re.sub(r"[时時]薪", t("hourly_income"), text)}
+            return {key: localized_copy(item) for key, item in value.items()}
+        return value
+
+    if locale in ("zh-CN", "zh-TW"):
+        data = localized_copy(data)
+
     def has_value(value):
         return value.strip() not in ("", t("not_provided"), t("unknown"))
 

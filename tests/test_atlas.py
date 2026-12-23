@@ -21,6 +21,19 @@ class AtlasTests(unittest.TestCase):
         return render_html(public_strategy(validate(self.data)), "standard-full",
                            locale, get_locales()[locale])
 
+    def test_hourly_income_copy(self):
+        data = public_strategy(validate(self.data))
+        stat = next(i for i in data["income"] if i.get("group") == "stat")
+        stat["label"] = {"zh-CN": "作者时薪下限", "zh-TW": "作者時薪下限"}
+        data["guide"]["summary"] = {"zh-CN": "时薪估算", "zh-TW": "時薪估算"}
+        before = deepcopy(data)
+        for loc, term in (("zh-CN", "每小时收益"), ("zh-TW", "每小時收益")):
+            html = render_html(data, "standard-full", loc, get_locales()[loc])
+            self.assertNotRegex(html, "[时時]薪")
+            self.assertIn(">" + term + "下限<", html)
+            self.assertIn(term + "估算", html)
+        self.assertEqual(before, data)
+
     def test_missing_atlas_omits_empty_chart_legend(self):
         self.trees[0].update(status="not_provided", selections=[], factIds=[],
                              treeId=None, version=None)
