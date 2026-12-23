@@ -21,6 +21,17 @@ class AtlasTests(unittest.TestCase):
         return render_html(public_strategy(validate(self.data)), "standard-full",
                            locale, get_locales()[locale])
 
+    def test_missing_atlas_omits_empty_chart_legend(self):
+        self.trees[0].update(status="not_provided", selections=[], factIds=[],
+                             treeId=None, version=None)
+        self.trees[:] = self.trees[:1]
+        for locale in ("zh-CN", "zh-TW"):
+            messages = get_locales()[locale]
+            html = self.html(locale)
+            self.assertNotIn(messages["importance"], html)
+            self.assertNotIn('<h3 class="subheading">' + messages["atlas"] + '</h3>', html)
+            self.assertIn(messages["unknown"], html)
+
     def test_chapter_hierarchy_and_rendered_fonts(self):
         self.trees[0]["partial"] = True
         with sync_playwright() as pw:

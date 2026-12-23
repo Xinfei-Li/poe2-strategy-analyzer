@@ -49,7 +49,7 @@
   "unknown": "未知",
   "master_count": "已選 {selected}／{total}",
   "economy_hint": "僅供參考，結果隨樣本和估價變動。",
-  "observed": "示範實物",
+  "observed": "碑牌範例",
   "sold": "成交紀錄",
   "regular_subtotal": "已估價一般產出",
   "jackpot_subtotal": "已估價驚喜掉落",
@@ -114,7 +114,7 @@
   "optional": "可選詞綴",
   "alternative": "替代方案",
   "avoid": "避開詞綴",
-  "unused": "未用詞綴",
+  "unused": "無需追求",
   "base": "基礎屬性",
   "filter": "詞綴篩選",
   "loot": "作者展示的戰利品"

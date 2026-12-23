@@ -46,16 +46,18 @@
 
 <section class="card tree-section">
   <div class="section-head"><h2>{{ badge({'atlas':'atlas','mechanic':'season','rune':'master'}[applicable[0].kind]) }}{{ t({'atlas':'atlas','mechanic':'season','rune':'master'}[applicable[0].kind]) }}</h2>
-    {% if applicable[0].kind != 'rune' %}<span class="muted">{{ t('importance') }}</span>{% endif %}
+    {% if applicable[0].kind != 'rune' and applicable | selectattr('nodes') | list %}<span class="muted">{{ t('importance') }}</span>{% endif %}
   </div>
   <div class="allocations">
     {% for kind in ['atlas', 'mechanic', 'rune'] %}
       {% for tree in applicable | selectattr('kind', 'equalto', kind) %}
         <section class="allocation {{ kind }}{{ ' observed' if tree.details is defined and tree.details else '' }}">
+          {% if tree.nodes or tree.mechanic is defined and tree.mechanic or kind != 'atlas' or applicable | length > 1 %}
           <header class="tree-head">
             {{ subheading(tree.mechanic[locale] if tree.mechanic is defined and tree.mechanic else t('atlas')) }}
             {% if tree.nodes %}<strong>{{ t('partial_tree') if tree.partial else tree.spent ~ ' / ' ~ tree.budget }}</strong>{% endif %}
           </header>
+          {% endif %}
           {% if tree.activity is defined and tree.activity %}<p>{{ tree.activity[locale] }} · {{ tree.condition[locale] }}</p>{% endif %}
           {% if not tree.nodes %}
             <p class="quiet">{{ t('unknown' if tree.status == 'not_provided' else tree.status) }}</p>
