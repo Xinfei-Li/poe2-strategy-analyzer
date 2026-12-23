@@ -116,4 +116,4 @@ python -m analyzer render my-strategy.json --icon-dir ./my-icons --out guide
 
 玩法名作为居中标题。用 `guide.summary` 写具体路线。可选 `guide.authorUpdate` 在首节之前呈现更正，原始配置仍按原样展示。
 
-可选 `guide.hourly` 将每小时收益放在首卡。`scope` 写明范围及成本，`note` 写一行依据。作者提供时用 `factId` 指向有金额的收益事实，下限另设 `floor: true`。缺少直接报价时可提供 `scenario`，用同一配置、同日同服单价 `priceMin`、`priceMax`，平均每图数量 `unitsPerMap`，币种 `currency` 和假设每图分钟 `minutes`。每小时毛值按数量乘单价乘 60 除以分钟，向外保留一位小数。缺少取价依据时不要填情景数字。
+可选 `guide.hourly` 将每小时收益放在首卡。`scope` 写明范围及成本，`note` 写一行依据。作者提供时用 `factId` 指向有金额的收益事实，来源仅允许 `source_confirmed` 或 `author_supplement`。仅作者提供的单一金额可设 `floor: true` 表示下限，不能与区间或情景同时使用。缺少直接报价时可提供 `scenario`，用同一配置、同日同服单价 `priceMin`、`priceMax`，平均每图数量 `unitsPerMap`，币种 `currency` 和假设每图分钟 `minutes`。每小时毛值按数量乘单价乘 60 除以分钟，向外保留一位小数。缺少取价依据时不要填情景数字。

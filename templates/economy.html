@@ -7,9 +7,9 @@
     {% set h = data.guide.hourly %}
     {% set r = data.rate %}
     <div class="hourly">
-      {% if h.scenario is defined %}<b>AI 估算</b>{% elif not h.floor | default(false) %}<b>{{ '作者估計' if locale == 'zh-TW' else '作者估计' }}</b>{% endif %}
-      <div>{{ t('hourly_income') }}{% if h.floor | default(false) %} · 作者自述下限{% endif %}{% if h.scenario is defined %} · {{ '假設每圖' if locale == 'zh-TW' else '假设每图' }} {{ number(h.scenario.minutes) }} {{ '分鐘，非實測' if locale == 'zh-TW' else '分钟，非实测' }}{% endif %}</div>
-      <div class="amount">{% if h.floor | default(false) %}≥{% endif %}{{ money(r.amount, r.currency, r.amountMax | default(none)) }}<span>{{ t(r.currency) }} / {{ '小時' if locale == 'zh-TW' else '小时' }}　{{ h.scope[locale] }}</span></div>
+      {% if h.scenario is defined %}<b>{{ t('hourly_ai') }}</b>{% elif not h.floor | default(false) %}<b>{{ t('hourly_author') }}</b>{% endif %}
+      <div>{{ t('hourly_income') }}{% if h.floor | default(false) %} · {{ t('hourly_floor') }}{% endif %}{% if h.scenario is defined %} · {{ t('hourly_assumption', minutes=number(h.scenario.minutes)) }}{% endif %}</div>
+      <div class="amount">{% if h.floor | default(false) %}≥{% endif %}{{ money(r.amount, r.currency, r.amountMax | default(none), show_fallback=false) }}<span>{{ t(r.currency) }} / {{ t('hour_unit') }}　{{ h.scope[locale] }}</span></div>
       <small>{{ h.note[locale] | ranges }}</small>
     </div>
   {% endif %}

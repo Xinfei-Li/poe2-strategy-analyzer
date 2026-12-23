@@ -243,6 +243,10 @@ def validate(raw):
 
     facts = [fact["id"] for fact in data["facts"]]
     unique(facts, "facts: duplicate_fact")
+    hourly = data.get("guide", {}).get("hourly", {})
+    if hourly.get("floor"):
+        source = next((f for f in data["facts"] if f["id"] == hourly.get("factId")), None)
+        require(source is not None and "amountMax" not in source, "invalid_hourly_floor")
     evidence = data.get("internal", {}).get("evidence", {})
     for fact in data["facts"]:
         if "amountMax" in fact:

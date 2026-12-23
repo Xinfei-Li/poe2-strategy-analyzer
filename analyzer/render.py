@@ -258,7 +258,7 @@ MEASURE = r"""
 """
 
 
-def layout(page, width):
+def layout(page, width, messages):
     measures = page.evaluate(MEASURE)
     height = math.ceil(measures["height"])
     require(measures["width"] == width and measures["contentFits"], "layout_overflow")
@@ -267,7 +267,7 @@ def layout(page, width):
     footer = measures["watermark"]
     require(footer["fits"] and footer["textOnly"] and footer["singleLine"]
             and footer["leftText"] == "Made with GitHub · PoE2 Strategy Analyzer"
-            and footer["rightText"] == ("墨客 MOK3 · 整理製作" if page.locator("html").get_attribute("lang") == "zh-TW" else "墨客 MOK3 · 整理制作") and footer["baselineDelta"] <= 1
+            and footer["rightText"] == messages["watermark_credit"] and footer["baselineDelta"] <= 1
             and footer["gap"] >= 24 and footer["height"] <= 84
             and footer["leftInset"] == footer["rightInset"] == 40, "watermark_geometry")
     minimum = measures["minNodeFontPx"]
@@ -308,9 +308,9 @@ def draw(page, stage, data, template, locale, messages, width):
     page.evaluate("document.fonts.ready")
     require(page.evaluate("Array.from(document.images).every(img => img.naturalWidth > 0)"),
             "invalid_currency_icon")
-    height, measures = layout(page, width)
+    height, measures = layout(page, width, messages)
     page.set_viewport_size({"width": width, "height": height})
-    require(layout(page, width)[0] == height, "unstable_layout")
+    require(layout(page, width, messages)[0] == height, "unstable_layout")
     path = stage / f"{template}.{locale}.png"
     page.screenshot(path=path, animations="disabled", timeout=30_000)
     require(png_size(path) == (width, height), "unexpected_png_dimensions")

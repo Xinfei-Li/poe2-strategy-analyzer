@@ -156,7 +156,9 @@ def public_strategy(data):
     if hourly:
         if "factId" in hourly:
             ref = hourly["factId"]
-            require(ref in income and "amount" in facts[ref], "invalid_hourly_source")
+            require(ref in income and "amount" in facts[ref]
+                    and facts[ref]["provenance"] in ("source_confirmed", "author_supplement"),
+                    "invalid_hourly_source")
             rate = facts[ref]
             income.remove(ref)
         else:

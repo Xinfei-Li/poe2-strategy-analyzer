@@ -171,6 +171,7 @@ body h2 .emblem{flex:none;width:39px;height:39px}
 .chip.video-credit{flex-basis:100%;border:none;background:none;padding:0}
 .line>.key,.step>.key{min-width:5em;flex-shrink:0}
 .economy .panel.full .line>.key{min-width:6em}
+.economy .panel.full:has([data-long-label]) .line{column-gap:24px}
 .metrics>.metric:only-child{grid-column:1/-1}
 .val,.lede,.node-name,.tree-note,.update,.line{ text-wrap:balance }
 body .signature .tiny,body .watermark .watermark-project{font-size:24px;color:#e1dac9}

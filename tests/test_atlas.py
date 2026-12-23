@@ -69,6 +69,54 @@ class AtlasTests(unittest.TestCase):
         self.assertLess(html.index('<aside class="update">'), html.index("<section"))
         self.assertIn(".update h2::before{content:none}", html)
 
+    def hourly_fact(self):
+        label = {"zh-CN": "未扣成本", "zh-TW": "未扣成本"}
+        fact = next(x for x in self.data["facts"] if x["id"] == "example-divine")
+        fact.update(amount=25, provenance="source_confirmed")
+        self.data["guide"]["hourly"] = dict(scope=label, note=label, factId=fact["id"])
+        return fact
+
+    def test_hourly_requires_author_source(self):
+        fact = self.hourly_fact()
+        for provenance in ("ai_inferred", "conflicting", "not_provided", "default_recommendation"):
+            fact["provenance"] = provenance
+            with self.subTest(provenance=provenance), self.assertRaisesRegex(ContractError, "invalid_hourly_source"):
+                self.html()
+
+    def test_hourly_currency_once_without_icons(self):
+        fact = self.hourly_fact()
+        for provenance in ("source_confirmed", "author_supplement"):
+            fact["provenance"] = provenance
+            for locale in ("zh-CN", "zh-TW"):
+                card = self.html(locale).split('<div class="hourly">')[1].split("<small>")[0]
+                self.assertEqual(card.count(get_locales()[locale][fact["currency"]]), 1)
+
+    def test_hourly_floor_excludes_range_and_scenario(self):
+        fact = self.hourly_fact()
+        hourly = self.data["guide"]["hourly"]
+        hourly["floor"] = True
+        self.assertIn("≥", self.html())
+        fact["amountMax"] = 30
+        with self.assertRaisesRegex(ContractError, "invalid_hourly_floor"):
+            validate(self.data)
+        del hourly["factId"]
+        hourly["scenario"] = dict(minutes=6, unitsPerMap=1, priceMin=2.5, priceMax=3.5, currency="divine")
+        with self.assertRaisesRegex(ContractError, "invalid_hourly_floor"):
+            validate(self.data)
+
+    def test_long_loot_label_gap(self):
+        fact = next(x for x in self.data["facts"] if x["id"] == "loot")
+        fact["label"]["zh-TW"] = "範例六字標籤"
+        with sync_playwright() as playwright:
+            browser = playwright.chromium.launch()
+            page = browser.new_page(viewport={"width": 1080, "height": 720})
+            page.set_content(self.html("zh-TW"))
+            page.evaluate("document.fonts.ready")
+            key = page.locator(".economy .line>.key", has_text="範例六字標籤")
+            gap = key.evaluate("e => e.nextElementSibling.getBoundingClientRect().left - e.getBoundingClientRect().right")
+            self.assertGreaterEqual(gap, 24)
+            browser.close()
+
     def test_hourly_scenario(self):
         label = {"zh-CN": "仅示例", "zh-TW": "僅範例"}
         scenario = dict(minutes=6, unitsPerMap=1, priceMin=2.5, priceMax=3.5, currency="divine")

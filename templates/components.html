@@ -90,7 +90,7 @@
   {% for fact in visible_rows(entries) %}
     <div class="{{ 'step' if ordered else 'line' }}">
       {% if ordered %}<b>{{ '%02d'|format(loop.index) }}</b>{% endif %}
-      {% if fact.label is defined %}<span class="key{{ ' essential' if fact.label[locale] == t('required') else '' }}">{{ editorial(fact.label[locale]) }}</span>{% endif %}
+      {% if fact.label is defined %}<span{% if fact.label[locale]|length >= 6 %} data-long-label{% endif %} class="key{{ ' essential' if fact.label[locale] == t('required') else '' }}">{{ editorial(fact.label[locale]) }}</span>{% endif %}
       <span class="val">{% if has_value(fact.text[locale]) %}{{ fact.text[locale] | ranges }}{% elif fact.amount is not defined %}{{ t('not_provided') }}{% endif %}{% if fact.amount is defined %} <span class="price">{% if icons.get(fact.currency) and t(fact.currency) not in fact.text[locale] %}{{ t(fact.currency) }} {% endif %}{{ money(fact.amount, fact.currency, fact.amountMax | default(none)) }}</span>{% endif %}</span>
       {{ tags([fact.provenance]) }}
     </div>
@@ -125,6 +125,6 @@
             </svg>
 {% endmacro %}
 
-{% macro money(value, currency, maximum=none) %}
-  <strong class="money">{% if maximum is not none %}<span class="num-range">{{ number(value) }}–{{ number(maximum) }}</span>{% else %}{{ number(value) }}{% endif %} {% if icons.get(currency) %}<img src="{{ icons[currency] }}" alt="{{ t(currency) }}">{% else %}{{ t(currency) }}{% endif %}</strong>
+{% macro money(value, currency, maximum=none, show_fallback=true) %}
+  <strong class="money">{% if maximum is not none %}<span class="num-range">{{ number(value) }}–{{ number(maximum) }}</span>{% else %}{{ number(value) }}{% endif %} {% if icons.get(currency) %}<img src="{{ icons[currency] }}" alt="{{ t(currency) }}">{% elif show_fallback %}{{ t(currency) }}{% endif %}</strong>
 {% endmacro %}

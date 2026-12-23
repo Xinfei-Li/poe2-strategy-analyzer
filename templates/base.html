@@ -15,7 +15,7 @@
 {% if data.guide.authorUpdate is defined %}<p class="notice">{{ data.guide.authorUpdate.notice[locale] }}</p>{% endif %}
 <div class="chips">
   {% set league = (data.leagueLabel or data.game.league).get(locale) %}
-  <span class="chip">{{ t('patch') }} {{ data.patchLabel or data.game.patch[locale] }}{% if league and league not in ['待核实', '待核實'] %} · {{ league }}{% endif %}</span>
+  <span class="chip">{{ t('patch') }} {{ data.patchLabel or data.game.patch[locale] }}{% if league and league != t('pending_node') %} · {{ league }}{% endif %}</span>
   {% if data.guide.profile is defined %}
     {% for key in ['difficulty', 'investment'] %}
       <span class="chip">{{ t('profile_' ~ key) }} {{ data.guide.profile[key][locale] }}{% if key != 'activity' %} <small>{{ t('inferred_label') }}</small>{% endif %}</span>
@@ -25,7 +25,7 @@
   {% endif %}
   {% set source = data.sourceLabel[locale] if data.sourceLabel else '' %}
   {% if data.author and source.startswith('BV') %}
-  <span class="chip video-credit" data-reference="{{ '影片' if locale == 'zh-TW' else '视频' }} {{ source }}"><span>{{ data.author }} · {{ source }}</span></span>
+  <span class="chip video-credit" data-reference="{{ t('video_reference') }} {{ source }}"><span>{{ data.author }} · {{ source }}</span></span>
   {% elif source or data.author %}
   <span class="chip">{{ data.author }}{% if data.author and source %} · {% endif %}{{ source }}</span>
   {% endif %}
@@ -36,10 +36,10 @@
 {% if data.guide.authorUpdate is defined %}
 {% set u = data.guide.authorUpdate %}
 <aside class="update">
-  <span>{{ u.date[locale] }}</span><h2>作者更新</h2>
+  <span>{{ u.date[locale] }}</span><h2>{{ t('author_update') }}</h2>
   <h3>{{ u.headline[locale] }}</h3>
   <p>{{ u.detail[locale] }}</p>
-  <p><b>不再沿用</b>　{{ u.replaced[locale] }}</p>
+  <p><b>{{ t('no_longer_used') }}</b>　{{ u.replaced[locale] }}</p>
   <div>{{ u.quote[locale] }}</div>
 </aside>
 {% endif %}
