@@ -1,5 +1,5 @@
 {
-  "productCommit": "90701315729b7c785e9157d6cdb5454d766358de",
+  "productCommit": "5258871c3b6bf449a999185afa3b20e2d7724424",
   "iconSha256": {},
   "rendererVersion": "1.2.7",
   "strategySchemaVersion": "1.1.0",
@@ -8,7 +8,7 @@
   "reviewStatus": "not_reviewed",
   "analysisCalls": 0,
   "networkRequests": 0,
-  "exportedAt": "2026-12-23T10:29:06.782539+00:00",
+  "exportedAt": "2026-12-23T10:37:50.710862+00:00",
   "environment": {
     "python": "3.13.3",
     "chromium": "153.0.8010.12",
