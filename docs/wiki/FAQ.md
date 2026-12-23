@@ -12,7 +12,7 @@
 | `browser_render_failed` | 在安装环境执行 `python -m playwright install chromium`，再运行；安装阶段需要网络。 |
 | `layout_overflow` / `watermark_geometry` | 缩短过长文字或改用 `--width 1440`；不要忽略错误而发布残缺图片。 |
 | 中文方框或不同机器排版不同 | 合成示例的中文标题和正文使用内置 Noto Sans SC / TC。真实攻略的标题、部分正文以及缺字回退会用到系统字体，请安装支持中文的系统字体后重新验图。 |
-| 缺成本或时长 | 保持 null；净收益或时薪会显示未知。 |
+| 缺成本或时长 | 保持 null；净收益或每小时收益会显示未知。 |
 | 是否官方项目？ | 独立社区工具，不代表 Grinding Gear Games 或 GitHub 的认可。 |
 
 [许可与第三方声明](https://github.com/Xinfei-Li/poe2-strategy-analyzer/blob/main/THIRD_PARTY_NOTICES.md) · [回到主页](https://github.com/Xinfei-Li/poe2-strategy-analyzer/wiki/Home)
