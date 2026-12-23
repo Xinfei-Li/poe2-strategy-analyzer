@@ -63,7 +63,7 @@ def public_strategy(data):
     if bv:
         label = {lang: bv for lang in LANGUAGES}
     registry = registry_for(data)
-    facts = {fact["id"]: {k: fact[k] for k in ("text", "provenance", "label", "amount", "currency", "income", "group")
+    facts = {fact["id"]: {k: fact[k] for k in ("text", "provenance", "label", "amount", "amountMax", "currency", "income", "group")
                           if k in fact}
              for fact in data["facts"]}
     modules = data["modules"]

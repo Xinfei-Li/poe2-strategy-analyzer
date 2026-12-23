@@ -12,10 +12,9 @@ p{margin:8px 0}
 .chips{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px 0}
 .chip{font-size:23px;background:#2b2b25;border:1px solid #4f4d40;padding:5px 13px;color:#d9d4c6}
 /* Use the original video label as the minimum size. Longer credits can grow. */
-.video-credit{display:grid;place-items:center}
-.video-credit::before,.video-credit>span{grid-area:1/1}
-.video-credit::before{content:attr(data-reference);visibility:hidden}
-.video-credit>span{font-size:19px;margin-inline:-7px;overflow-wrap:anywhere}
+.video-credit>span{font-size:inherit;overflow-wrap:anywhere}
+.chip small{background:#48412d;color:#ffe1a1;padding:1px 5px;border-radius:4px}
+body .node-key .node-name{color:#fff2d4}
 .lede{font-size:27px;color:#dcd7c9;margin:15px 25px 0}
 main>section{border:1px solid #4c4737;background:#1a1b17;padding:23px 25px;margin:18px 0;border-radius:8px;break-inside:avoid}
 .sectionhead{display:flex;align-items:center;gap:15px;margin-bottom:17px}

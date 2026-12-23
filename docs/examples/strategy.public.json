@@ -5,16 +5,20 @@
       "zh-CN": "用召唤法阵增加首领战机会，优先筛选能稳定通关的地图。",
       "zh-TW": "用召喚法陣增加頭目戰機會，優先篩選能穩定通關的地圖。"
     },
-    "chips": [
-      {
-        "zh-CN": "单人 · 低投入",
-        "zh-TW": "單人 · 低投入"
+    "profile": {
+      "activity": {
+        "zh-CN": "召唤法阵",
+        "zh-TW": "召喚法陣"
       },
-      {
-        "zh-CN": "中等难度",
-        "zh-TW": "中等難度"
+      "difficulty": {
+        "zh-CN": "中",
+        "zh-TW": "中"
+      },
+      "investment": {
+        "zh-CN": "低",
+        "zh-TW": "低"
       }
-    ],
+    },
     "tablets": [
       {
         "name": {
@@ -1922,8 +1926,8 @@
     {
       "kind": "mechanic",
       "mechanic": {
-        "zh-CN": "紫色子树",
-        "zh-TW": "紫色子樹"
+        "zh-CN": "裂隙",
+        "zh-TW": "裂痕"
       },
       "status": "provided",
       "tags": [

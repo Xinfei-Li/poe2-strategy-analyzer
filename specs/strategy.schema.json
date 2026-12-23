@@ -545,6 +545,16 @@
         "summary": {
           "$ref": "#/$defs/localized"
         },
+        "profile": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["activity", "difficulty", "investment"],
+          "properties": {
+            "activity": {"$ref": "#/$defs/localized"},
+            "difficulty": {"$ref": "#/$defs/localized"},
+            "investment": {"$ref": "#/$defs/localized"}
+          }
+        },
         "chips": {
           "type": "array",
           "items": {
@@ -688,6 +698,7 @@
         "label": {
           "$ref": "#/$defs/localized"
         },
+        "amountMax": {"type": "number", "minimum": 0},
         "amount": {
           "type": "number",
           "minimum": 0
@@ -721,6 +732,7 @@
         "evidenceIds"
       ],
       "dependentRequired": {
+        "amountMax": ["amount"],
         "amount": [
           "currency"
         ],
