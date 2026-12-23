@@ -49,7 +49,7 @@ Set-Location $work
 
 感谢 [PoE2DB](https://poe2db.tw/tw/atlas-skill-tree/) 提供 1.0 地图天赋的坐标、连线和简繁名称。公开规则包 [atlas.json](registry/1.0/atlas.json) 的 sources 列出数据地址。游戏内容权利归其权利人，项目与 GGG 无隶属关系。
 
-[简体示例](docs/examples/standard-full.zh-CN.png) · [繁體範例](docs/examples/standard-full.zh-TW.png) 使用 `fixtures/atlas.json` 生成。交付时请将两张图与同批生成的 `manifest.json`、`strategy.public.json` 一起保存。
+[简体示例](docs/examples/standard-full.zh-CN.png) · [繁體範例](docs/examples/standard-full.zh-TW.png) 使用 `python -m analyzer render fixtures/atlas.json --out example-output` 生成。公开示例采用默认配置，以文字显示通货。渲染器改动后，请将新生成的两张图、公开 JSON 和清单同步到 `docs/examples/`，并运行 `python -m unittest discover -s tests -v` 检查。交付时请将两张图与同批生成的 `manifest.json`、`strategy.public.json` 一起保存。
 
 章节统一用粗体标题、序号和实心暗金图标。区块标题不配图标，石板保留两位纯数字。亮金用于必选项、重点节点、关键数字与警示。石板示范省略剩余使用次数，天赋缺项说明单独成框。人工审核通过后，`review.dataHash` 必须匹配当前内容才会显示通过状态和审核日期。修改内容后重新出图会恢复未经人工审核。详见[审核记录](docs/wiki/JSON-and-outputs.md#人工审核)。
 

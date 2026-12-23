@@ -10,6 +10,49 @@ from analyzer.public import public_strategy
 from analyzer.render import export, LANGUAGES, TEMPLATES
 
 
+def example_pixel_error(before, after):
+    """Mean absolute RGB difference (0..255), allowing small vertical font shifts."""
+    from base64 import b64encode
+    from playwright.sync_api import sync_playwright
+
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch()
+        page = browser.new_page(offline=True)
+        # Use Chromium's decoder to avoid another test dependency. Match each
+        # horizontal strip within the observed height delta, without rescaling.
+        error = page.evaluate("""async sources => {
+            const images = await Promise.all(sources.map(async src => {
+                const img = new Image();
+                img.src = "data:image/png;base64," + src;
+                await img.decode();
+                const canvas = document.createElement("canvas");
+                canvas.width = img.width;
+                canvas.height = img.height;
+                const ctx = canvas.getContext("2d");
+                ctx.drawImage(img, 0, 0);
+                return {data: ctx.getImageData(0, 0, img.width, img.height).data,
+                        width: img.width, height: img.height};
+            }));
+            const [a, b] = images.sort((x, y) => x.height - y.height);
+            const stride = 4 * a.width;
+            let total = 0;
+            for (let top = 0; top < a.height; top += 64) {
+                const end = Math.min(top + 64, a.height) * stride;
+                let best = Infinity;
+                for (let dy = 0; dy <= b.height - a.height; dy++) {
+                    let sum = 0;
+                    for (let i = top * stride; i < end; i++)
+                        sum += Math.abs(a.data[i] - b.data[i + dy * stride]);
+                    best = Math.min(best, sum);
+                }
+                total += best;
+            }
+            return total / (3 * a.width * a.height);
+        }""", [b64encode(data).decode("ascii") for data in (before, after)])
+        browser.close()
+        return error
+
+
 class OfflineReleaseTests(unittest.TestCase):
     def command(self, *args):
         return subprocess.run([sys.executable, "-m", "analyzer", *map(str, args)],
@@ -105,6 +148,36 @@ class OfflineReleaseTests(unittest.TestCase):
         self.assertEqual(len(manifest["outputs"]), 2)
         for item in [manifest["publicStrategy"], *manifest["outputs"]]:
             self.assertEqual(sha256((folder / item["file"]).read_bytes()).hexdigest(), item["sha256"])
+
+    def test_committed_examples_match_default_render(self):
+        examples = ROOT / "docs/examples"
+        expected = read_json(examples / "manifest.json")
+        with TemporaryDirectory() as tmp:
+            output = Path(tmp) / "examples"
+            result = self.command("render", ROOT / "fixtures/atlas.json", "--out", output)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            actual = read_json(output / "manifest.json")
+            for locale in ("zh-CN", "zh-TW"):
+                name = f"standard-full.{locale}.png"
+                with self.subTest(locale=locale):
+                    before, after = (examples / name).read_bytes(), (output / name).read_bytes()
+                    if before == after:
+                        continue
+                    message = f"{name} differs from the default render. Refresh docs/examples per README."
+                    self.assertEqual(locale, "zh-TW", message)
+                    # Windows desktop and Server can differ by 4 px in Traditional
+                    # Chinese. Keep exact matching when their dimensions agree.
+                    from struct import unpack
+                    width, height = unpack(">II", before[16:24])
+                    new_width, new_height = unpack(">II", after[16:24])
+                    self.assertEqual(new_width, width, message)
+                    self.assertIn(abs(new_height - height), range(1, 5), message)
+                    error = example_pixel_error(before, after)
+                    print(f"{name}: {width}x{height} vs {new_width}x{new_height}, RGB MAE {error:.4f}")
+                    self.assertLessEqual(error, 2.0, message)
+            self.assertEqual(actual["rendererVersion"], expected["rendererVersion"])
+            self.assertEqual(actual["publicStrategy"], expected["publicStrategy"])
+            self.assertEqual(actual["iconSha256"], expected["iconSha256"])
 
     def test_two_text_watermarks_and_offline_manifest(self):
         with TemporaryDirectory() as tmp:
