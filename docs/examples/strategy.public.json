@@ -451,7 +451,7 @@
             "major": true,
             "label": {
               "zh-CN": "腐化之心",
-              "zh-TW": "腐化之心"
+              "zh-TW": "汙染之心"
             },
             "number": 14,
             "important": false
@@ -477,7 +477,7 @@
             "major": true,
             "label": {
               "zh-CN": "霸主影响",
-              "zh-TW": "領主影響"
+              "zh-TW": "總督影響"
             },
             "number": 16,
             "important": false
@@ -490,7 +490,7 @@
             "major": true,
             "label": {
               "zh-CN": "霸主领域",
-              "zh-TW": "領主界域"
+              "zh-TW": "總督界域"
             },
             "number": 17,
             "important": false
@@ -1552,7 +1552,7 @@
             "major": true,
             "label": {
               "zh-CN": "腐化之心",
-              "zh-TW": "腐化之心"
+              "zh-TW": "汙染之心"
             },
             "number": 14,
             "important": false
@@ -1578,7 +1578,7 @@
             "major": true,
             "label": {
               "zh-CN": "霸主影响",
-              "zh-TW": "領主影響"
+              "zh-TW": "總督影響"
             },
             "number": 16,
             "important": false
@@ -1591,7 +1591,7 @@
             "major": true,
             "label": {
               "zh-CN": "霸主领域",
-              "zh-TW": "領主界域"
+              "zh-TW": "總督界域"
             },
             "number": 17,
             "important": false
@@ -2564,7 +2564,7 @@
             "selected": false,
             "label": {
               "zh-CN": "陈年腐化",
-              "zh-TW": "古代腐化"
+              "zh-TW": "古代汙染"
             }
           },
           {

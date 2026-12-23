@@ -429,8 +429,10 @@ class AtlasTests(unittest.TestCase):
         extra = dict(row, id="more", text={"zh-CN": "另一条", "zh-TW": "另一條"})
         self.data["facts"].append(extra)
         self.data["modules"]["maps"]["factIds"].append("more")
-        self.assertIn(row["text"]["zh-CN"] + "，另一条", self.html())
-        self.assertIn(row["text"]["zh-TW"] + "，另一條", self.html("zh-TW"))
+        for locale, suffix in (("zh-CN", "，另一条"), ("zh-TW", "，另一條")):
+            html = self.html(locale)
+            visible = html.replace('<span class="num-range">', '').replace('</span>', '')
+            self.assertIn(row["text"][locale] + suffix, visible)
 
     def test_tablet_charges(self):
         self.data["guide"]["tablets"][0]["observed"] = {"zh-CN": "增加 2 次，余 4 次", "zh-TW": "剩 3 次"}
