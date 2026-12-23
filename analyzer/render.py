@@ -265,7 +265,7 @@ def layout(page, width):
     footer = measures["watermark"]
     require(footer["fits"] and footer["textOnly"] and footer["singleLine"]
             and footer["leftText"] == "Made with GitHub · PoE2 Strategy Analyzer"
-            and footer["rightText"] == "墨客 MOK3 · 整理制作" and footer["baselineDelta"] <= 1
+            and footer["rightText"] == ("墨客 MOK3 · 整理製作" if page.locator("html").get_attribute("lang") == "zh-TW" else "墨客 MOK3 · 整理制作") and footer["baselineDelta"] <= 1
             and footer["gap"] >= 24 and footer["height"] <= 84
             and footer["leftInset"] == footer["rightInset"] == 40, "watermark_geometry")
     minimum = measures["minNodeFontPx"]

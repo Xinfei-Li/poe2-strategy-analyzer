@@ -167,3 +167,19 @@ body h2 .emblem{flex:none;width:39px;height:39px}
 .atlas-dot text {fill:var(--dim)}
 .atlas-dot.lit text,.node text {fill:var(--gold)}
 .atlas-dot.lit circle {stroke:var(--gold)}
+
+.chip.video-credit{flex-basis:100%;border:none;background:none;padding:0}
+.line>.key{min-width:5em;flex-shrink:0}
+.val,.lede,.node-name,.tree-note,.update,.line{ text-wrap:pretty }
+body .signature .tiny,body .watermark .watermark-project{font-size:24px;color:#e1dac9}
+.hourly,.update{padding:22px 30px;margin:16px 0;border:2px solid #856743;border-radius:10px;background:#28231e;font-size:30px;line-height:1.5}
+.hourly b,.update b,.notice{background:#563723;color:#ffdda0;padding:3px 12px;border-radius:6px}
+.hourly b,.update>span{float:right;font-size:26px}
+.amount{display:flex;align-items:center;gap:12px;font-size:68px;color:var(--gold)}
+.amount .money img{width:56px;height:56px}
+.amount span:not(.num-range),.update p,.update div,.hourly small,.notice{font-size:26px;color:#e4dece}
+.update h3{color:var(--gold);font-size:38px;margin:14px 0}
+.update div{border-top:1px solid #856743;padding-top:14px}
+.update div{white-space:pre-line}
+.hourly .money{font-size:68px;white-space:nowrap}
+.hourly .amount{flex-wrap:wrap}

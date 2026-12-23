@@ -545,6 +545,108 @@
         "summary": {
           "$ref": "#/$defs/localized"
         },
+        "hourly": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "scope",
+            "note"
+          ],
+          "properties": {
+            "scope": {
+              "$ref": "#/$defs/localized"
+            },
+            "note": {
+              "$ref": "#/$defs/localized"
+            },
+            "factId": {
+              "type": "string"
+            },
+            "floor": {
+              "type": "boolean"
+            },
+            "scenario": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "minutes",
+                "unitsPerMap",
+                "priceMin",
+                "priceMax",
+                "currency"
+              ],
+              "properties": {
+                "minutes": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "unitsPerMap": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "priceMin": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "priceMax": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "currency": {
+                  "enum": [
+                    "divine",
+                    "chaos",
+                    "exalted"
+                  ]
+                }
+              }
+            }
+          },
+          "oneOf": [
+            {
+              "required": [
+                "factId"
+              ]
+            },
+            {
+              "required": [
+                "scenario"
+              ]
+            }
+          ]
+        },
+        "authorUpdate": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "notice",
+            "date",
+            "headline",
+            "detail",
+            "replaced",
+            "quote"
+          ],
+          "properties": {
+            "notice": {
+              "$ref": "#/$defs/localized"
+            },
+            "date": {
+              "$ref": "#/$defs/localized"
+            },
+            "headline": {
+              "$ref": "#/$defs/localized"
+            },
+            "detail": {
+              "$ref": "#/$defs/localized"
+            },
+            "replaced": {
+              "$ref": "#/$defs/localized"
+            },
+            "quote": {
+              "$ref": "#/$defs/localized"
+            }
+          }
+        },
         "profile": {
           "type": "object",
           "additionalProperties": false,

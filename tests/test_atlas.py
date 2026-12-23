@@ -61,6 +61,17 @@ class AtlasTests(unittest.TestCase):
         with self.assertRaises(ContractError):
             validate(self.data)
 
+    def test_hourly_scenario(self):
+        label = {"zh-CN": "仅示例", "zh-TW": "僅範例"}
+        scenario = dict(minutes=6, unitsPerMap=1, priceMin=2.5, priceMax=3.5, currency="divine")
+        self.data["guide"]["hourly"] = dict(scope=label, note=label, scenario=scenario)
+        self.assertIn("25–35", self.html())
+        scenario["minutes"] = 10
+        self.assertIn("15–21", self.html("zh-TW"))
+        scenario["priceMax"] = 1
+        with self.assertRaises(ContractError):
+            self.html()
+
     def test_hourly_income_copy(self):
         data = public_strategy(validate(self.data))
         stat = next(i for i in data["income"] if i.get("group") == "stat")
@@ -381,7 +392,7 @@ class AtlasTests(unittest.TestCase):
             self.assertNotIn('class="tag source_confirmed"', html)
             self.assertNotIn('class="tag confirmed"', html)
             self.assertNotIn('class="tag default"', html)
-            self.assertIn("墨客 MOK3 · 整理制作", html)
+            self.assertIn("墨客 MOK3 · 整理製作" if locale == "zh-TW" else "墨客 MOK3 · 整理制作", html)
 
     def test_subheadings_and_separate_tree_note(self):
         self.trees[0]["partial"] = True

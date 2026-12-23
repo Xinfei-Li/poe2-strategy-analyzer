@@ -31,7 +31,7 @@
             {% set value = card[key][locale] if key in card else '' %}
             {% if key == 'observed' %}{% set value = value | tablet_observation %}{% endif %}
             {% if key == 'required' or has_value(value) %}
-              <div class="line"><span class="key{{ ' essential' if key == 'required' else '' }}">{{ t(key) }}</span>
+              <div class="line"><span class="key{{ ' essential' if key == 'required' and has_value(value) else '' }}">{{ t(key) }}</span>
                 <span class="val">{% if key == 'avoid' %}{{ badge('cautions', true) }}{% endif %}{{ value | ranges if has_value(value) else t('not_provided') }}</span></div>
             {% endif %}
           {% endfor %}

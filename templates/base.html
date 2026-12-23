@@ -11,12 +11,13 @@
 </head>
 <body><main>
 <header class="hero"><div class="eyebrow">PATH OF EXILE II / STRATEGY ANALYZER</div>
-<h1>{{ data.title[locale] }}</h1>
+<h1>{{ data.guide.profile.activity[locale] if data.guide.profile is defined else data.title[locale] }}</h1>
+{% if data.guide.authorUpdate is defined %}<p class="notice">{{ data.guide.authorUpdate.notice[locale] }}</p>{% endif %}
 <div class="chips">
   {% set league = (data.leagueLabel or data.game.league).get(locale) %}
   <span class="chip">{{ t('patch') }} {{ data.patchLabel or data.game.patch[locale] }}{% if league and league not in ['待核实', '待核實'] %} · {{ league }}{% endif %}</span>
   {% if data.guide.profile is defined %}
-    {% for key in ['activity', 'difficulty', 'investment'] %}
+    {% for key in ['difficulty', 'investment'] %}
       <span class="chip">{{ t('profile_' ~ key) }} {{ data.guide.profile[key][locale] }}{% if key != 'activity' %} <small>{{ t('inferred_label') }}</small>{% endif %}</span>
     {% endfor %}
   {% else %}
@@ -32,6 +33,16 @@
 {% if data.demo %}<div class="demo">{{ t('data_demo') }}</div>{% endif %}
 {% if data.guide.summary is defined %}<p class="lede">{{ editorial(data.guide.summary[locale]) | ranges }}</p>{% endif %}
 </header>
+{% if data.guide.authorUpdate is defined %}
+{% set u = data.guide.authorUpdate %}
+<aside class="update">
+  <span>{{ u.date[locale] }}</span><h2>作者更新</h2>
+  <h3>{{ u.headline[locale] }}</h3>
+  <p>{{ u.detail[locale] }}</p>
+  <p><b>不再沿用</b>　{{ u.replaced[locale] }}</p>
+  <div>{{ u.quote[locale] }}</div>
+</aside>
+{% endif %}
 {% block modules %}{% endblock %}
 <footer class="footer">
   {% include 'shared/watermark.html' %}
