@@ -1,5 +1,5 @@
 {
-  "productCommit": "66e20b996ac9c7c93e602036acd4c3bd18079d0f",
+  "productCommit": "d4e3c32b543180d11b80407317e78a438766fb9c",
   "iconSha256": {},
   "rendererVersion": "1.2.9",
   "strategySchemaVersion": "1.1.0",
@@ -8,7 +8,7 @@
   "reviewStatus": "not_reviewed",
   "analysisCalls": 0,
   "networkRequests": 0,
-  "exportedAt": "2026-12-23T17:17:12.560933+00:00",
+  "exportedAt": "2026-12-23T17:26:05.659178+00:00",
   "environment": {
     "python": "3.13.3",
     "chromium": "153.0.8010.12",
@@ -17,7 +17,7 @@
   },
   "publicStrategy": {
     "file": "strategy.public.json",
-    "sha256": "4c0e2f84bd5775c4fb959ef7f5125f1abe5de5ebaaacd04539c07e0244c43d9f"
+    "sha256": "e903c685e1214cbac4b8d951d2d2066da40f923d85fdabc1989d869868bd47e7"
   },
   "outputs": [
     {
@@ -26,7 +26,7 @@
       "locale": "zh-CN",
       "width": 1080,
       "height": 6628,
-      "sha256": "1f4ad307b2791f33115b6ec4a6e70126f402074373f270e2711429b92b8d6f4b",
+      "sha256": "40080617bd45b22f3f5da562aa17b80259cc4cf4caf9cd1ad1491125cd64a4d8",
       "layout": {
         "height": 6628,
         "width": 1080,
@@ -35,7 +35,7 @@
           "height": 32.1875,
           "leftInset": 40,
           "rightInset": 40,
-          "gap": 300.921875,
+          "gap": 319.71875,
           "leftText": "Made with GitHub · PoE2 Strategy Analyzer",
           "rightText": "墨客 Mok3 · 整理制作",
           "textOnly": true,
@@ -54,7 +54,7 @@
       "locale": "zh-TW",
       "width": 1080,
       "height": 6628,
-      "sha256": "4104e43b46cc14719a3b2de92b2a951f6d7a8a1587fcf8d03335087c10d619f6",
+      "sha256": "675abc3670583ac050e7101df77287abaa801f1d622d178d14120d5ac687ba82",
       "layout": {
         "height": 6628,
         "width": 1080,
@@ -63,7 +63,7 @@
           "height": 32.1875,
           "leftInset": 40,
           "rightInset": 40,
-          "gap": 300.921875,
+          "gap": 319.71875,
           "leftText": "Made with GitHub · PoE2 Strategy Analyzer",
           "rightText": "墨客 Mok3 · 整理製作",
           "textOnly": true,
