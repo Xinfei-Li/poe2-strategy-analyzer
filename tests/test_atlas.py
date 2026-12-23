@@ -386,17 +386,21 @@ class AtlasTests(unittest.TestCase):
     def test_review_footer(self):
         from analyzer.review import decide, digest
         del self.data["review"]
-        for loc in ("zh-CN", "zh-TW"):
-            self.assertIn(get_locales()[loc]["not_reviewed"], self.html(loc))
+        def signatures():
+            result = []
+            for loc, label in (("zh-CN", "人工审核"), ("zh-TW", "人工審核")):
+                footer = self.html(loc).split('<div class="signature">', 1)[1]
+                self.assertIn(f"<strong>AI 整理 · {label}</strong>", footer)
+                self.assertIn(get_locales()[loc]["generated"], footer)
+                self.assertNotIn(get_locales()[loc]["reviewed_at"], footer)
+                result.append(footer)
+            return result
+
+        original = signatures()
         self.data = decide(self.data, digest(self.data), "Reviewer", "approved")
-        self.data["review"]["reviewedAt"] = "2026-12-22T00:00:00-07:00"
-        for loc in ("zh-CN", "zh-TW"):
-            self.assertIn(get_locales()[loc]["approved"], self.html(loc))
-            self.assertIn(get_locales()[loc]["reviewed_at"] + " 2026/12/22", self.html(loc))
+        self.assertEqual(original, signatures())
         self.data["title"]["zh-CN"] += "修订"
-        for loc in ("zh-CN", "zh-TW"):
-            self.assertIn(get_locales()[loc]["not_reviewed"], self.html(loc))
-            self.assertNotIn(get_locales()[loc]["reviewed_at"], self.html(loc))
+        self.assertEqual(original, signatures())
 
     def test_retired_options(self):
         self.assertEqual(list(TEMPLATES), ["standard-full"])

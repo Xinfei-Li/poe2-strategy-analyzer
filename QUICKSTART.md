@@ -18,7 +18,7 @@
 
 `schemaVersion` 是输入契约版本，不是游戏版本。支持 1.0.0 自动迁移到 1.1.0；其他契约版本报错。`game` 须匹配 `registry/index.json`。旧样例仍须保留 demo=true。详见[天赋输入](docs/wiki/JSON-and-outputs.md)。
 
-`review.mode=auto` 只代表允许导出并标为未人工审核。手工修改已批准内容会使旧批准失效；手动审核模式未批准时禁止正式导出。内部证据 ID 必须可解析，否则校验失败。来源 URL 必须是完整 HTTP(S) URL，不含账号密码；非法来源不会计入估值。格式合法仅说明地址结构有效，不表示该来源真实或已核验。
+`review.mode=auto` 允许自动导出，实际审核状态见 manifest.json。手工修改已批准内容会使旧批准失效；手动审核模式未批准时禁止正式导出。内部证据 ID 必须可解析，否则校验失败。来源 URL 必须是完整 HTTP(S) URL，不含账号密码；非法来源不会计入估值。格式合法仅说明地址结构有效，不表示该来源真实或已核验。
 
 ## 校验与出图
 
@@ -39,3 +39,5 @@ python -m analyzer export-public my-strategy.json --out strategy.public.json
 打开两张 PNG，逐一核对自己改动的标题、数字、选项、缺项、来源署名及底部水印。`manifest.json` 记录各图的 SHA-256、尺寸、语言、模板、渲染环境和网络请求计数；成功只说明技术校验通过，不代表真实游戏事实已核定。渲染浏览器会禁用网络并拒绝外部资源请求。
 
 错误说明见 [FAQ](docs/wiki/FAQ.md)。许可和可分发内容见 [第三方声明](THIRD_PARTY_NOTICES.md)。
+
+页尾固定写「AI 整理 · 人工审核」或「AI 整理 · 人工審核」，日期沿用生成日期。修改内容无需重新审核即可保留署名。实际审核状态见 `manifest.json` 的 `reviewStatus`。
