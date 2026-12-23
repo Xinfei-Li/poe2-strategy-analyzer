@@ -52,6 +52,6 @@ modules.trees 数组的一项如下。f2 必须在 facts 中存在。
 - summary 是一句话总结，chips 是难度、投入等标签数组，disclosure 汇总一次性说明。使用可公开的文字，避免放入内部证据。
 - modules.tablets 设 provided，guide.tablets 每张填写 name、quantity、usage（used 实用或 suggested 推荐）。可填 rarity、required、recommended、optional、alternative、avoid、unused、observed。unused 只写明确无用的实带词缀，observed 记录实物内容。其余说明放 tablets.factIds。必选词缀缺失时保留该行并标为「未提供」。其他可选行没有内容或仅填「未提供」「未知」时省略。引路石只有一栏有内容时，该栏占满卡片宽度。含实际说明或金额的行仍保留。
 - maps.factIds 引用的事实填 group 为 base 或 filter，分别进入基础属性、词缀筛选。后者的 label 与石板使用相同的必选、推荐、可选、替代、避开、实带未用和示范实物分类。无分组的事实排在双栏后。
-- 收益事实的 group 可选 claim、stat、loot、jackpot，分别表示作者声称、统计格、战利品、惊喜掉落。分清报价、单次战利品与每小时收益，没有计时不得写实测时薪。合成示例用 guide.hourly.scenario 指定每图分钟数、件数和价格区间，估算结果居中显示，右下角注明假设、范围和依据。难度和投入在顶部只显示名称和值。
+- 收益事实的 group 可选 claim、stat、loot、jackpot，分别表示作者声称、统计格、战利品、惊喜掉落。分清报价、单次战利品与每小时收益，没有计时不得写实测时薪。合成示例用 guide.hourly.scenario 指定每图分钟数、件数和价格区间，估算结果居中显示，分隔线下左对齐写明假设、范围和依据。每条说明写成完整句子。难度和投入在顶部只显示名称和值。
 
 页尾固定写「AI 整理 · 人工审核」或「AI 整理 · 人工審核」，日期沿用生成日期。修改内容无需重新审核即可保留署名。实际审核状态见 `manifest.json` 的 `reviewStatus`。

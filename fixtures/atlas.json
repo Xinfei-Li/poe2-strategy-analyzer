@@ -242,6 +242,26 @@
         "zh-CN": "击败首领后捡取高阶底材，回城整理。",
         "zh-TW": "擊敗頭目後拾取高階基底，回城整理。"
       }
+    },
+    {
+      "id": "atlas-options",
+      "text": {
+        "zh-CN": "圆内数字表示所选项。",
+        "zh-TW": "圓內數字表示所選項。"
+      },
+      "provenance": "source_confirmed",
+      "confidence": null,
+      "evidenceIds": []
+    },
+    {
+      "id": "breach-options",
+      "text": {
+        "zh-CN": "遇到顺路的裂隙再开启。",
+        "zh-TW": "遇到順路的裂痕再開啟。"
+      },
+      "provenance": "source_confirmed",
+      "confidence": null,
+      "evidenceIds": []
     }
   ],
   "modules": {
@@ -263,46 +283,96 @@
           {
             "nodeId": "10745",
             "rank": 1,
-            "factId": "f2"
+            "factId": "atlas-options",
+            "important": false
           },
           {
             "nodeId": "53033",
             "rank": 1,
-            "factId": "f2"
+            "factId": "atlas-options",
+            "important": false
           },
           {
             "nodeId": "46509",
             "rank": 1,
-            "factId": "f2"
+            "factId": "atlas-options",
+            "important": false
           },
           {
             "nodeId": "47296",
             "rank": 1,
-            "factId": "f2"
+            "factId": "atlas-options",
+            "important": false
           },
           {
             "nodeId": "9447",
             "rank": 1,
-            "factId": "f2"
+            "factId": "atlas-options",
+            "important": false
           },
           {
             "nodeId": "53605",
             "rank": 1,
-            "factId": "f2"
+            "factId": "atlas-options",
+            "important": false
           },
           {
             "nodeId": "62781",
             "rank": 1,
-            "factId": "f2"
+            "factId": "atlas-options",
+            "important": false
           },
           {
             "nodeId": "63810",
             "rank": 1,
-            "factId": "f2"
+            "factId": "atlas-options",
+            "choice": 1
+          },
+          {
+            "nodeId": "39487",
+            "rank": 1,
+            "factId": "atlas-options",
+            "choice": 2
+          },
+          {
+            "nodeId": "1963",
+            "rank": 1,
+            "factId": "atlas-options",
+            "important": false
+          },
+          {
+            "nodeId": "8064",
+            "rank": 1,
+            "factId": "atlas-options",
+            "important": false
+          },
+          {
+            "nodeId": "1242",
+            "rank": 1,
+            "factId": "atlas-options",
+            "choice": 3
+          },
+          {
+            "nodeId": "26077",
+            "rank": 1,
+            "factId": "atlas-options",
+            "important": false
+          },
+          {
+            "nodeId": "47355",
+            "rank": 1,
+            "factId": "atlas-options",
+            "important": false
+          },
+          {
+            "nodeId": "54341",
+            "rank": 1,
+            "factId": "atlas-options",
+            "choice": 2
           }
         ],
         "factIds": [
-          "f2"
+          "atlas-options"
         ]
       },
       {
@@ -316,21 +386,84 @@
           {
             "nodeId": "1686",
             "rank": 1,
-            "factId": "f2"
+            "factId": "breach-options",
+            "important": false
           },
           {
             "nodeId": "48183",
             "rank": 1,
-            "factId": "f2"
+            "factId": "breach-options",
+            "important": false
           },
           {
             "nodeId": "13553",
             "rank": 1,
-            "factId": "f2"
+            "factId": "breach-options",
+            "important": false
+          },
+          {
+            "nodeId": "18365",
+            "rank": 1,
+            "factId": "breach-options",
+            "important": false
+          },
+          {
+            "nodeId": "4871",
+            "rank": 1,
+            "factId": "breach-options",
+            "choice": 1
+          },
+          {
+            "nodeId": "24392",
+            "rank": 1,
+            "factId": "breach-options",
+            "important": false
+          },
+          {
+            "nodeId": "63809",
+            "rank": 1,
+            "factId": "breach-options",
+            "important": false
+          },
+          {
+            "nodeId": "52664",
+            "rank": 1,
+            "factId": "breach-options",
+            "important": false
+          },
+          {
+            "nodeId": "63846",
+            "rank": 1,
+            "factId": "breach-options",
+            "choice": 2
+          },
+          {
+            "nodeId": "28090",
+            "rank": 1,
+            "factId": "breach-options",
+            "important": false
+          },
+          {
+            "nodeId": "53394",
+            "rank": 1,
+            "factId": "breach-options",
+            "important": false
+          },
+          {
+            "nodeId": "24877",
+            "rank": 1,
+            "factId": "breach-options",
+            "important": false
+          },
+          {
+            "nodeId": "57514",
+            "rank": 1,
+            "factId": "breach-options",
+            "choice": 3
           }
         ],
         "factIds": [
-          "f2"
+          "breach-options"
         ]
       },
       {
@@ -541,12 +674,12 @@
         "currency": "divine"
       },
       "scope": {
-        "zh-CN": "仅计底材，未扣成本",
-        "zh-TW": "僅計基底，未扣成本"
+        "zh-CN": "只计算未扣成本的底材收入。",
+        "zh-TW": "只計算未扣成本的基底收入。"
       },
       "note": {
-        "zh-CN": "每图按 2 件底材、每件 1–1.4 神圣石计算。",
-        "zh-TW": "每張地圖按 2 件基底、每件 1–1.4 神聖石計算。"
+        "zh-CN": "每图按 2 件底材计算。每件值 1–1.4 神圣石。",
+        "zh-TW": "每張地圖按 2 件基底計算。每件值 1–1.4 神聖石。"
       }
     }
   }

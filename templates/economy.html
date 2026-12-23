@@ -11,7 +11,7 @@
       <div>{{ t('hourly_income') }}{% if h.floor | default(false) %} · {{ t('hourly_floor') }}{% endif %}<span class="rate-unit">{{ t(r.currency) }} / {{ t('hour_unit') }}</span></div>
       <div class="amount">{{ money(r.amount, r.currency, r.amountMax | default(none), show_fallback=false, floor=h.floor | default(false)) }}</div>
       <div class="rate-notes">
-        {% if h.scenario is defined %}{{ t('hourly_assumption', minutes=number(h.scenario.minutes)) }}　·　{% endif %}{{ h.scope[locale] }}
+        {% if h.scenario is defined %}{{ t('hourly_assumption', minutes=number(h.scenario.minutes)) }}{% endif %}{{ h.scope[locale] }}
         <small>{{ h.note[locale] | ranges }}</small>
       </div>
     </div>

@@ -188,7 +188,7 @@ body .signature .tiny,body .watermark .watermark-project{font-size:24px;color:#e
 .hourly .money{font-size:78px;white-space:nowrap}
 .hourly .money img{width:64px;height:64px}
 .rate-unit{margin-left:18px;color:#c8bca7;font-size:22px}
-.rate-notes,.hourly small{font-size:22px;color:#c8bca7;line-height:1.52;text-align:right}
+.rate-notes,.hourly small{font-size:22px;color:#c8bca7;line-height:1.52;text-align:left}
 .hourly small{display:block}
 .rate-notes{margin-top:14px;border-top:1px solid #564734;padding-top:10px}
 

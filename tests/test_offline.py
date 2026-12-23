@@ -210,7 +210,7 @@ class OfflineReleaseTests(unittest.TestCase):
                 with self.subTest(file=row["file"]):
                     footer = row["layout"]["watermark"]
                     self.assertEqual(footer["leftText"], "Made with GitHub · PoE2 Strategy Analyzer")
-                    self.assertEqual(footer["rightText"], "墨客 MOK3 · 整理製作" if "zh-TW" in row["file"] else "墨客 MOK3 · 整理制作")
+                    self.assertEqual(footer["rightText"], "墨客 Mok3 · 整理製作" if "zh-TW" in row["file"] else "墨客 Mok3 · 整理制作")
                     self.assertTrue(footer["textOnly"] and footer["singleLine"] and footer["fits"])
                     self.assertEqual(footer["leftInset"], 40)
                     self.assertEqual(footer["rightInset"], 40)
