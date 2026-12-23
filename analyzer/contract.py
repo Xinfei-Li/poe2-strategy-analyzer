@@ -130,6 +130,8 @@ def validate_tree(tree, strategy, registry):
         require(mechanic in strategy["mechanics"], "undeclared_mechanic")
     else:
         require(mechanic is None, "atlas_has_mechanic")
+    if "inactiveSlots" in tree:
+        require("observedSlots" in tree, "missing_slot_positions")
     if tree.get("partial") or "observedSlots" in tree:
         require(registry["layout"] == "vertical" and tree["status"] == "provided"
                 and tree["selections"] and tree["factIds"], "missing_observation_evidence")
@@ -152,6 +154,12 @@ def validate_tree(tree, strategy, registry):
     for selection in tree["selections"]:
         require(selection["nodeId"] in ranks and selection["rank"] <= ranks[selection["nodeId"]],
                 "invalid_node_or_rank")
+    if "inactiveSlots" in tree:
+        inactive = tree["inactiveSlots"]
+        unique(list(inactive.values()), "duplicate_inactive_node")
+        require(set(inactive.values()) <= {node["id"] for node in graph["nodes"]} - selected
+                and all(1 <= int(pos) <= len(graph["nodes"]) and int(pos) not in tree["observedSlots"]
+                        for pos in inactive), "invalid_inactive_slots")
     if "slotNodeIds" in tree:
         require("observedSlots" in tree and set(tree["slotNodeIds"]) == selected, "invalid_slot_nodes")
     if "observedSlots" in tree:

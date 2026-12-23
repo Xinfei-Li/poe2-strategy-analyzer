@@ -13,7 +13,8 @@
 <header class="hero"><div class="eyebrow">PATH OF EXILE II / STRATEGY ANALYZER</div>
 <h1>{{ data.title[locale] }}</h1>
 <div class="chips">
-  <span class="chip">{{ t('patch') }} {{ data.patchLabel or data.game.patch[locale] }} · {{ (data.leagueLabel or data.game.league)[locale] }}</span>
+  {% set league = (data.leagueLabel or data.game.league).get(locale) %}
+  <span class="chip">{{ t('patch') }} {{ data.patchLabel or data.game.patch[locale] }}{% if league and league not in ['待核实', '待核實'] %} · {{ league }}{% endif %}</span>
   {% for chip in data.guide.chips|default([]) %}<span class="chip">{{ chip[locale] | ranges }}</span>{% endfor %}
   {% set source = data.sourceLabel[locale] if data.sourceLabel else '' %}
   {% if data.author and source.startswith('BV') %}

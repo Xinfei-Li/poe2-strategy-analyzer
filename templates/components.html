@@ -50,10 +50,12 @@
       <header class="section-head"><h2>{{ badge('atlas') }}{{ t('passives') }}</h2></header>
       {% for tree in applicable %}
         <section class="tree">
+          {% if tree.nodes or tree.kind != 'atlas' %}
           <header class="tree-head">
             {{ subheading(t('atlas') if tree.kind == 'atlas' else tree.mechanic[locale]) }}
             {{ tags(tree.tags) }}
           </header>
+          {% endif %}
           {% if tree.nodes %}
             {{ diagram(tree, tree.nodes, tree.edges, '0 0 640 300') }}
             {% if template_name == 'standard-full' and tree.kind == 'atlas' %}
@@ -64,7 +66,7 @@
               {% endif %}
             {% endif %}
           {% else %}
-            <p class="quiet">{{ t(tree.status) }}</p>
+            <p class="quiet">{{ t('missing_atlas' if tree.kind == 'atlas' and tree.status == 'not_provided' else tree.status) }}</p>
           {% endif %}
         </section>
       {% endfor %}

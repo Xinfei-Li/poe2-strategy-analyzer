@@ -24,9 +24,10 @@ def atlas_diagram(graph, selections, tree):
         if "observedSlots" in tree:
             # Older observations identify lit positions without identifying their skills.
             labels = {node["id"]: node["label"] for node in nodes}
-            picked = dict(zip(tree["observedSlots"], tree.get("slotNodeIds", [])))
+            known = {int(pos): node for pos, node in tree.get("inactiveSlots", {}).items()}
+            known.update(zip(tree["observedSlots"], tree.get("slotNodeIds", [])))
             return {"slots": [{"position": i, "selected": i in tree["observedSlots"],
-                               **({"label": labels[picked[i]]} if i in picked else {})}
+                               **({"label": labels[known[i]]} if i in known else {})}
                               for i in range(1, len(nodes) + 1)]}
         return {"slots": nodes}
 

@@ -46,6 +46,7 @@
   "selected": "已选择",
   "unselected": "未选择",
   "locked": "锁定",
+  "missing_atlas": "作者未展示地图天赋，点法未知",
   "unknown": "未知",
   "master_count": "已选 {selected}／{total}",
   "economy_hint": "仅供参考，结果随样本和估价变化。",

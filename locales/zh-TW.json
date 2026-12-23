@@ -46,6 +46,7 @@
   "selected": "已選擇",
   "unselected": "未選擇",
   "locked": "鎖定",
+  "missing_atlas": "作者未展示輿圖天賦，點法未知",
   "unknown": "未知",
   "master_count": "已選 {selected}／{total}",
   "economy_hint": "僅供參考，結果隨樣本和估價變動。",
