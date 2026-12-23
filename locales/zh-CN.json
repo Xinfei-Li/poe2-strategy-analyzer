@@ -93,6 +93,7 @@
   "private_preview": "私有草稿预览",
   "core_configuration_unknown": "核心配置待确认",
   "shared_configuration": "沿用上方同名配置",
+  "observed_position": "第 {position} 格",
   "pending_node": "待核实",
   "runes": "大师天赋面板",
   "subtree": "子树",

@@ -246,12 +246,27 @@ class AtlasTests(unittest.TestCase):
         self.assertIn('版本 1.0.0c · 示例赛季</span>', self.html())
         self.assertIn('版本 1.0.0c</span>', self.html("zh-TW"))
 
+    def test_master_missing_translation_keeps_node_id(self):
+        registry = deepcopy(registry_for(self.data))
+        nodes = registry["trees"]["hilda"]["nodes"]
+        with patch("analyzer.public.registry_for", return_value=registry):
+            for node, css in zip(nodes[:2], ("lit", "dim")):
+                del node["label"]["zh-TW"]
+                self.assertIn(f'<span class="{css}">#{node["id"]} · 待核實</span>',
+                              self.html("zh-TW"))
+                self.assertIn(f'<span class="{css}">{node["label"]["zh-CN"]}</span>',
+                              self.html("zh-CN"))
+
     def test_grid_observation(self):
         panel = self.trees[-1]
         panel["observedSlots"] = [2, 8]
-        self.assertEqual(self.html().count('<span class="lit"></span>'), 2)
-        self.assertEqual(self.html().count('<span class="dim"></span>'), 10)
+        for locale in ("zh-CN", "zh-TW"):
+            html = self.html(locale)
+            for pos in panel["observedSlots"]:
+                self.assertIn(f'<span class="lit">第 {pos} 格</span>', html)
+            self.assertEqual(html.count('<span class="dim"></span>'), 10)
         panel["slotNodeIds"] = [x["nodeId"] for x in reversed(panel["selections"])]
+        self.assertNotIn('<span class="lit">第 ', self.html())
         self.assertNotIn('<span class="lit"></span>', self.html())
         panel["inactiveSlots"] = {"1": "HildaKeystone2"}
         for locale in ("zh-CN", "zh-TW"):
