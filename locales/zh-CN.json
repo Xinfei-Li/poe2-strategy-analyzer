@@ -58,6 +58,7 @@
   "known_costs": "已知成本",
   "net_regular": "常规净值",
   "net_jackpot": "净值（含惊喜掉落）",
+  "author_hourly_floor": "作者自述每小时收益下限",
   "hourly_income": "每小时收益",
   "hourly_regular": "常规每小时收益",
   "hourly_jackpot": "每小时收益（含惊喜掉落）",

@@ -57,6 +57,7 @@
   "known_costs": "Known costs",
   "net_regular": "Net, regular drops",
   "net_jackpot": "Net with jackpot drops",
+  "author_hourly_floor": "Author-reported minimum hourly income",
   "hourly_income": "Hourly income",
   "hourly_regular": "Regular per hour",
   "hourly_jackpot": "Per hour with jackpot drops",

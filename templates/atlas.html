@@ -85,7 +85,7 @@
           {% elif tree.nodes or kind != 'atlas' %}{{ tags(tree.tags) }}{% endif %}
         </section>
         {% for note in tree.details | default([]) if (tree.nodes or kind != 'atlas') and note.provenance == 'not_provided' and has_value(note.text[locale]) %}
-          <aside class="panel tree-note">{{ badge('cautions', true) }}{% if note.label is defined %}{{ note.label[locale] }} · {% endif %}{{ note.text[locale] | ranges }}</aside>
+          <aside class="panel tree-note">{{ badge('cautions', true) }}{% if note.label is defined %}{{ editorial(note.label[locale]) }} · {% endif %}{{ note.text[locale] | ranges }}</aside>
         {% endfor %}
       {% endfor %}
     {% endfor %}

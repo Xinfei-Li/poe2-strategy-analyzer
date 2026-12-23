@@ -158,19 +158,15 @@ def render_html(data, template_name, locale, messages):
             raise ContractError(f"missing_translation ({locale}, {key})")
         return messages[key].format(**values)
 
-    def localized_copy(value):
-        # Normalize legacy display text without rewriting evidence or review input.
-        if isinstance(value, list):
-            return [localized_copy(item) for item in value]
-        if isinstance(value, dict):
-            if isinstance(value.get(locale), str):
-                text = re.sub(r"作者[时時]薪下限", t("hourly_income") + "下限", value[locale])
-                return {**value, locale: re.sub(r"[时時]薪", t("hourly_income"), text)}
-            return {key: localized_copy(item) for key, item in value.items()}
-        return value
-
-    if locale in ("zh-CN", "zh-TW"):
-        data = localized_copy(data)
+    def editorial(text):
+        # Only explicit template call sites opt in. Preserve embedded quotations.
+        if locale not in ("zh-CN", "zh-TW") or not re.search(r"[时時]薪", text):
+            return text
+        if text in ("作者时薪下限", "作者時薪下限"):
+            return t("author_hourly_floor")
+        parts = re.split(r"""(「[^」]*」|『[^』]*』|“[^”]*”|‘[^’]*’|"[^"]*"|'[^']*')""", text)
+        parts[::2] = [re.sub(r"[时時]薪", t("hourly_income"), part) for part in parts[::2]]
+        return "".join(parts)
 
     def has_value(value):
         return value.strip() not in ("", t("not_provided"), t("unknown"))
@@ -206,7 +202,7 @@ def render_html(data, template_name, locale, messages):
         data=data, template_name=template_name, template_label=TEMPLATES[template_name][1],
         has_value=has_value, visible_rows=visible_rows, grouped_filters=grouped_filters,
         guide_font=guide_font(locale),
-        icons=data.get("_icons", {}), locale=locale, t=t, date=date, number=format_number,
+        icons=data.get("_icons", {}), locale=locale, t=t, editorial=editorial, date=date, number=format_number,
     )
 
 

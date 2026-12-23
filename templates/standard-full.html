@@ -64,5 +64,5 @@
   {{ notes('highlights', data.highlights) }}
   {% include 'economy.html' %}
   {{ notes('cautions', data.cautions) }}
-  {% if data.guide.disclosure is defined %}<div class="alert">{{ data.guide.disclosure[locale] | ranges }}</div>{% endif %}
+  {% if data.guide.disclosure is defined %}<div class="alert">{{ editorial(data.guide.disclosure[locale]) | ranges }}</div>{% endif %}
 {% endblock %}
