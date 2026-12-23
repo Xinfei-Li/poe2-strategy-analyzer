@@ -123,6 +123,8 @@ ENV.globals["badge_uri"] = badge_uri
 
 def protect_ranges(text):
     pattern = r"(?<![\d.])\d+(?:\.\d+)?%?\s*[–—~～至-]\s*\d+(?:\.\d+)?%?(?: ?(?:次|枚|块|塊|级|級|个|個|混沌石|神圣石|神聖石))?"
+    # Keep short CJK terms and signed modifiers together at line breaks.
+    pattern += r"|怪物|每[颗顆]|[等阶階][级級]|[几機]率|[词詞][缀綴]|稀有度|深[渊淵]|[+−]\d+(?:\.\d+)?%?"
     return Markup(re.sub(pattern, r'<span class="num-range">\g<0></span>', str(escape(text))))
 
 

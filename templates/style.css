@@ -169,8 +169,10 @@ body h2 .emblem{flex:none;width:39px;height:39px}
 .atlas-dot.lit circle {stroke:var(--gold)}
 
 .chip.video-credit{flex-basis:100%;border:none;background:none;padding:0}
-.line>.key{min-width:5em;flex-shrink:0}
-.val,.lede,.node-name,.tree-note,.update,.line{ text-wrap:pretty }
+.line>.key,.step>.key{min-width:5em;flex-shrink:0}
+.economy .panel.full .line>.key{min-width:6em}
+.metrics>.metric:only-child{grid-column:1/-1}
+.val,.lede,.node-name,.tree-note,.update,.line{ text-wrap:balance }
 body .signature .tiny,body .watermark .watermark-project{font-size:24px;color:#e1dac9}
 .hourly,.update{padding:22px 30px;margin:16px 0;border:2px solid #856743;border-radius:10px;background:#28231e;font-size:30px;line-height:1.5}
 .hourly b,.update b,.notice{background:#563723;color:#ffdda0;padding:3px 12px;border-radius:6px}
