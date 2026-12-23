@@ -186,6 +186,22 @@ class AtlasTests(unittest.TestCase):
             for locale in ("zh-CN", "zh-TW"):
                 page.set_content(self.html(locale))
                 page.evaluate("document.fonts.ready")
+                dots = page.evaluate("""() => {
+                    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+                    const widths = [];
+                    for (let n; (n = walker.nextNode());) {
+                        for (const {index: i} of n.data.matchAll(/[·・]/g)) {
+                            if (n.data.slice(i-1,i+2) !== " · ") return [];
+                            const r = document.createRange();
+                            r.setStart(n, i);
+                            r.setEnd(n, i+1);
+                            widths.push(r.getBoundingClientRect().width / parseFloat(getComputedStyle(n.parentElement).fontSize));
+                        }
+                    }
+                    return widths;
+                }""")
+                self.assertGreaterEqual(len(dots), 3)
+                self.assertTrue(all(0.15 < w < 0.5 for w in dots), dots)
                 self.assertTrue(page.locator(".rate-notes, .rate-notes small").evaluate_all(
                     "els => els.length === 2 && els.every(el => getComputedStyle(el).textAlign === 'left')"))
                 self.assertEqual(page.locator("section h2").count(), page.locator("h2 > .emblem").count())
@@ -596,10 +612,18 @@ class AtlasTests(unittest.TestCase):
         for tree in public_strategy(validate(self.data))["trees"][:2]:
             source = next(t for t in self.trees if t["kind"] == tree["kind"])
             expected = {s["nodeId"]: s["choice"] for s in source["selections"] if "choice" in s}
-            self.assertTrue(expected)
             graph = tree["diagram"]
+            self.assertEqual(set(expected), {p["id"] for p in graph["points"] if p.get("major")})
+            self.assertEqual(len(expected), 30 if tree["kind"] == "atlas" else 4)
             self.assertEqual({p["id"]: p["number"] for p in graph["points"] if "number" in p}, expected)
-            self.assertEqual({p["id"] for p in graph["legend"] if p["important"]}, set(expected))
+            important = [p for p in graph["legend"] if p["important"]]
+            self.assertEqual({p["id"] for p in important},
+                             {s["nodeId"] for s in source["selections"] if s["important"]})
+            self.assertEqual(len(important), 4 if tree["kind"] == "atlas" else 3)
+            for loc in ("zh-CN", "zh-TW"):
+                notes = {p["note"]["text"][loc] for p in important}
+                self.assertEqual(len(notes), len(important))
+                self.assertTrue(all(any(c.isdigit() for c in note) for note in notes))
         for locale in ("zh-CN", "zh-TW"):
             notes = self.html(locale).split('class="rate-notes">')[1].split("</div>")[0]
             self.assertNotIn("·", notes)

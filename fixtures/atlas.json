@@ -244,20 +244,70 @@
       }
     },
     {
-      "id": "atlas-options",
+      "id": "effect-39487",
       "text": {
-        "zh-CN": "圆内数字表示所选项。",
-        "zh-TW": "圓內數字表示所選項。"
+        "zh-CN": "遇到狂野鬼灵的几率提高 100%。被其附身的怪物掉落物品稀有度提高 15%。",
+        "zh-TW": "遇到野性魂靈的機率增加 100%。被其附身的怪物掉落物品稀有度增加 15%。"
       },
       "provenance": "source_confirmed",
       "confidence": null,
       "evidenceIds": []
     },
     {
-      "id": "breach-options",
+      "id": "effect-63810",
       "text": {
-        "zh-CN": "遇到顺路的裂隙再开启。",
-        "zh-TW": "遇到順路的裂痕再開啟。"
+        "zh-CN": "强效身躯精华和完美身躯精华的掉落几率提高 150%。",
+        "zh-TW": "找到高階肉體精髓和完美肉體精髓的機率增加 150%。"
+      },
+      "provenance": "source_confirmed",
+      "confidence": null,
+      "evidenceIds": []
+    },
+    {
+      "id": "effect-54341",
+      "text": {
+        "zh-CN": "2 群随机怪物守卫召唤法阵的符文。",
+        "zh-TW": "2 群隨機怪物看守召喚法陣的符文。"
+      },
+      "provenance": "source_confirmed",
+      "confidence": null,
+      "evidenceIds": []
+    },
+    {
+      "id": "effect-1242",
+      "text": {
+        "zh-CN": "盗贼流放者使用智慧装备的几率提高 100%。智慧型盗贼流放者的掉落物品稀有度提高 20%。",
+        "zh-TW": "盜賊流亡者使用智慧裝備的機率增加 100%。智慧型盜賊流亡者的掉落物品稀有度增加 20%。"
+      },
+      "provenance": "source_confirmed",
+      "confidence": null,
+      "evidenceIds": []
+    },
+    {
+      "id": "effect-4871",
+      "text": {
+        "zh-CN": "丰裕孕育赠礼的掉落几率提高 100%。",
+        "zh-TW": "找到奢華之胎贈的機率增加 100%。"
+      },
+      "provenance": "source_confirmed",
+      "confidence": null,
+      "evidenceIds": []
+    },
+    {
+      "id": "effect-57514",
+      "text": {
+        "zh-CN": "裂隙中的怪物群落规模提高 15%。",
+        "zh-TW": "裂痕怪物群大小增加 15%。"
+      },
+      "provenance": "source_confirmed",
+      "confidence": null,
+      "evidenceIds": []
+    },
+    {
+      "id": "effect-63846",
+      "text": {
+        "zh-CN": "破解裂隙要塞时，为一张已破解的地图增加 1 条词缀。",
+        "zh-TW": "揭露裂痕據點時，為一張已揭露的地圖新增 1 條詞綴。"
       },
       "provenance": "source_confirmed",
       "confidence": null,
@@ -283,96 +333,489 @@
           {
             "nodeId": "10745",
             "rank": 1,
-            "factId": "atlas-options",
+            "factId": "f2",
             "important": false
           },
           {
             "nodeId": "53033",
             "rank": 1,
-            "factId": "atlas-options",
+            "factId": "f2",
             "important": false
           },
           {
             "nodeId": "46509",
             "rank": 1,
-            "factId": "atlas-options",
+            "factId": "f2",
             "important": false
           },
           {
             "nodeId": "47296",
             "rank": 1,
-            "factId": "atlas-options",
+            "factId": "f2",
             "important": false
           },
           {
             "nodeId": "9447",
             "rank": 1,
-            "factId": "atlas-options",
+            "factId": "f2",
             "important": false
           },
           {
             "nodeId": "53605",
             "rank": 1,
-            "factId": "atlas-options",
+            "factId": "f2",
             "important": false
           },
           {
             "nodeId": "62781",
             "rank": 1,
-            "factId": "atlas-options",
+            "factId": "f2",
             "important": false
           },
           {
             "nodeId": "63810",
             "rank": 1,
-            "factId": "atlas-options",
+            "factId": "effect-63810",
+            "important": true,
             "choice": 1
           },
           {
             "nodeId": "39487",
             "rank": 1,
-            "factId": "atlas-options",
+            "factId": "effect-39487",
+            "important": true,
             "choice": 2
           },
           {
             "nodeId": "1963",
             "rank": 1,
-            "factId": "atlas-options",
+            "factId": "f2",
             "important": false
           },
           {
             "nodeId": "8064",
             "rank": 1,
-            "factId": "atlas-options",
+            "factId": "f2",
             "important": false
           },
           {
             "nodeId": "1242",
             "rank": 1,
-            "factId": "atlas-options",
+            "factId": "effect-1242",
+            "important": true,
             "choice": 3
           },
           {
             "nodeId": "26077",
             "rank": 1,
-            "factId": "atlas-options",
+            "factId": "f2",
             "important": false
           },
           {
             "nodeId": "47355",
             "rank": 1,
-            "factId": "atlas-options",
+            "factId": "f2",
             "important": false
           },
           {
             "nodeId": "54341",
             "rank": 1,
-            "factId": "atlas-options",
+            "factId": "effect-54341",
+            "important": true,
+            "choice": 2
+          },
+          {
+            "nodeId": "717",
+            "rank": 1,
+            "factId": "f2",
+            "important": false,
+            "choice": 2
+          },
+          {
+            "nodeId": "1621",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "2427",
+            "rank": 1,
+            "factId": "f2",
+            "important": false,
+            "choice": 1
+          },
+          {
+            "nodeId": "5401",
+            "rank": 1,
+            "factId": "f2",
+            "important": false,
+            "choice": 2
+          },
+          {
+            "nodeId": "8652",
+            "rank": 1,
+            "factId": "f2",
+            "important": false,
+            "choice": 4
+          },
+          {
+            "nodeId": "9153",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "9735",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "13897",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "14472",
+            "rank": 1,
+            "factId": "f2",
+            "important": false,
+            "choice": 1
+          },
+          {
+            "nodeId": "14747",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "16378",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "16758",
+            "rank": 1,
+            "factId": "f2",
+            "important": false,
+            "choice": 2
+          },
+          {
+            "nodeId": "16895",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "17073",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "17096",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "20023",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "20254",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "21512",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "23554",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "23851",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "25768",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "26531",
+            "rank": 1,
+            "factId": "f2",
+            "important": false,
+            "choice": 3
+          },
+          {
+            "nodeId": "26988",
+            "rank": 1,
+            "factId": "f2",
+            "important": false,
+            "choice": 5
+          },
+          {
+            "nodeId": "28472",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "29194",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "30270",
+            "rank": 1,
+            "factId": "f2",
+            "important": false,
+            "choice": 2
+          },
+          {
+            "nodeId": "32649",
+            "rank": 1,
+            "factId": "f2",
+            "important": false,
+            "choice": 1
+          },
+          {
+            "nodeId": "33009",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "33910",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "35272",
+            "rank": 1,
+            "factId": "f2",
+            "important": false,
+            "choice": 3
+          },
+          {
+            "nodeId": "35292",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "35678",
+            "rank": 1,
+            "factId": "f2",
+            "important": false,
+            "choice": 1
+          },
+          {
+            "nodeId": "36527",
+            "rank": 1,
+            "factId": "f2",
+            "important": false,
+            "choice": 2
+          },
+          {
+            "nodeId": "38378",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "39067",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "39795",
+            "rank": 1,
+            "factId": "f2",
+            "important": false,
+            "choice": 3
+          },
+          {
+            "nodeId": "40290",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "41094",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "43159",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "45387",
+            "rank": 1,
+            "factId": "f2",
+            "important": false,
+            "choice": 4
+          },
+          {
+            "nodeId": "45795",
+            "rank": 1,
+            "factId": "f2",
+            "important": false,
+            "choice": 1
+          },
+          {
+            "nodeId": "45829",
+            "rank": 1,
+            "factId": "f2",
+            "important": false,
+            "choice": 3
+          },
+          {
+            "nodeId": "47897",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "49430",
+            "rank": 1,
+            "factId": "f2",
+            "important": false,
+            "choice": 1
+          },
+          {
+            "nodeId": "50672",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "52081",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "52474",
+            "rank": 1,
+            "factId": "f2",
+            "important": false,
+            "choice": 2
+          },
+          {
+            "nodeId": "53343",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "54111",
+            "rank": 1,
+            "factId": "f2",
+            "important": false,
+            "choice": 3
+          },
+          {
+            "nodeId": "54245",
+            "rank": 1,
+            "factId": "f2",
+            "important": false,
+            "choice": 1
+          },
+          {
+            "nodeId": "55675",
+            "rank": 1,
+            "factId": "f2",
+            "important": false,
+            "choice": 4
+          },
+          {
+            "nodeId": "56321",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "56668",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "58273",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "58856",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "59620",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "62587",
+            "rank": 1,
+            "factId": "f2",
+            "important": false,
+            "choice": 1
+          },
+          {
+            "nodeId": "64253",
+            "rank": 1,
+            "factId": "f2",
+            "important": false,
+            "choice": 3
+          },
+          {
+            "nodeId": "64675",
+            "rank": 1,
+            "factId": "f2",
+            "important": false,
+            "choice": 1
+          },
+          {
+            "nodeId": "64838",
+            "rank": 1,
+            "factId": "f2",
+            "important": false,
             "choice": 2
           }
         ],
         "factIds": [
-          "atlas-options"
+          "effect-1242",
+          "effect-39487",
+          "effect-54341",
+          "effect-63810"
         ]
       },
       {
@@ -386,84 +829,204 @@
           {
             "nodeId": "1686",
             "rank": 1,
-            "factId": "breach-options",
+            "factId": "f2",
             "important": false
           },
           {
             "nodeId": "48183",
             "rank": 1,
-            "factId": "breach-options",
+            "factId": "f2",
             "important": false
           },
           {
             "nodeId": "13553",
             "rank": 1,
-            "factId": "breach-options",
+            "factId": "f2",
             "important": false
           },
           {
             "nodeId": "18365",
             "rank": 1,
-            "factId": "breach-options",
+            "factId": "f2",
             "important": false
           },
           {
             "nodeId": "4871",
             "rank": 1,
-            "factId": "breach-options",
+            "factId": "effect-4871",
+            "important": true,
             "choice": 1
           },
           {
             "nodeId": "24392",
             "rank": 1,
-            "factId": "breach-options",
+            "factId": "f2",
             "important": false
           },
           {
             "nodeId": "63809",
             "rank": 1,
-            "factId": "breach-options",
+            "factId": "f2",
             "important": false
           },
           {
             "nodeId": "52664",
             "rank": 1,
-            "factId": "breach-options",
+            "factId": "f2",
             "important": false
           },
           {
             "nodeId": "63846",
             "rank": 1,
-            "factId": "breach-options",
+            "factId": "effect-63846",
+            "important": true,
             "choice": 2
           },
           {
             "nodeId": "28090",
             "rank": 1,
-            "factId": "breach-options",
+            "factId": "f2",
             "important": false
           },
           {
             "nodeId": "53394",
             "rank": 1,
-            "factId": "breach-options",
+            "factId": "f2",
             "important": false
           },
           {
             "nodeId": "24877",
             "rank": 1,
-            "factId": "breach-options",
+            "factId": "f2",
             "important": false
           },
           {
             "nodeId": "57514",
             "rank": 1,
-            "factId": "breach-options",
+            "factId": "effect-57514",
+            "important": true,
             "choice": 3
+          },
+          {
+            "nodeId": "2691",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "4050",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "7110",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "12042",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "12119",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "16962",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "17695",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "21252",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "24620",
+            "rank": 1,
+            "factId": "f2",
+            "important": false,
+            "choice": 2
+          },
+          {
+            "nodeId": "24869",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "25547",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "28372",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "29245",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "29987",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "36793",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "52868",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "53248",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "56019",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "63540",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
           }
         ],
         "factIds": [
-          "breach-options"
+          "effect-4871",
+          "effect-57514",
+          "effect-63846"
         ]
       },
       {
