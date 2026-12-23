@@ -30,9 +30,28 @@ class AtlasTests(unittest.TestCase):
         for loc, term in (("zh-CN", "每小时收益"), ("zh-TW", "每小時收益")):
             html = render_html(data, "standard-full", loc, get_locales()[loc])
             self.assertNotRegex(html, "[时時]薪")
-            self.assertIn(">" + term + "下限<", html)
+            self.assertIn(">作者自述" + term + "下限<", html)
             self.assertIn(term + "估算", html)
         self.assertEqual(before, data)
+
+    def test_hourly_income_preserves_source_and_quotes(self):
+        data = public_strategy(validate(self.data))
+        for loc, original, replacement in (("zh-CN", "时薪", "每小时收益"),
+                                           ("zh-TW", "時薪", "每小時收益")):
+            with self.subTest(locale=loc):
+                data["title"] = {loc: original + "攻略"}
+                data["sourceLabel"] = {loc: original + "原片"}
+                data["author"] = original + "玩家"
+                data["guide"]["summary"] = {loc: original + "估算，原话「" + original + "」"}
+                stat = next(i for i in data["income"] if i.get("group") == "stat")
+                stat["text"] = {loc: original + "原文"}
+                html = render_html(data, "standard-full", loc, get_locales()[loc])
+                for text in ("攻略", "原片", "玩家", "原文"):
+                    self.assertIn(original + text, html)
+                self.assertIn(replacement + "估算，原话「" + original + "」", html)
+                data["sourceLabel"] = {loc: "BV1234567890"}
+                html = render_html(data, "standard-full", loc, get_locales()[loc])
+                self.assertIn(original + "玩家 · BV1234567890", html)
 
     def test_missing_atlas_omits_empty_chart_legend(self):
         self.trees[0].update(status="not_provided", selections=[], factIds=[],

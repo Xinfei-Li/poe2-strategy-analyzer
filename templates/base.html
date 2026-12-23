@@ -15,7 +15,7 @@
 <div class="chips">
   {% set league = (data.leagueLabel or data.game.league).get(locale) %}
   <span class="chip">{{ t('patch') }} {{ data.patchLabel or data.game.patch[locale] }}{% if league and league not in ['待核实', '待核實'] %} · {{ league }}{% endif %}</span>
-  {% for chip in data.guide.chips|default([]) %}<span class="chip">{{ chip[locale] | ranges }}</span>{% endfor %}
+  {% for chip in data.guide.chips|default([]) %}<span class="chip">{{ editorial(chip[locale]) | ranges }}</span>{% endfor %}
   {% set source = data.sourceLabel[locale] if data.sourceLabel else '' %}
   {% if data.author and source.startswith('BV') %}
   <span class="chip video-credit" data-reference="{{ '影片' if locale == 'zh-TW' else '视频' }} {{ source }}"><span>{{ data.author }} · {{ source }}</span></span>
@@ -24,7 +24,7 @@
   {% endif %}
 </div>
 {% if data.demo %}<div class="demo">{{ t('data_demo') }}</div>{% endif %}
-{% if data.guide.summary is defined %}<p class="lede">{{ data.guide.summary[locale] | ranges }}</p>{% endif %}
+{% if data.guide.summary is defined %}<p class="lede">{{ editorial(data.guide.summary[locale]) | ranges }}</p>{% endif %}
 </header>
 {% block modules %}{% endblock %}
 <footer class="footer">
