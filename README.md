@@ -56,7 +56,7 @@ Set-Location $work
 
 感谢 [PoE2DB](https://poe2db.tw/tw/atlas-skill-tree/) 提供 1.0 地图天赋的坐标、连线和简繁名称。公开规则包 [atlas.json](registry/1.0/atlas.json) 的 sources 列出数据地址。游戏内容权利归其权利人，项目与 GGG 无隶属关系。
 
-[简体示例](docs/examples/standard-full.zh-CN.png) · [繁體範例](docs/examples/standard-full.zh-TW.png) 使用 `python -m analyzer render fixtures/atlas.json --out example-output` 生成。这是一套覆盖 v2 全部模块的合成示例。先看每小时收益大卡下的假设，再读首节前独立的作者更新卡，最后对照天赋、配置、攻坚和收益明细。每小时收益居中，假设和依据在分隔线下左对齐。合成示例的主树和裂隙子树分别标出 30 个和 4 个多选节点的选项。亮框对应图例中的重要节点，名称下方列出该选项的效果。示例采用默认配置，以文字显示通货。
+[简体示例](docs/examples/standard-full.zh-CN.png) · [繁體範例](docs/examples/standard-full.zh-TW.png) 使用 `python -m analyzer render fixtures/atlas.json --out example-output` 生成。这是一套覆盖 v2 全部模块的合成示例。先读作者更新卡，核对路线变化，再看每小时收益大卡下的假设，最后对照天赋、配置、攻坚和收益明细。每小时收益居中，假设和依据在分隔线下左对齐。合成示例的主树和裂隙子树分别标出 30 个和 4 个多选节点的选项。亮框对应图例中的重要节点，名称下方列出该选项的效果。示例采用默认配置，以文字显示通货。
 
 只有合成示例（`demo=true`）的中文标题和正文统一使用内置字体。真实攻略的标题和部分正文使用系统字体，字形和换行可能与示例不同。
 
@@ -122,4 +122,4 @@ python -m analyzer render my-strategy.json --icon-dir ./my-icons --out guide
 
 玩法名作为居中标题。用 `guide.summary` 写具体路线。可选 `guide.authorUpdate` 在首节之前呈现更正，原始配置仍按原样展示。
 
-可选 `guide.hourly` 将每小时收益放在首卡。`scope` 写明范围及成本，`note` 写一行依据。作者提供时用 `factId` 指向有金额的收益事实，来源仅允许 `source_confirmed` 或 `author_supplement`。仅作者提供的单一金额可设 `floor: true` 表示下限，不能与区间或情景同时使用。缺少直接报价时可提供 `scenario`，用同一配置、同日同服单价 `priceMin`、`priceMax`，平均每图数量 `unitsPerMap`，币种 `currency` 和假设每图分钟 `minutes`。每小时毛值按数量乘单价乘 60 除以分钟，向外保留一位小数。缺少取价依据时不要填情景数字。
+可选 `guide.hourly` 用大卡展示每小时收益。`scope` 写明范围及成本，`note` 写一行依据。作者提供时用 `factId` 指向有金额的收益事实，来源仅允许 `source_confirmed` 或 `author_supplement`。仅作者提供的单一金额可设 `floor: true` 表示下限，不能与区间或情景同时使用。缺少直接报价时可提供 `scenario`，用同一配置、同日同服单价 `priceMin`、`priceMax`，平均每图数量 `unitsPerMap`，币种 `currency` 和假设每图分钟 `minutes`。每小时毛值按数量乘单价乘 60 除以分钟，向外保留一位小数。缺少取价依据时不要填情景数字。
