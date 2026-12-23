@@ -194,5 +194,6 @@ body .signature .tiny,body .watermark .watermark-project{font-size:24px;color:#e
 
 /* Keep downloadable examples reproducible without regional Windows font packs. */
 body:has(.hero .demo) {--heading:"Guide Sans",sans-serif;font-family:"Guide Sans",sans-serif}
+body:has(.hero .demo) .money {font-family:Georgia,"Guide Sans",serif}
 body:has(.hero .demo) .watermark-author {font-family:"Guide Sans",sans-serif}
 .allocation.rune .line {column-gap:24px}
