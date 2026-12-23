@@ -15,7 +15,12 @@
     <div class="metrics">
       {% for item in totals %}
         <div class="metric"><div class="label">{{ editorial(item.label[locale]) if item.label is defined else t('author_reported') }}</div>
-          {% if item.amount is defined %}{{ money(item.amount, item.currency, item.amountMax | default(none)) }}{% endif %}
+          {% if item.amount is defined %}
+            {{ money(item.amount, item.currency, item.amountMax | default(none)) }}
+          {% else %}
+            <div class="val">{{ item.text[locale] | ranges }}</div>
+          {% endif %}
+          {{ tags([item.provenance]) }}
         </div>
       {% endfor %}
     </div>

@@ -112,4 +112,4 @@ python -m analyzer render my-strategy.json --icon-dir ./my-icons --out guide
 
 新攻略按策略内容填写 `guide.profile`，其中 `activity` 为玩法名，`difficulty` 和 `investment` 分别为推断的难度和投入。三项均为本地化文本，见 `fixtures/atlas.json`。渲染时自动标明推断。旧数据没有 profile 时保留 chips。阶级和做图要求写入 maps 引用的事实。
 
-每个收益区间使用一条 `group: stat` 收益事实，填 `amount` 为下限、`amountMax` 为严格大于下限的上限，通货共用 `currency`。将估算依据、单位和时间范围写入 `guide.disclosure`。卡下不再显示事实原文，原文保存在公开 JSON 中。
+每个收益区间使用一条 `group: stat` 收益事实，填 `amount` 为下限、`amountMax` 为严格大于下限的上限，通货共用 `currency`。将估算依据、单位和时间范围写入 `guide.disclosure`。有金额时卡片保留推断、未提供或冲突徽章，说明原文保存在公开 JSON 中。没有金额的 stat 卡片直接显示说明文字。

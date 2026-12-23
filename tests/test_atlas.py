@@ -21,6 +21,30 @@ class AtlasTests(unittest.TestCase):
         return render_html(public_strategy(validate(self.data)), "standard-full",
                            locale, get_locales()[locale])
 
+    def test_income_metric_badges(self):
+        fact = next(x for x in self.data["facts"] if x["id"] == "example-divine")
+        fact.update(amount=25, amountMax=30)
+        for provenance in ("ai_inferred", "not_provided", "conflicting"):
+            fact["provenance"] = provenance
+            for locale in ("zh-CN", "zh-TW"):
+                with self.subTest(locale=locale, provenance=provenance):
+                    card = self.html(locale).split('<div class="metric">')[1].split("</strong>", 1)
+                    self.assertIn("25–30", card[0])
+                    tag = get_locales()[locale][provenance]
+                    self.assertIn(f'<span class="tag {provenance}">{tag}</span>', card[1].split("</div>")[0])
+                    self.assertNotIn(fact["text"][locale], card[0])
+
+    def test_text_only_income_metric(self):
+        fact = next(x for x in self.data["facts"] if x["id"] == "example-divine")
+        del fact["amount"], fact["currency"]
+        fact.update(provenance="not_provided", text={"zh-CN": "未统计单轮净收益", "zh-TW": "未統計單輪淨收益"})
+        for locale in ("zh-CN", "zh-TW"):
+            with self.subTest(locale=locale):
+                card = self.html(locale).split('<div class="metric">')[1]
+                self.assertIn(fact["text"][locale], card)
+                self.assertIn('class="tag not_provided"', card)
+                self.assertNotIn('class="money"', card)
+
     def test_guide_range_and_header(self):
         fact = next(x for x in self.data["facts"] if x["id"] == "example-divine")
         fact.update(amount=25, amountMax=30)

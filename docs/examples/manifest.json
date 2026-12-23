@@ -1,14 +1,14 @@
 {
-  "productCommit": "f9b1a0ae2dd4b352b93432188c2b4032a6624022",
+  "productCommit": "936d5cc27eac8d176ba100c7f84b6928bfb6fc3c",
   "iconSha256": {},
-  "rendererVersion": "1.2.8",
+  "rendererVersion": "1.2.9",
   "strategySchemaVersion": "1.1.0",
   "registryVersion": "atlas-1",
   "demo": true,
   "reviewStatus": "not_reviewed",
   "analysisCalls": 0,
   "networkRequests": 0,
-  "exportedAt": "2026-12-23T14:00:04.803846+00:00",
+  "exportedAt": "2026-12-23T14:17:58.642065+00:00",
   "environment": {
     "python": "3.13.3",
     "chromium": "153.0.8010.12",
