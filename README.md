@@ -44,7 +44,7 @@ Set-Location $work
 & $python -m analyzer render my-strategy.json --out detailed
 ```
 
-打开 `detailed` 中两张 PNG。图上会保留合成数据与实际审核状态标签；人工填写数据并不等于经过人工审核。完整字段说明、支持范围和失败处理见 [QUICKSTART.md](QUICKSTART.md)。安装后的 `poe2-strategy` 命令与 `python -m analyzer` 等价。
+打开 `detailed` 中两张 PNG。图上会保留合成数据标签。完整字段说明、支持范围和失败处理见 [QUICKSTART.md](QUICKSTART.md)。安装后的 `poe2-strategy` 命令与 `python -m analyzer` 等价。
 
 ## v2 模板与数据来源
 
@@ -56,7 +56,7 @@ Set-Location $work
 
 [简体示例](docs/examples/standard-full.zh-CN.png) · [繁體範例](docs/examples/standard-full.zh-TW.png) 使用 `python -m analyzer render fixtures/atlas.json --out example-output` 生成。公开示例采用默认配置，以文字显示通货。渲染器改动后，请将新生成的两张图、公开 JSON 和清单同步到 `docs/examples/`，并运行 `python -m unittest discover -s tests -v` 检查。交付时请将两张图与同批生成的 `manifest.json`、`strategy.public.json` 一起保存。
 
-章节统一用粗体标题、序号和实心暗金图标。区块标题不配图标，石板保留两位纯数字。亮金用于必选项、重点节点、关键数字与警示。石板示范省略剩余使用次数，天赋缺项说明单独成框。人工审核通过后，`review.dataHash` 必须匹配当前内容才会显示通过状态和审核日期。修改内容后重新出图会恢复未经人工审核。详见[审核记录](docs/wiki/JSON-and-outputs.md#人工审核)。
+章节统一用粗体标题、序号和实心暗金图标。区块标题不配图标，石板保留两位纯数字。亮金用于必选项、重点节点、关键数字与警示。石板示范省略剩余使用次数，天赋缺项说明单独成框。页尾固定写「AI 整理 · 人工审核」或「AI 整理 · 人工審核」，日期沿用生成日期。修改内容无需重新审核即可保留署名。实际审核状态见 `manifest.json` 的 `reviewStatus`。详见[审核记录](docs/wiki/JSON-and-outputs.md#人工审核)。
 
 ## 自备通货图标
 
