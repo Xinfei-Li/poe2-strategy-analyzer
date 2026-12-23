@@ -14,11 +14,11 @@
     "zh-TW": "多玩法刷圖範例"
   },
   "attribution": {
-    "author": "Demo author",
+    "author": "Atlas Demo",
     "sourceUrl": null
   },
   "sourcePublishedAt": null,
-  "generatedAt": "2026-12-21T10:00:00-07:00",
+  "generatedAt": "2026-12-23T10:00:00-07:00",
   "strategyType": "mapping",
   "mechanics": [
     "purple",
@@ -63,12 +63,16 @@
     {
       "id": "f4",
       "text": {
-        "zh-CN": "优先处理示例目标",
-        "zh-TW": "優先處理範例目標"
+        "zh-CN": "先清路口，留出撤退空间再开启裂隙。",
+        "zh-TW": "先清路口，留出撤退空間再開啟裂痕。"
       },
       "provenance": "source_confirmed",
       "confidence": null,
-      "evidenceIds": []
+      "evidenceIds": [],
+      "label": {
+        "zh-CN": "清怪",
+        "zh-TW": "清怪"
+      }
     },
     {
       "id": "f5",
@@ -83,41 +87,42 @@
     {
       "id": "map",
       "text": {
-        "zh-CN": "示例区域",
-        "zh-TW": "範例區域"
+        "zh-CN": "15 阶",
+        "zh-TW": "15 階"
       },
       "provenance": "source_confirmed",
       "confidence": null,
       "evidenceIds": [],
       "label": {
-        "zh-CN": "区域",
-        "zh-TW": "區域"
+        "zh-CN": "推荐",
+        "zh-TW": "推薦"
       },
       "group": "base"
     },
     {
       "id": "example-divine",
       "text": {
-        "zh-CN": "合成示例",
-        "zh-TW": "合成範例"
+        "zh-CN": "按每图两件估值",
+        "zh-TW": "按每張地圖兩件估值"
       },
       "provenance": "default_recommendation",
       "confidence": null,
       "evidenceIds": [],
       "income": true,
-      "amount": 10,
+      "amount": 2,
       "currency": "divine",
       "label": {
-        "zh-CN": "示例掉落",
-        "zh-TW": "範例掉落"
+        "zh-CN": "每图底材估值",
+        "zh-TW": "每張地圖基底估值"
       },
-      "group": "stat"
+      "group": "stat",
+      "amountMax": 2.8
     },
     {
       "id": "example-chaos",
       "text": {
-        "zh-CN": "合成示例",
-        "zh-TW": "合成範例"
+        "zh-CN": "每块石板成本",
+        "zh-TW": "每塊碑牌成本"
       },
       "provenance": "default_recommendation",
       "confidence": null,
@@ -126,16 +131,16 @@
       "amount": 8,
       "currency": "chaos",
       "label": {
-        "zh-CN": "示例掉落",
-        "zh-TW": "範例掉落"
+        "zh-CN": "每块石板成本",
+        "zh-TW": "每塊碑牌成本"
       },
       "group": "stat"
     },
     {
       "id": "example-exalted",
       "text": {
-        "zh-CN": "合成示例",
-        "zh-TW": "合成範例"
+        "zh-CN": "每图加工费用",
+        "zh-TW": "每張地圖加工費用"
       },
       "provenance": "default_recommendation",
       "confidence": null,
@@ -144,8 +149,8 @@
       "amount": 2,
       "currency": "exalted",
       "label": {
-        "zh-CN": "示例掉落",
-        "zh-TW": "範例掉落"
+        "zh-CN": "每图加工费用",
+        "zh-TW": "每張地圖加工費用"
       },
       "group": "stat"
     },
@@ -165,35 +170,17 @@
       "group": "filter"
     },
     {
-      "id": "claim",
-      "text": {
-        "zh-CN": "每小时",
-        "zh-TW": "每小時"
-      },
-      "provenance": "default_recommendation",
-      "confidence": null,
-      "evidenceIds": [],
-      "label": {
-        "zh-CN": "收益",
-        "zh-TW": "收益"
-      },
-      "group": "claim",
-      "income": true,
-      "amount": 10,
-      "currency": "divine"
-    },
-    {
       "id": "loot",
       "text": {
-        "zh-CN": "稀有装备",
-        "zh-TW": "稀有裝備"
+        "zh-CN": "可交易的高阶装备底材",
+        "zh-TW": "可交易的高階裝備基底"
       },
       "provenance": "default_recommendation",
       "confidence": null,
       "evidenceIds": [],
       "label": {
-        "zh-CN": "底材",
-        "zh-TW": "底材"
+        "zh-CN": "常规",
+        "zh-TW": "常規"
       },
       "group": "loot",
       "income": true
@@ -213,6 +200,48 @@
       },
       "group": "jackpot",
       "income": true
+    },
+    {
+      "id": "boss",
+      "provenance": "source_confirmed",
+      "confidence": null,
+      "evidenceIds": [],
+      "label": {
+        "zh-CN": "攻坚",
+        "zh-TW": "攻堅"
+      },
+      "text": {
+        "zh-CN": "首领蓄力时先离开地面标记，再靠近输出。",
+        "zh-TW": "頭目蓄力時先離開地面標記，再靠近輸出。"
+      }
+    },
+    {
+      "id": "build",
+      "provenance": "source_confirmed",
+      "confidence": null,
+      "evidenceIds": [],
+      "label": {
+        "zh-CN": "生存",
+        "zh-TW": "生存"
+      },
+      "text": {
+        "zh-CN": "能扛住近身围攻，并能快速脱离包围。",
+        "zh-TW": "能扛住近身圍攻，並能快速脫離包圍。"
+      }
+    },
+    {
+      "id": "exit",
+      "provenance": "source_confirmed",
+      "confidence": null,
+      "evidenceIds": [],
+      "label": {
+        "zh-CN": "收尾",
+        "zh-TW": "收尾"
+      },
+      "text": {
+        "zh-CN": "击败首领后捡取高阶底材，回城整理。",
+        "zh-TW": "擊敗頭目後拾取高階基底，回城整理。"
+      }
     }
   ],
   "modules": {
@@ -363,25 +392,27 @@
       ]
     },
     "boss": {
-      "status": "not_applicable",
-      "factIds": []
+      "status": "provided",
+      "factIds": [
+        "f4",
+        "boss"
+      ]
     },
     "build": {
-      "status": "not_provided",
-      "factIds": []
+      "status": "provided",
+      "factIds": [
+        "build"
+      ]
     },
     "highlights": [
-      "f4",
+      "exit",
       "example-divine",
       "example-chaos",
       "example-exalted",
-      "claim",
       "loot",
       "jackpot"
     ],
-    "cautions": [
-      "f5"
-    ]
+    "cautions": []
   },
   "economy": {
     "basis": "not_provided",
@@ -416,13 +447,22 @@
   },
   "guide": {
     "summary": {
-      "zh-CN": "用召唤法阵增加首领战机会，优先筛选能稳定通关的地图。",
-      "zh-TW": "用召喚法陣增加頭目戰機會，優先篩選能穩定通關的地圖。"
+      "zh-CN": "沿主路开启裂隙，清完附近怪群再进召唤法阵挑战首领。",
+      "zh-TW": "沿主路開啟裂痕，清完附近怪群再進召喚法陣挑戰頭目。"
     },
     "profile": {
-      "activity": {"zh-CN": "召唤法阵", "zh-TW": "召喚法陣"},
-      "difficulty": {"zh-CN": "中", "zh-TW": "中"},
-      "investment": {"zh-CN": "低", "zh-TW": "低"}
+      "activity": {
+        "zh-CN": "召唤法阵 + 裂隙",
+        "zh-TW": "召喚法陣 + 裂痕"
+      },
+      "difficulty": {
+        "zh-CN": "中",
+        "zh-TW": "中"
+      },
+      "investment": {
+        "zh-CN": "低",
+        "zh-TW": "低"
+      }
     },
     "tablets": [
       {
@@ -453,8 +493,8 @@
           "zh-TW": "裂痕碑牌"
         },
         "avoid": {
-          "zh-CN": "超出构筑承受范围的词缀",
-          "zh-TW": "超出構築承受範圍的詞綴"
+          "zh-CN": "增加怪物暴击伤害",
+          "zh-TW": "增加怪物暴擊傷害"
         },
         "unused": {
           "zh-CN": "额外保险箱",
@@ -463,8 +503,51 @@
       }
     ],
     "disclosure": {
-      "zh-CN": "合成数据，仅供展示。",
-      "zh-TW": "合成資料，僅供展示。"
+      "zh-CN": "合成示例，价格与掉落均为虚构。未计交易时间和石板费用，实际收益会随市场变化。",
+      "zh-TW": "合成範例，價格與掉落均為虛構。未計交易時間和碑牌費用，實際收益會隨市場變化。"
+    },
+    "authorUpdate": {
+      "notice": {
+        "zh-CN": "路线已调整 · 见下方作者更新",
+        "zh-TW": "路線已調整 · 見下方作者更新"
+      },
+      "date": {
+        "zh-CN": "2026-12-22 · 合成示例",
+        "zh-TW": "2026-12-22 · 合成範例"
+      },
+      "headline": {
+        "zh-CN": "只打顺路的裂隙",
+        "zh-TW": "只打順路的裂痕"
+      },
+      "detail": {
+        "zh-CN": "绕远路会拖慢进度。下方路线已按此调整。",
+        "zh-TW": "繞遠路會拖慢進度。下方路線已依此調整。"
+      },
+      "replaced": {
+        "zh-CN": "全图找齐裂隙再打首领。",
+        "zh-TW": "全圖找齊裂痕再打頭目。"
+      },
+      "quote": {
+        "zh-CN": "「遇到岔路就走主路，别为了裂隙折返。」",
+        "zh-TW": "「遇到岔路就走主路，別為了裂痕折返。」"
+      }
+    },
+    "hourly": {
+      "scenario": {
+        "minutes": 8,
+        "unitsPerMap": 2,
+        "priceMin": 1,
+        "priceMax": 1.4,
+        "currency": "divine"
+      },
+      "scope": {
+        "zh-CN": "仅计底材，未扣成本",
+        "zh-TW": "僅計基底，未扣成本"
+      },
+      "note": {
+        "zh-CN": "每图按 2 件底材、每件 1–1.4 神圣石计算。",
+        "zh-TW": "每張地圖按 2 件基底、每件 1–1.4 神聖石計算。"
+      }
     }
   }
 }

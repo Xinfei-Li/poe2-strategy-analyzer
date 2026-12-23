@@ -18,7 +18,7 @@
   <span class="chip">{{ t('patch') }} {{ data.patchLabel or data.game.patch[locale] }}{% if league and league != t('pending_node') %} · {{ league }}{% endif %}</span>
   {% if data.guide.profile is defined %}
     {% for key in ['difficulty', 'investment'] %}
-      <span class="chip">{{ t('profile_' ~ key) }} {{ data.guide.profile[key][locale] }}{% if key != 'activity' %} <small>{{ t('inferred_label') }}</small>{% endif %}</span>
+      <span class="chip">{{ t('profile_' ~ key) }} {{ data.guide.profile[key][locale] }}</span>
     {% endfor %}
   {% else %}
     {% for chip in data.guide.chips|default([]) %}<span class="chip">{{ editorial(chip[locale]) | ranges }}</span>{% endfor %}
@@ -27,7 +27,7 @@
   {% if data.author and source.startswith('BV') %}
   <span class="chip video-credit" data-reference="{{ t('video_reference') }} {{ source }}"><span>{{ data.author }} · {{ source }}</span></span>
   {% elif source or data.author %}
-  <span class="chip">{{ data.author }}{% if data.author and source %} · {% endif %}{{ source }}</span>
+  <span class="chip{{ ' video-credit' if data.demo else '' }}">{{ data.author }}{% if data.author and source %} · {% endif %}{{ source }}</span>
   {% endif %}
 </div>
 {% if data.demo %}<div class="demo">{{ t('data_demo') }}</div>{% endif %}

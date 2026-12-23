@@ -33,8 +33,8 @@ modules.trees 数组的一项如下。f2 必须在 facts 中存在。
 视频作者填入 `attribution.author`。图头将简繁 `sourceLabel` 或哔哩哔哩视频链接中的 BV 号显示为 `作者名 · BV1234567890`，不显示完整链接和查询参数。视频缺少作者名或仅填平台名（如 Bilibili）时，`validate` 会警告，仍可出图。作者未知时可用 `attribution.sourceLabel` 提供简繁来源文字。
 
 - 主树仅能核对零散选项时，设置 partial=true，selections 只填实际观察到的选项，factIds 列出相关事实。图中不推断路径或总点数，暗色不代表一定未点。仅讲解的节点写入事实，注明是否点亮待核实，不放入 selections。
-- 大师天赋名称与亮格分别可辨、对应关系未核实时，使用 observedSlots 数组，按从左至右、从上至下从 1 编号。亮格数须与 selections 数一致。已掌握对应关系时，另填 slotNodeIds，与 observedSlots 逐项对应，包含所有已选节点各一次。此时亮格显示天赋名。用 factIds 分别说明选项来源。两种局部记录均使用 provided 状态，保留节点 ID 和预算校验。
-- 大师面板只有已点格亮框，未点格的名称用暗色显示。普通面板缺少译名时显示「#节点ID · 待核实」。按画面记录格位时，用 `inactiveSlots` 补充已核实的未点格，例如 `{"3":"HildaKeystone2"}` 表示第 3 格对应这个未点节点。未点格不消耗点数，不能重复使用节点，也不能与已点位置或节点重合。无法显示名称时，已点格标「第 N 格」，未点格留空。
+- 大师天赋名称与亮格分别可辨、对应关系未核实时，使用 observedSlots 数组，按从左至右、从上至下从 1 编号。亮格数须与 selections 数一致。已掌握对应关系时，另填 slotNodeIds，与 observedSlots 逐项对应，包含所有已选节点各一次。此时亮格显示天赋名。
+- 每个大师面板显示四排、每排三格，亮框只标已选。按画面记录时，可用 inactiveSlots 指定已核实的未点格。显式记录优先，其余未点格按本版注册表补名，缺译名、位置冲突或亮格对应关系不明时写待核实。
 
 ## 详细图的排版字段
 
@@ -52,6 +52,6 @@ modules.trees 数组的一项如下。f2 必须在 facts 中存在。
 - summary 是一句话总结，chips 是难度、投入等标签数组，disclosure 汇总一次性说明。使用可公开的文字，避免放入内部证据。
 - modules.tablets 设 provided，guide.tablets 每张填写 name、quantity、usage（used 实用或 suggested 推荐）。可填 rarity、required、recommended、optional、alternative、avoid、unused、observed。unused 只写明确无用的实带词缀，observed 记录实物内容。其余说明放 tablets.factIds。必选词缀缺失时保留该行并标为「未提供」。其他可选行没有内容或仅填「未提供」「未知」时省略。引路石只有一栏有内容时，该栏占满卡片宽度。含实际说明或金额的行仍保留。
 - maps.factIds 引用的事实填 group 为 base 或 filter，分别进入基础属性、词缀筛选。后者的 label 与石板使用相同的必选、推荐、可选、替代、避开、实带未用和示范实物分类。无分组的事实排在双栏后。
-- 收益事实的 group 可选 claim、stat、loot、jackpot，分别表示作者声称、统计格、战利品、惊喜掉落。分清报价、单次战利品与每小时收益，缺少计时不要推算时薪。数字格每行三项。
+- 收益事实的 group 可选 claim、stat、loot、jackpot，分别表示作者声称、统计格、战利品、惊喜掉落。分清报价、单次战利品与每小时收益，没有计时不得写实测时薪。合成示例用 guide.hourly.scenario 指定每图分钟数、件数和价格区间，估算结果居中显示，右下角注明假设、范围和依据。难度和投入在顶部只显示名称和值。
 
 页尾固定写「AI 整理 · 人工审核」或「AI 整理 · 人工審核」，日期沿用生成日期。修改内容无需重新审核即可保留署名。实际审核状态见 `manifest.json` 的 `reviewStatus`。

@@ -13,7 +13,6 @@ p{margin:8px 0}
 .chip{font-size:23px;background:#2b2b25;border:1px solid #4f4d40;padding:5px 13px;color:#d9d4c6}
 /* Use the original video label as the minimum size. Longer credits can grow. */
 .video-credit>span{font-size:inherit;overflow-wrap:anywhere}
-.chip small{background:#48412d;color:#ffe1a1;padding:1px 5px;border-radius:4px}
 body .node-key .node-name{color:#fff2d4}
 .lede{font-size:27px;color:#dcd7c9;margin:15px 25px 0}
 main>section{border:1px solid #4c4737;background:#1a1b17;padding:23px 25px;margin:18px 0;border-radius:8px;break-inside:avoid}
@@ -185,5 +184,10 @@ body .signature .tiny,body .watermark .watermark-project{font-size:24px;color:#e
 .update div{border-top:1px solid #856743;padding-top:14px}
 .update h2::before{content:none}
 .update div{white-space:pre-line;text-wrap:balance}
-.hourly .money{font-size:68px;white-space:nowrap}
-.hourly .amount{flex-wrap:wrap}
+.hourly .amount{clear:both;justify-content:center}
+.hourly .money{font-size:78px;white-space:nowrap}
+.hourly .money img{width:64px;height:64px}
+.rate-unit{margin-left:18px;color:#c8bca7;font-size:22px}
+.rate-notes,.hourly small{font-size:22px;color:#c8bca7;line-height:1.52;text-align:right}
+.hourly small{display:block}
+.rate-notes{margin-top:14px;border-top:1px solid #564734;padding-top:10px}

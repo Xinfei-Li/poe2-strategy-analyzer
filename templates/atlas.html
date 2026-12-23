@@ -3,13 +3,7 @@
 {%- endmacro %}
 
 {% macro slot_label(slot) -%}
-  {%- if slot.position is not defined -%}
-    {{ label(slot) }}
-  {%- elif slot.label is defined and slot.label[locale] -%}
-    {{ slot.label[locale] }}
-  {%- elif slot.selected -%}
-    {{ t('observed_position', position=slot.position) }}
-  {%- endif -%}
+  {{ slot.label[locale] if slot.label is defined and slot.label[locale] else t('pending_node') }}
 {%- endmacro %}
 
 {% macro marker(point, radius) -%}

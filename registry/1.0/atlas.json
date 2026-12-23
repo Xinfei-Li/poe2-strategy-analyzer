@@ -4177,6 +4177,7 @@
     },
     "jado": {
       "kind": "rune",
+      "slotOrder": ["JadoKeystone3", "JadoKeystone2", "JadoKeystone1", "JadoKeystone6", "JadoKeystone5", "JadoKeystone4", "JadoKeystone7", "JadoKeystone9", "JadoKeystone8", "JadoKeystone12", "JadoKeystone10", "JadoKeystone11"],
       "mechanicId": "jado",
       "budget": 4,
       "nodes": [
@@ -4296,6 +4297,7 @@
     },
     "doryani": {
       "kind": "rune",
+      "slotOrder": ["DoryaniKeystone3", "DoryaniKeystone1", "DoryaniKeystone2", "DoryaniKeystone5", "DoryaniKeystone4", "DoryaniKeystone6", "DoryaniKeystone8", "DoryaniKeystone9", "DoryaniKeystone7", "DoryaniKeystone12", "DoryaniKeystone10", "DoryaniKeystone11"],
       "mechanicId": "doryani",
       "budget": 4,
       "nodes": [
@@ -4312,7 +4314,7 @@
           "id": "DoryaniKeystone2",
           "label": {
             "zh-CN": "陈年腐化",
-            "zh-TW": "古代汙染"
+            "zh-TW": "古代腐化"
           },
           "tier": 1,
           "maxRank": 1
@@ -4415,6 +4417,7 @@
     },
     "hilda": {
       "kind": "rune",
+      "slotOrder": ["HildaKeystone1", "HildaKeystone2", "HildaKeystone3", "HildaKeystone5", "HildaKeystone4", "HildaKeystone6", "HildaKeystone8", "HildaKeystone7", "HildaKeystone9", "HildaKeystone11", "HildaKeystone12", "HildaKeystone10"],
       "mechanicId": "hilda",
       "budget": 4,
       "nodes": [

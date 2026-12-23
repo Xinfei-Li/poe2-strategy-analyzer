@@ -5,7 +5,7 @@
 游戏 1.0 支持主树竖条、子树和大师天赋面板。主树节点按游戏坐标排布，亮框标出重要节点，选项数字直接写在图上。地图、赛季和大师天赋按出现顺序编号。主树与图例贴顶对齐，起点菱形用普通节点的暗色。图例第一行放暗色圆章和节点名，说明另起一行占满列宽。缺项仅列与策略有关的天赋，分写在对应模块下。旧版演示数据仍可校验。
 
 - **地图天赋**　刷图策略未提供主树点法时，标题下只显示一行缺项提示，省略图例。明确不适用的模块不显示。
-- **大师天赋**　每个面板三列四行，已点格亮框，未点格用暗色显示名称。按画面记录格位时，无法确认名称的已点格标为「第 N 格」，未点格留空。普通面板缺少译名时保留节点 ID 和「待核实」。
+- **大师天赋**　每个面板三列四行，已点格亮框，未点格用暗色显示名称。已核实的格位记录优先，其余未点格按本版注册表补名。无法确认名称或对应关系的格位写「待核实」。
 
 参阅[版本升级手册](docs/wiki/Upgrade.md)。
 
@@ -54,7 +54,7 @@ Set-Location $work
 
 感谢 [PoE2DB](https://poe2db.tw/tw/atlas-skill-tree/) 提供 1.0 地图天赋的坐标、连线和简繁名称。公开规则包 [atlas.json](registry/1.0/atlas.json) 的 sources 列出数据地址。游戏内容权利归其权利人，项目与 GGG 无隶属关系。
 
-[简体示例](docs/examples/standard-full.zh-CN.png) · [繁體範例](docs/examples/standard-full.zh-TW.png) 使用 `python -m analyzer render fixtures/atlas.json --out example-output` 生成。公开示例采用默认配置，以文字显示通货。渲染器改动后，请将新生成的两张图、公开 JSON 和清单同步到 `docs/examples/`，并运行 `python -m unittest discover -s tests -v` 检查。交付时请将两张图与同批生成的 `manifest.json`、`strategy.public.json` 一起保存。
+[简体示例](docs/examples/standard-full.zh-CN.png) · [繁體範例](docs/examples/standard-full.zh-TW.png) 使用 `python -m analyzer render fixtures/atlas.json --out example-output` 生成。合成示例覆盖作者更新、天赋、配置、攻坚和收益。每小时收益居中，假设与依据放在右下方。示例采用默认配置，以文字显示通货。渲染器改动后，请将新生成的两张图、公开 JSON 和清单同步到 `docs/examples/`，并运行 `python -m unittest discover -s tests -v` 检查。交付时请将两张图与同批生成的 `manifest.json`、`strategy.public.json` 一起保存。
 
 章节统一用粗体标题、序号和实心暗金图标。区块标题不配图标，石板保留两位纯数字。亮金用于必选项、重点节点、关键数字与警示。石板示范省略剩余使用次数，天赋缺项说明单独成框。页尾固定写「AI 整理 · 人工审核」或「AI 整理 · 人工審核」，日期沿用生成日期。修改内容无需重新审核即可保留署名。实际审核状态见 `manifest.json` 的 `reviewStatus`。详见[审核记录](docs/wiki/JSON-and-outputs.md#人工审核)。
 
@@ -110,7 +110,7 @@ python -m analyzer render my-strategy.json --icon-dir ./my-icons --out guide
 
 ### 攻略标签与收益区间
 
-新攻略按策略内容填写 `guide.profile`，其中 `activity` 为玩法名，`difficulty` 和 `investment` 分别为推断的难度和投入。三项均为本地化文本，见 `fixtures/atlas.json`。渲染时自动标明推断。旧数据没有 profile 时保留 chips。阶级和做图要求写入 maps 引用的事实。
+新攻略按策略内容填写 `guide.profile`，其中 `activity` 为玩法名，`difficulty` 和 `investment` 分别为推断的难度和投入。三项均为本地化文本，见 `fixtures/atlas.json`。头部只展示难度与投入的值。旧数据没有 profile 时保留 chips。阶级和做图要求写入 maps 引用的事实。
 
 每个收益区间使用一条 `group: stat` 收益事实，填 `amount` 为下限、`amountMax` 为严格大于下限的上限，通货共用 `currency`。将估算依据、单位和时间范围写入 `guide.disclosure`。有金额时卡片保留推断、未提供或冲突徽章，说明原文保存在公开 JSON 中。没有金额的 stat 卡片直接显示说明文字。
 

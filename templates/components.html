@@ -125,6 +125,6 @@
             </svg>
 {% endmacro %}
 
-{% macro money(value, currency, maximum=none, show_fallback=true) %}
-  <strong class="money">{% if maximum is not none %}<span class="num-range">{{ number(value) }}–{{ number(maximum) }}</span>{% else %}{{ number(value) }}{% endif %} {% if icons.get(currency) %}<img src="{{ icons[currency] }}" alt="{{ t(currency) }}">{% elif show_fallback %}{{ t(currency) }}{% endif %}</strong>
+{% macro money(value, currency, maximum=none, show_fallback=true, floor=false) %}
+  <strong class="money">{% if floor %}≥{% endif %}{% if maximum is not none %}<span class="num-range">{{ number(value) }}–{{ number(maximum) }}</span>{% else %}{{ number(value) }}{% endif %} {% if icons.get(currency) %}<img src="{{ icons[currency] }}" alt="{{ t(currency) }}">{% elif show_fallback %}{{ t(currency) }}{% endif %}</strong>
 {% endmacro %}

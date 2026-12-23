@@ -8,9 +8,12 @@
     {% set r = data.rate %}
     <div class="hourly">
       {% if h.scenario is defined %}<b>{{ t('hourly_ai') }}</b>{% elif not h.floor | default(false) %}<b>{{ t('hourly_author') }}</b>{% endif %}
-      <div>{{ t('hourly_income') }}{% if h.floor | default(false) %} · {{ t('hourly_floor') }}{% endif %}{% if h.scenario is defined %} · {{ t('hourly_assumption', minutes=number(h.scenario.minutes)) }}{% endif %}</div>
-      <div class="amount">{% if h.floor | default(false) %}≥{% endif %}{{ money(r.amount, r.currency, r.amountMax | default(none), show_fallback=false) }}<span>{{ t(r.currency) }} / {{ t('hour_unit') }}　{{ h.scope[locale] }}</span></div>
-      <small>{{ h.note[locale] | ranges }}</small>
+      <div>{{ t('hourly_income') }}{% if h.floor | default(false) %} · {{ t('hourly_floor') }}{% endif %}<span class="rate-unit">{{ t(r.currency) }} / {{ t('hour_unit') }}</span></div>
+      <div class="amount">{{ money(r.amount, r.currency, r.amountMax | default(none), show_fallback=false, floor=h.floor | default(false)) }}</div>
+      <div class="rate-notes">
+        {% if h.scenario is defined %}{{ t('hourly_assumption', minutes=number(h.scenario.minutes)) }}　·　{% endif %}{{ h.scope[locale] }}
+        <small>{{ h.note[locale] | ranges }}</small>
+      </div>
     </div>
   {% endif %}
   {% set grouped = income | selectattr('group','defined') | selectattr('group','in',['claim','stat','loot','jackpot']) | list %}
