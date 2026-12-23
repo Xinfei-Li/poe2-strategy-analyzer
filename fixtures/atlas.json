@@ -14,11 +14,11 @@
     "zh-TW": "多玩法刷圖範例"
   },
   "attribution": {
-    "author": "Demo author",
+    "author": "Atlas Demo",
     "sourceUrl": null
   },
   "sourcePublishedAt": null,
-  "generatedAt": "2026-12-21T10:00:00-07:00",
+  "generatedAt": "2026-12-23T10:00:00-07:00",
   "strategyType": "mapping",
   "mechanics": [
     "purple",
@@ -63,12 +63,16 @@
     {
       "id": "f4",
       "text": {
-        "zh-CN": "优先处理示例目标",
-        "zh-TW": "優先處理範例目標"
+        "zh-CN": "先清路口，留出撤退空间再开启裂隙。",
+        "zh-TW": "先清路口，留出撤退空間再開啟裂痕。"
       },
       "provenance": "source_confirmed",
       "confidence": null,
-      "evidenceIds": []
+      "evidenceIds": [],
+      "label": {
+        "zh-CN": "清怪",
+        "zh-TW": "清怪"
+      }
     },
     {
       "id": "f5",
@@ -83,41 +87,42 @@
     {
       "id": "map",
       "text": {
-        "zh-CN": "示例区域",
-        "zh-TW": "範例區域"
+        "zh-CN": "15 阶",
+        "zh-TW": "15 階"
       },
       "provenance": "source_confirmed",
       "confidence": null,
       "evidenceIds": [],
       "label": {
-        "zh-CN": "区域",
-        "zh-TW": "區域"
+        "zh-CN": "推荐",
+        "zh-TW": "推薦"
       },
       "group": "base"
     },
     {
       "id": "example-divine",
       "text": {
-        "zh-CN": "合成示例",
-        "zh-TW": "合成範例"
+        "zh-CN": "按每图两件估值",
+        "zh-TW": "按每張地圖兩件估值"
       },
       "provenance": "default_recommendation",
       "confidence": null,
       "evidenceIds": [],
       "income": true,
-      "amount": 10,
+      "amount": 2,
       "currency": "divine",
       "label": {
-        "zh-CN": "示例掉落",
-        "zh-TW": "範例掉落"
+        "zh-CN": "每图底材估值",
+        "zh-TW": "每張地圖基底估值"
       },
-      "group": "stat"
+      "group": "stat",
+      "amountMax": 2.8
     },
     {
       "id": "example-chaos",
       "text": {
-        "zh-CN": "合成示例",
-        "zh-TW": "合成範例"
+        "zh-CN": "每块石板成本",
+        "zh-TW": "每塊碑牌成本"
       },
       "provenance": "default_recommendation",
       "confidence": null,
@@ -126,16 +131,16 @@
       "amount": 8,
       "currency": "chaos",
       "label": {
-        "zh-CN": "示例掉落",
-        "zh-TW": "範例掉落"
+        "zh-CN": "每块石板成本",
+        "zh-TW": "每塊碑牌成本"
       },
       "group": "stat"
     },
     {
       "id": "example-exalted",
       "text": {
-        "zh-CN": "合成示例",
-        "zh-TW": "合成範例"
+        "zh-CN": "每图加工费用",
+        "zh-TW": "每張地圖加工費用"
       },
       "provenance": "default_recommendation",
       "confidence": null,
@@ -144,8 +149,8 @@
       "amount": 2,
       "currency": "exalted",
       "label": {
-        "zh-CN": "示例掉落",
-        "zh-TW": "範例掉落"
+        "zh-CN": "每图加工费用",
+        "zh-TW": "每張地圖加工費用"
       },
       "group": "stat"
     },
@@ -165,35 +170,17 @@
       "group": "filter"
     },
     {
-      "id": "claim",
-      "text": {
-        "zh-CN": "每小时",
-        "zh-TW": "每小時"
-      },
-      "provenance": "default_recommendation",
-      "confidence": null,
-      "evidenceIds": [],
-      "label": {
-        "zh-CN": "收益",
-        "zh-TW": "收益"
-      },
-      "group": "claim",
-      "income": true,
-      "amount": 10,
-      "currency": "divine"
-    },
-    {
       "id": "loot",
       "text": {
-        "zh-CN": "稀有装备",
-        "zh-TW": "稀有裝備"
+        "zh-CN": "可交易的高阶装备底材",
+        "zh-TW": "可交易的高階裝備基底"
       },
       "provenance": "default_recommendation",
       "confidence": null,
       "evidenceIds": [],
       "label": {
-        "zh-CN": "底材",
-        "zh-TW": "底材"
+        "zh-CN": "常规",
+        "zh-TW": "常規"
       },
       "group": "loot",
       "income": true
@@ -213,6 +200,118 @@
       },
       "group": "jackpot",
       "income": true
+    },
+    {
+      "id": "boss",
+      "provenance": "source_confirmed",
+      "confidence": null,
+      "evidenceIds": [],
+      "label": {
+        "zh-CN": "攻坚",
+        "zh-TW": "攻堅"
+      },
+      "text": {
+        "zh-CN": "首领蓄力时先离开地面标记，再靠近输出。",
+        "zh-TW": "頭目蓄力時先離開地面標記，再靠近輸出。"
+      }
+    },
+    {
+      "id": "build",
+      "provenance": "source_confirmed",
+      "confidence": null,
+      "evidenceIds": [],
+      "label": {
+        "zh-CN": "生存",
+        "zh-TW": "生存"
+      },
+      "text": {
+        "zh-CN": "能扛住近身围攻，并能快速脱离包围。",
+        "zh-TW": "能扛住近身圍攻，並能快速脫離包圍。"
+      }
+    },
+    {
+      "id": "exit",
+      "provenance": "source_confirmed",
+      "confidence": null,
+      "evidenceIds": [],
+      "label": {
+        "zh-CN": "收尾",
+        "zh-TW": "收尾"
+      },
+      "text": {
+        "zh-CN": "击败首领后捡取高阶底材，回城整理。",
+        "zh-TW": "擊敗頭目後拾取高階基底，回城整理。"
+      }
+    },
+    {
+      "id": "effect-39487",
+      "text": {
+        "zh-CN": "遇到狂野鬼灵的几率提高 100%。被其附身的怪物掉落物品稀有度提高 15%。",
+        "zh-TW": "遇到野性魂靈的機率增加 100%。被其附身的怪物掉落物品稀有度增加 15%。"
+      },
+      "provenance": "source_confirmed",
+      "confidence": null,
+      "evidenceIds": []
+    },
+    {
+      "id": "effect-63810",
+      "text": {
+        "zh-CN": "强效身躯精华和完美身躯精华的掉落几率提高 150%。",
+        "zh-TW": "找到高階肉體精髓和完美肉體精髓的機率增加 150%。"
+      },
+      "provenance": "source_confirmed",
+      "confidence": null,
+      "evidenceIds": []
+    },
+    {
+      "id": "effect-54341",
+      "text": {
+        "zh-CN": "2 群随机怪物守卫召唤法阵的符文。",
+        "zh-TW": "2 群隨機怪物看守召喚法陣的符文。"
+      },
+      "provenance": "source_confirmed",
+      "confidence": null,
+      "evidenceIds": []
+    },
+    {
+      "id": "effect-1242",
+      "text": {
+        "zh-CN": "盗贼流放者使用智慧装备的几率提高 100%。智慧型盗贼流放者的掉落物品稀有度提高 20%。",
+        "zh-TW": "盜賊流亡者使用智慧裝備的機率增加 100%。智慧型盜賊流亡者的掉落物品稀有度增加 20%。"
+      },
+      "provenance": "source_confirmed",
+      "confidence": null,
+      "evidenceIds": []
+    },
+    {
+      "id": "effect-4871",
+      "text": {
+        "zh-CN": "丰裕孕育赠礼的掉落几率提高 100%。",
+        "zh-TW": "找到奢華之胎贈的機率增加 100%。"
+      },
+      "provenance": "source_confirmed",
+      "confidence": null,
+      "evidenceIds": []
+    },
+    {
+      "id": "effect-57514",
+      "text": {
+        "zh-CN": "裂隙中的怪物群落规模提高 15%。",
+        "zh-TW": "裂痕怪物群大小增加 15%。"
+      },
+      "provenance": "source_confirmed",
+      "confidence": null,
+      "evidenceIds": []
+    },
+    {
+      "id": "effect-63846",
+      "text": {
+        "zh-CN": "破解裂隙要塞时，为一张已破解的地图增加 1 条词缀。",
+        "zh-TW": "揭露裂痕據點時，為一張已揭露的地圖新增 1 條詞綴。"
+      },
+      "provenance": "source_confirmed",
+      "confidence": null,
+      "evidenceIds": []
     }
   ],
   "modules": {
@@ -234,46 +333,489 @@
           {
             "nodeId": "10745",
             "rank": 1,
-            "factId": "f2"
+            "factId": "f2",
+            "important": false
           },
           {
             "nodeId": "53033",
             "rank": 1,
-            "factId": "f2"
+            "factId": "f2",
+            "important": false
           },
           {
             "nodeId": "46509",
             "rank": 1,
-            "factId": "f2"
+            "factId": "f2",
+            "important": false
           },
           {
             "nodeId": "47296",
             "rank": 1,
-            "factId": "f2"
+            "factId": "f2",
+            "important": false
           },
           {
             "nodeId": "9447",
             "rank": 1,
-            "factId": "f2"
+            "factId": "f2",
+            "important": false
           },
           {
             "nodeId": "53605",
             "rank": 1,
-            "factId": "f2"
+            "factId": "f2",
+            "important": false
           },
           {
             "nodeId": "62781",
             "rank": 1,
-            "factId": "f2"
+            "factId": "f2",
+            "important": false
           },
           {
             "nodeId": "63810",
             "rank": 1,
-            "factId": "f2"
+            "factId": "effect-63810",
+            "important": true,
+            "choice": 1
+          },
+          {
+            "nodeId": "39487",
+            "rank": 1,
+            "factId": "effect-39487",
+            "important": true,
+            "choice": 2
+          },
+          {
+            "nodeId": "1963",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "8064",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "1242",
+            "rank": 1,
+            "factId": "effect-1242",
+            "important": true,
+            "choice": 3
+          },
+          {
+            "nodeId": "26077",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "47355",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "54341",
+            "rank": 1,
+            "factId": "effect-54341",
+            "important": true,
+            "choice": 2
+          },
+          {
+            "nodeId": "717",
+            "rank": 1,
+            "factId": "f2",
+            "important": false,
+            "choice": 2
+          },
+          {
+            "nodeId": "1621",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "2427",
+            "rank": 1,
+            "factId": "f2",
+            "important": false,
+            "choice": 1
+          },
+          {
+            "nodeId": "5401",
+            "rank": 1,
+            "factId": "f2",
+            "important": false,
+            "choice": 2
+          },
+          {
+            "nodeId": "8652",
+            "rank": 1,
+            "factId": "f2",
+            "important": false,
+            "choice": 4
+          },
+          {
+            "nodeId": "9153",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "9735",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "13897",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "14472",
+            "rank": 1,
+            "factId": "f2",
+            "important": false,
+            "choice": 1
+          },
+          {
+            "nodeId": "14747",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "16378",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "16758",
+            "rank": 1,
+            "factId": "f2",
+            "important": false,
+            "choice": 2
+          },
+          {
+            "nodeId": "16895",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "17073",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "17096",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "20023",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "20254",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "21512",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "23554",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "23851",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "25768",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "26531",
+            "rank": 1,
+            "factId": "f2",
+            "important": false,
+            "choice": 3
+          },
+          {
+            "nodeId": "26988",
+            "rank": 1,
+            "factId": "f2",
+            "important": false,
+            "choice": 5
+          },
+          {
+            "nodeId": "28472",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "29194",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "30270",
+            "rank": 1,
+            "factId": "f2",
+            "important": false,
+            "choice": 2
+          },
+          {
+            "nodeId": "32649",
+            "rank": 1,
+            "factId": "f2",
+            "important": false,
+            "choice": 1
+          },
+          {
+            "nodeId": "33009",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "33910",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "35272",
+            "rank": 1,
+            "factId": "f2",
+            "important": false,
+            "choice": 3
+          },
+          {
+            "nodeId": "35292",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "35678",
+            "rank": 1,
+            "factId": "f2",
+            "important": false,
+            "choice": 1
+          },
+          {
+            "nodeId": "36527",
+            "rank": 1,
+            "factId": "f2",
+            "important": false,
+            "choice": 2
+          },
+          {
+            "nodeId": "38378",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "39067",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "39795",
+            "rank": 1,
+            "factId": "f2",
+            "important": false,
+            "choice": 3
+          },
+          {
+            "nodeId": "40290",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "41094",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "43159",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "45387",
+            "rank": 1,
+            "factId": "f2",
+            "important": false,
+            "choice": 4
+          },
+          {
+            "nodeId": "45795",
+            "rank": 1,
+            "factId": "f2",
+            "important": false,
+            "choice": 1
+          },
+          {
+            "nodeId": "45829",
+            "rank": 1,
+            "factId": "f2",
+            "important": false,
+            "choice": 3
+          },
+          {
+            "nodeId": "47897",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "49430",
+            "rank": 1,
+            "factId": "f2",
+            "important": false,
+            "choice": 1
+          },
+          {
+            "nodeId": "50672",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "52081",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "52474",
+            "rank": 1,
+            "factId": "f2",
+            "important": false,
+            "choice": 2
+          },
+          {
+            "nodeId": "53343",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "54111",
+            "rank": 1,
+            "factId": "f2",
+            "important": false,
+            "choice": 3
+          },
+          {
+            "nodeId": "54245",
+            "rank": 1,
+            "factId": "f2",
+            "important": false,
+            "choice": 1
+          },
+          {
+            "nodeId": "55675",
+            "rank": 1,
+            "factId": "f2",
+            "important": false,
+            "choice": 4
+          },
+          {
+            "nodeId": "56321",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "56668",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "58273",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "58856",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "59620",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "62587",
+            "rank": 1,
+            "factId": "f2",
+            "important": false,
+            "choice": 1
+          },
+          {
+            "nodeId": "64253",
+            "rank": 1,
+            "factId": "f2",
+            "important": false,
+            "choice": 3
+          },
+          {
+            "nodeId": "64675",
+            "rank": 1,
+            "factId": "f2",
+            "important": false,
+            "choice": 1
+          },
+          {
+            "nodeId": "64838",
+            "rank": 1,
+            "factId": "f2",
+            "important": false,
+            "choice": 2
           }
         ],
         "factIds": [
-          "f2"
+          "effect-1242",
+          "effect-39487",
+          "effect-54341",
+          "effect-63810"
         ]
       },
       {
@@ -287,21 +829,204 @@
           {
             "nodeId": "1686",
             "rank": 1,
-            "factId": "f2"
+            "factId": "f2",
+            "important": false
           },
           {
             "nodeId": "48183",
             "rank": 1,
-            "factId": "f2"
+            "factId": "f2",
+            "important": false
           },
           {
             "nodeId": "13553",
             "rank": 1,
-            "factId": "f2"
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "18365",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "4871",
+            "rank": 1,
+            "factId": "effect-4871",
+            "important": true,
+            "choice": 1
+          },
+          {
+            "nodeId": "24392",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "63809",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "52664",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "63846",
+            "rank": 1,
+            "factId": "effect-63846",
+            "important": true,
+            "choice": 2
+          },
+          {
+            "nodeId": "28090",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "53394",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "24877",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "57514",
+            "rank": 1,
+            "factId": "effect-57514",
+            "important": true,
+            "choice": 3
+          },
+          {
+            "nodeId": "2691",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "4050",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "7110",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "12042",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "12119",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "16962",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "17695",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "21252",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "24620",
+            "rank": 1,
+            "factId": "f2",
+            "important": false,
+            "choice": 2
+          },
+          {
+            "nodeId": "24869",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "25547",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "28372",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "29245",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "29987",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "36793",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "52868",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "53248",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "56019",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
+          },
+          {
+            "nodeId": "63540",
+            "rank": 1,
+            "factId": "f2",
+            "important": false
           }
         ],
         "factIds": [
-          "f2"
+          "effect-4871",
+          "effect-57514",
+          "effect-63846"
         ]
       },
       {
@@ -363,25 +1088,27 @@
       ]
     },
     "boss": {
-      "status": "not_applicable",
-      "factIds": []
+      "status": "provided",
+      "factIds": [
+        "f4",
+        "boss"
+      ]
     },
     "build": {
-      "status": "not_provided",
-      "factIds": []
+      "status": "provided",
+      "factIds": [
+        "build"
+      ]
     },
     "highlights": [
-      "f4",
+      "exit",
       "example-divine",
       "example-chaos",
       "example-exalted",
-      "claim",
       "loot",
       "jackpot"
     ],
-    "cautions": [
-      "f5"
-    ]
+    "cautions": []
   },
   "economy": {
     "basis": "not_provided",
@@ -416,13 +1143,22 @@
   },
   "guide": {
     "summary": {
-      "zh-CN": "用召唤法阵增加首领战机会，优先筛选能稳定通关的地图。",
-      "zh-TW": "用召喚法陣增加頭目戰機會，優先篩選能穩定通關的地圖。"
+      "zh-CN": "沿主路开启裂隙，清完附近怪群再进召唤法阵挑战首领。",
+      "zh-TW": "沿主路開啟裂痕，清完附近怪群再進召喚法陣挑戰頭目。"
     },
     "profile": {
-      "activity": {"zh-CN": "召唤法阵", "zh-TW": "召喚法陣"},
-      "difficulty": {"zh-CN": "中", "zh-TW": "中"},
-      "investment": {"zh-CN": "低", "zh-TW": "低"}
+      "activity": {
+        "zh-CN": "召唤法阵 + 裂隙",
+        "zh-TW": "召喚法陣 + 裂痕"
+      },
+      "difficulty": {
+        "zh-CN": "中",
+        "zh-TW": "中"
+      },
+      "investment": {
+        "zh-CN": "低",
+        "zh-TW": "低"
+      }
     },
     "tablets": [
       {
@@ -453,8 +1189,8 @@
           "zh-TW": "裂痕碑牌"
         },
         "avoid": {
-          "zh-CN": "超出构筑承受范围的词缀",
-          "zh-TW": "超出構築承受範圍的詞綴"
+          "zh-CN": "增加怪物暴击伤害",
+          "zh-TW": "增加怪物暴擊傷害"
         },
         "unused": {
           "zh-CN": "额外保险箱",
@@ -463,8 +1199,51 @@
       }
     ],
     "disclosure": {
-      "zh-CN": "合成数据，仅供展示。",
-      "zh-TW": "合成資料，僅供展示。"
+      "zh-CN": "合成示例，价格与掉落均为虚构。未计交易时间和石板费用，实际收益会随市场变化。",
+      "zh-TW": "合成範例，價格與掉落均為虛構。未計交易時間和碑牌費用，實際收益會隨市場變化。"
+    },
+    "authorUpdate": {
+      "notice": {
+        "zh-CN": "路线已调整 · 见下方作者更新",
+        "zh-TW": "路線已調整 · 見下方作者更新"
+      },
+      "date": {
+        "zh-CN": "2026-12-22 · 合成示例",
+        "zh-TW": "2026-12-22 · 合成範例"
+      },
+      "headline": {
+        "zh-CN": "只打顺路的裂隙",
+        "zh-TW": "只打順路的裂痕"
+      },
+      "detail": {
+        "zh-CN": "绕远路会拖慢进度。下方路线已按此调整。",
+        "zh-TW": "繞遠路會拖慢進度。下方路線已依此調整。"
+      },
+      "replaced": {
+        "zh-CN": "全图找齐裂隙再打首领。",
+        "zh-TW": "全圖找齊裂痕再打頭目。"
+      },
+      "quote": {
+        "zh-CN": "「遇到岔路就走主路，别为了裂隙折返。」",
+        "zh-TW": "「遇到岔路就走主路，別為了裂痕折返。」"
+      }
+    },
+    "hourly": {
+      "scenario": {
+        "minutes": 8,
+        "unitsPerMap": 2,
+        "priceMin": 1,
+        "priceMax": 1.4,
+        "currency": "divine"
+      },
+      "scope": {
+        "zh-CN": "只计算未扣成本的底材收入。",
+        "zh-TW": "只計算未扣成本的基底收入。"
+      },
+      "note": {
+        "zh-CN": "每图按 2 件底材计算。每件值 1–1.4 神圣石。",
+        "zh-TW": "每張地圖按 2 件基底計算。每件值 1–1.4 神聖石。"
+      }
     }
   }
 }

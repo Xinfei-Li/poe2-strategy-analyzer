@@ -1,5 +1,5 @@
 {
-  "productCommit": "2634c3d70b231b58915f035e7cf7e1eb8cdb0e8c",
+  "productCommit": "d4e3c32b543180d11b80407317e78a438766fb9c",
   "iconSha256": {},
   "rendererVersion": "1.2.9",
   "strategySchemaVersion": "1.1.0",
@@ -8,7 +8,7 @@
   "reviewStatus": "not_reviewed",
   "analysisCalls": 0,
   "networkRequests": 0,
-  "exportedAt": "2026-12-23T15:39:26.331586+00:00",
+  "exportedAt": "2026-12-23T17:26:05.659178+00:00",
   "environment": {
     "python": "3.13.3",
     "chromium": "153.0.8010.12",
@@ -17,7 +17,7 @@
   },
   "publicStrategy": {
     "file": "strategy.public.json",
-    "sha256": "4e0a1d20278a854c6eea0f6f48735cbd080d501c4cebca40a4d799c7d2d1eb30"
+    "sha256": "e903c685e1214cbac4b8d951d2d2066da40f923d85fdabc1989d869868bd47e7"
   },
   "outputs": [
     {
@@ -25,19 +25,19 @@
       "template": "standard-full",
       "locale": "zh-CN",
       "width": 1080,
-      "height": 5953,
-      "sha256": "eef7b0b2c7b3c26a251e279daac6cf5107dc3308c3e13d9f56b40ee98ddbb3a3",
+      "height": 6628,
+      "sha256": "40080617bd45b22f3f5da562aa17b80259cc4cf4caf9cd1ad1491125cd64a4d8",
       "layout": {
-        "height": 5953,
+        "height": 6628,
         "width": 1080,
         "watermark": {
           "baselineDelta": 0,
-          "height": 31.1875,
+          "height": 32.1875,
           "leftInset": 40,
           "rightInset": 40,
-          "gap": 304.734375,
+          "gap": 319.71875,
           "leftText": "Made with GitHub · PoE2 Strategy Analyzer",
-          "rightText": "墨客 MOK3 · 整理制作",
+          "rightText": "墨客 Mok3 · 整理制作",
           "textOnly": true,
           "singleLine": true,
           "fits": true
@@ -53,19 +53,19 @@
       "template": "standard-full",
       "locale": "zh-TW",
       "width": 1080,
-      "height": 5960,
-      "sha256": "cc36c62eaa8a012364b880d6783b822a53516b250cbc65473f6c1d439ecdcc2d",
+      "height": 6628,
+      "sha256": "675abc3670583ac050e7101df77287abaa801f1d622d178d14120d5ac687ba82",
       "layout": {
-        "height": 5960,
+        "height": 6628,
         "width": 1080,
         "watermark": {
           "baselineDelta": 0,
-          "height": 31.1875,
+          "height": 32.1875,
           "leftInset": 40,
           "rightInset": 40,
-          "gap": 304.734375,
+          "gap": 319.71875,
           "leftText": "Made with GitHub · PoE2 Strategy Analyzer",
-          "rightText": "墨客 MOK3 · 整理製作",
+          "rightText": "墨客 Mok3 · 整理製作",
           "textOnly": true,
           "singleLine": true,
           "fits": true

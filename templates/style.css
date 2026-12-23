@@ -1,7 +1,9 @@
 /* Adapted from poe2-full-guide-template-v2.html */
 
+/* U+00B7 occupies a full em in some CJK fonts. Scope the Latin face to this glyph. */
+@font-face{font-family:"Guide Dot";src:local("Segoe UI"),local("Arial"),local("Liberation Sans");unicode-range:U+00B7}
 *{box-sizing:border-box}
-body{margin:0;background:#111210;color:#e9e5db;font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-size:27px;line-height:1.55}
+body{margin:0;background:#111210;color:#e9e5db;font-family:"Guide Dot","Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-size:27px;line-height:1.55}
 main{width:100%;margin:auto;padding:45px 50px 34px;background:radial-gradient(ellipse at 50% 0,#343021 0,transparent 18%),#151613}
 main>header{text-align:center;padding:13px 0 26px;border-bottom:1px solid #6a5736;margin-bottom:25px}
 .eyebrow{font-size:20px;letter-spacing:5px;color:#b4a07b}
@@ -13,7 +15,6 @@ p{margin:8px 0}
 .chip{font-size:23px;background:#2b2b25;border:1px solid #4f4d40;padding:5px 13px;color:#d9d4c6}
 /* Use the original video label as the minimum size. Longer credits can grow. */
 .video-credit>span{font-size:inherit;overflow-wrap:anywhere}
-.chip small{background:#48412d;color:#ffe1a1;padding:1px 5px;border-radius:4px}
 body .node-key .node-name{color:#fff2d4}
 .lede{font-size:27px;color:#dcd7c9;margin:15px 25px 0}
 main>section{border:1px solid #4c4737;background:#1a1b17;padding:23px 25px;margin:18px 0;border-radius:8px;break-inside:avoid}
@@ -32,7 +33,7 @@ main>section{border:1px solid #4c4737;background:#1a1b17;padding:23px 25px;margi
 .panel h3{font-size:28px;color:#e7d1a6;margin:0 0 10px}
 .line{display:flex;align-items:baseline;gap:10px;padding:8px 0;border-bottom:1px solid #383930;line-height:1.45}
 .line:last-child{border-bottom:0}
-.key,.val{font:400 28px/1.45 "Guide Sans",var(--heading)}
+.key,.val{font:400 28px/1.45 "Guide Dot","Guide Sans",var(--heading)}
 .key{color:#aba99e;min-width:130px}
 .val{flex:1;overflow-wrap:anywhere}
 .line .tag{font-size:18px;flex-shrink:0}
@@ -78,7 +79,7 @@ h2 .emblem{margin-right:10px;vertical-align:-.18em}
 .claim{color:#ecd2a1;font-size:34px}
 .signature{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin-top:20px;color:#d8bd84}
 
-:lang(zh-TW) body {font-family:"Noto Sans CJK TC","Microsoft JhengHei",sans-serif}
+:lang(zh-TW) body {font-family:"Guide Dot","Noto Sans CJK TC","Microsoft JhengHei",sans-serif}
 main {counter-reset:section;overflow-wrap:anywhere}
 main>section {counter-increment:section}
 .section-head,.tree-head {display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
@@ -139,8 +140,8 @@ h3 {margin:0;color:#e7d1a6;font-size:28px}
 
 /* Reading hierarchy and decision highlights */
 body {--gold:#F4CD78;--title:#E1D5BE;--copy:#CBC6B9;--dim:#B6A382;color:var(--copy)}
-body {--heading:"Microsoft YaHei","Noto Sans CJK SC","PingFang SC",sans-serif}
-body:lang(zh-TW) {--heading:"Microsoft JhengHei","Noto Sans CJK TC","PingFang TC","Microsoft YaHei",sans-serif}
+body {--heading:"Guide Dot","Microsoft YaHei","Noto Sans CJK SC","PingFang SC",sans-serif}
+body:lang(zh-TW) {--heading:"Guide Dot","Microsoft JhengHei","Noto Sans CJK TC","PingFang TC","Microsoft YaHei",sans-serif}
 body h1,body h2 {font-family:var(--heading);font-weight:700;color:var(--title)}
 body h1{font-size:54px;line-height:1.5}
 body h2{font-size:38px}
@@ -185,5 +186,16 @@ body .signature .tiny,body .watermark .watermark-project{font-size:24px;color:#e
 .update div{border-top:1px solid #856743;padding-top:14px}
 .update h2::before{content:none}
 .update div{white-space:pre-line;text-wrap:balance}
-.hourly .money{font-size:68px;white-space:nowrap}
-.hourly .amount{flex-wrap:wrap}
+.hourly .amount{clear:both;justify-content:center}
+.hourly .money{font-size:78px;white-space:nowrap}
+.hourly .money img{width:64px;height:64px}
+.rate-unit{margin-left:18px;color:#c8bca7;font-size:22px}
+.rate-notes,.hourly small{font-size:22px;color:#c8bca7;line-height:1.52;text-align:left}
+.hourly small{display:block}
+.rate-notes{margin-top:14px;border-top:1px solid #564734;padding-top:10px}
+
+/* Keep downloadable examples reproducible without regional Windows font packs. */
+body:has(.hero .demo) {--heading:"Guide Dot","Guide Sans",sans-serif;font-family:"Guide Dot","Guide Sans",sans-serif}
+body:has(.hero .demo) .money {font-family:Georgia,"Guide Sans",serif}
+body:has(.hero .demo) .watermark-author {font-family:"Guide Dot","Guide Sans",sans-serif}
+.allocation.rune .line {column-gap:24px}

@@ -36,6 +36,7 @@ class AtlasTests(unittest.TestCase):
 
     def test_text_only_income_metric(self):
         fact = next(x for x in self.data["facts"] if x["id"] == "example-divine")
+        fact.pop("amountMax", None)
         del fact["amount"], fact["currency"]
         fact.update(provenance="not_provided", text={"zh-CN": "未统计单轮净收益", "zh-TW": "未統計單輪淨收益"})
         for locale in ("zh-CN", "zh-TW"):
@@ -54,7 +55,8 @@ class AtlasTests(unittest.TestCase):
         }
         html = self.html()
         self.assertIn('<span class="num-range">25–30</span>', html)
-        self.assertEqual(html.count("推断</small>"), 2)
+        self.assertNotIn("推断", html.split("</header>")[0])
+        self.assertNotIn("推斷", self.html("zh-TW").split("</header>")[0])
         self.assertNotIn('class="selection-count"', html)
         self.assertLessEqual(html.count("亮框"), 1)
         fact["amountMax"] = 20
@@ -72,6 +74,7 @@ class AtlasTests(unittest.TestCase):
     def hourly_fact(self):
         label = {"zh-CN": "未扣成本", "zh-TW": "未扣成本"}
         fact = next(x for x in self.data["facts"] if x["id"] == "example-divine")
+        fact.pop("amountMax", None)
         fact.update(amount=25, provenance="source_confirmed")
         self.data["guide"]["hourly"] = dict(scope=label, note=label, factId=fact["id"])
         return fact
@@ -183,7 +186,25 @@ class AtlasTests(unittest.TestCase):
             for locale in ("zh-CN", "zh-TW"):
                 page.set_content(self.html(locale))
                 page.evaluate("document.fonts.ready")
-                self.assertEqual(page.locator("h2").count(), page.locator("h2 > .emblem").count())
+                dots = page.evaluate("""() => {
+                    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+                    const widths = [];
+                    for (let n; (n = walker.nextNode());) {
+                        for (const {index: i} of n.data.matchAll(/[·・]/g)) {
+                            if (n.data.slice(i-1,i+2) !== " · ") return [];
+                            const r = document.createRange();
+                            r.setStart(n, i);
+                            r.setEnd(n, i+1);
+                            widths.push(r.getBoundingClientRect().width / parseFloat(getComputedStyle(n.parentElement).fontSize));
+                        }
+                    }
+                    return widths;
+                }""")
+                self.assertGreaterEqual(len(dots), 3)
+                self.assertTrue(all(0.15 < w < 0.5 for w in dots), dots)
+                self.assertTrue(page.locator(".rate-notes, .rate-notes small").evaluate_all(
+                    "els => els.length === 2 && els.every(el => getComputedStyle(el).textAlign === 'left')"))
+                self.assertEqual(page.locator("section h2").count(), page.locator("h2 > .emblem").count())
                 self.assertEqual(page.locator("h3 .emblem, .tablet-title .emblem").count(), 0)
                 self.assertTrue(page.locator(".node-mark").evaluate_all("""marks => marks.length > 0 &&
                     marks.every(mark => {
@@ -222,6 +243,9 @@ class AtlasTests(unittest.TestCase):
                     node = session.send("DOM.querySelector", {"nodeId": root, "selector": selector})["nodeId"]
                     fonts = session.send("CSS.getPlatformFontsForNode", {"nodeId": node})["fonts"]
                     self.assertIn(expected, [font["postScriptName"] for font in fonts if font["isCustomFont"]])
+                for selector in ("h1", ".rune-board .lit", ".rate-notes", ".metric .money"):
+                    self.assertIn("Guide Sans", page.locator(selector).first.evaluate(
+                        "el => getComputedStyle(el).fontFamily"))
                 nodes = session.send("DOM.querySelectorAll", {"nodeId": root, "selector": "h1,h2"})["nodeIds"]
                 self.assertTrue(nodes)
                 for node in nodes:
@@ -298,7 +322,7 @@ class AtlasTests(unittest.TestCase):
 
     def test_observations_follow_legend_order(self):
         self.trees[0]["partial"] = True
-        self.trees[0]["selections"][0]["factId"] = "f1"
+        self.trees[0]["selections"][0].update(factId="f1", important=True)
         self.trees[0]["factIds"].append("f1")
         tree = public_strategy(validate(self.data))["trees"][0]
         index = [p["id"] for p in tree["diagram"]["legend"]].index("10745")
@@ -307,7 +331,7 @@ class AtlasTests(unittest.TestCase):
     def test_guide_sections_currency_and_privacy(self):
         self.data["modules"]["boss"].update(status="provided", factIds=["f4"])
         html = self.html()
-        self.assertEqual(html.count("优先处理示例目标"), 1)
+        self.assertEqual(html.count("先清路口"), 1)
         self.assertNotIn("服别", html)
         self.assertIn("1.0.0a · 合成赛季", html)
         self.assertLess(html.index("赛季节点"), html.index("大师天赋"))
@@ -344,7 +368,7 @@ class AtlasTests(unittest.TestCase):
         html = self.html()
         self.assertNotIn("词缀筛选", html)
         self.assertNotIn("作者展示的战利品", html)
-        self.assertIn("示例区域", html)
+        self.assertIn("15 阶", html)
         rows["filter"]["label"] = {"zh-CN": "必选词缀", "zh-TW": "必選詞綴"}
         self.assertIn("词缀筛选", self.html())
         self.assertRegex(self.html("zh-TW"), r'必選詞綴</span>\s*<span class="val">未提供')
@@ -365,6 +389,7 @@ class AtlasTests(unittest.TestCase):
         self.assertNotIn("敕令余波", self.html())
 
     def test_selected_non_choice_is_a_dot(self):
+        self.trees[0]["selections"][0]["important"] = True
         self.trees[0]["selections"][1]["choice"] = 2
         tree = public_strategy(validate(self.data))["trees"][0]
         point = next(n for n in tree["diagram"]["points"] if n["id"] == "10745")
@@ -381,25 +406,36 @@ class AtlasTests(unittest.TestCase):
         self.assertIn('版本 1.0.0c · 示例赛季</span>', self.html())
         self.assertIn('版本 1.0.0c</span>', self.html("zh-TW"))
 
-    def test_master_missing_translation_keeps_node_id(self):
+    def test_master_missing_translation_marks_pending(self):
         registry = deepcopy(registry_for(self.data))
         nodes = registry["trees"]["hilda"]["nodes"]
         with patch("analyzer.public.registry_for", return_value=registry):
             for node, css in zip(nodes[:2], ("lit", "dim")):
                 del node["label"]["zh-TW"]
-                self.assertIn(f'<span class="{css}">#{node["id"]} · 待核實</span>',
+                self.assertIn(f'<span class="{css}">待核實</span>',
                               self.html("zh-TW"))
                 self.assertIn(f'<span class="{css}">{node["label"]["zh-CN"]}</span>',
                               self.html("zh-CN"))
+
+    def test_partial_grid_uses_localized_registry_order(self):
+        panel = self.trees[-1]
+        panel.update(observedSlots=[1, 8], slotNodeIds=["HildaKeystone1", "HildaKeystone7"])
+        for loc in ("zh-CN", "zh-TW"):
+            html = self.html(loc).split('class="rune-board"')[-1].split("</div>")[0]
+            self.assertEqual(html.count('<span class="lit">'), 2)
+            self.assertEqual(html.count('<span class="dim">'), 10)
+            self.assertNotIn(get_locales()[loc]["pending_node"], html)
+            self.assertNotIn('"></span>', html)
+            self.assertIn("远古铭文" if loc == "zh-CN" else "遠古銘文", html)
 
     def test_grid_observation(self):
         panel = self.trees[-1]
         panel["observedSlots"] = [2, 8]
         for locale in ("zh-CN", "zh-TW"):
             html = self.html(locale)
-            for pos in panel["observedSlots"]:
-                self.assertIn(f'<span class="lit">第 {pos} 格</span>', html)
-            self.assertEqual(html.count('<span class="dim"></span>'), 10)
+            pending = get_locales()[locale]["pending_node"]
+            self.assertEqual(html.count(f'<span class="lit">{pending}</span>'), 2)
+            self.assertNotIn('<span class="dim"></span>', html)
         panel["slotNodeIds"] = [x["nodeId"] for x in reversed(panel["selections"])]
         self.assertNotIn('<span class="lit">第 ', self.html())
         self.assertNotIn('<span class="lit"></span>', self.html())
@@ -408,7 +444,7 @@ class AtlasTests(unittest.TestCase):
             slots = public_strategy(validate(self.data))["trees"][-1]["diagram"]["slots"]
             name = slots[0]["label"][locale]
             self.assertIn(f'<span class="dim">{name}</span>', self.html(locale))
-            self.assertEqual(self.html(locale).count('<span class="dim"></span>'), 9)
+            self.assertNotIn('<span class="dim"></span>', self.html(locale))
         for invalid in ({"2": "HildaKeystone2"}, {"13": "HildaKeystone2"},
                         {"1": "HildaKeystone1"}, {"1": "invalid"},
                         {"1": "HildaKeystone2", "3": "HildaKeystone2"}):
@@ -431,6 +467,7 @@ class AtlasTests(unittest.TestCase):
                 data = public_strategy(validate(self.data))
                 data["_icons"] = {currency: "demo-icon"}
                 row = next(x for x in data["income"] if x.get("group") == "stat")
+                row.pop("amountMax", None)
                 row.update(currency=currency, amount=33, text={locale: "單價"})
                 html = render_html(data, "standard-full", locale, get_locales()[locale])
                 label = get_locales()[locale][currency]
@@ -448,7 +485,7 @@ class AtlasTests(unittest.TestCase):
             self.assertNotIn('class="tag source_confirmed"', html)
             self.assertNotIn('class="tag confirmed"', html)
             self.assertNotIn('class="tag default"', html)
-            self.assertIn("墨客 MOK3 · 整理製作" if locale == "zh-TW" else "墨客 MOK3 · 整理制作", html)
+            self.assertIn("墨客 Mok3 · 整理製作" if locale == "zh-TW" else "墨客 Mok3 · 整理制作", html)
 
     def test_subheadings_and_separate_tree_note(self):
         self.trees[0]["partial"] = True
@@ -553,8 +590,9 @@ class AtlasTests(unittest.TestCase):
         self.data.pop("demoRealms")
         self.data.update(demo=False, projectTranslation=True)
         html = self.html()
-        for term in ("缝合血肉", "敕令余波", "万古激化"):
+        for term in ("缝合血肉", "隐秘之流", "精华探源", "撕开裂隙"):
             self.assertIn(term, html)
+        self.assertNotIn('<span class="node-name">草原行家</span>', html)
         self.assertIn('<span class="dim">陈年腐化</span>', html)
         self.assertIn('<span class="lit">缝合血肉</span>', html)
         self.assertIn("血肉縫補", self.html("zh-TW"))
@@ -563,12 +601,33 @@ class AtlasTests(unittest.TestCase):
         for locale, realm in (("zh-CN", "国服"), ("zh-TW", "台服")):
             html = self.html(locale)
             self.assertNotIn(f"<strong>{realm}</strong>", html)
-            self.assertIn("2026/12/21", html)
+            self.assertIn("2026/12/23", html)
         self.data["demo"] = False
         with self.assertRaisesRegex(ContractError, "synthetic_only"):
             validate(self.data)
         self.data.pop("demoRealms")
         self.assertNotIn("陸服", self.html("zh-TW"))
+
+    def test_demo_displays_choices_instead_of_position_numbers(self):
+        for tree in public_strategy(validate(self.data))["trees"][:2]:
+            source = next(t for t in self.trees if t["kind"] == tree["kind"])
+            expected = {s["nodeId"]: s["choice"] for s in source["selections"] if "choice" in s}
+            graph = tree["diagram"]
+            self.assertEqual(set(expected), {p["id"] for p in graph["points"] if p.get("major")})
+            self.assertEqual(len(expected), 30 if tree["kind"] == "atlas" else 4)
+            self.assertEqual({p["id"]: p["number"] for p in graph["points"] if "number" in p}, expected)
+            important = [p for p in graph["legend"] if p["important"]]
+            self.assertEqual({p["id"] for p in important},
+                             {s["nodeId"] for s in source["selections"] if s["important"]})
+            self.assertEqual(len(important), 4 if tree["kind"] == "atlas" else 3)
+            for loc in ("zh-CN", "zh-TW"):
+                notes = {p["note"]["text"][loc] for p in important}
+                self.assertEqual(len(notes), len(important))
+                self.assertTrue(all(any(c.isdigit() for c in note) for note in notes))
+        for locale in ("zh-CN", "zh-TW"):
+            notes = self.html(locale).split('class="rate-notes">')[1].split("</div>")[0]
+            self.assertNotIn("·", notes)
+            self.assertIn("。", notes)
 
     def test_geometry_and_legend(self):
         dto = public_strategy(validate(self.data))

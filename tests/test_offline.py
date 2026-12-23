@@ -35,6 +35,17 @@ def example_pixel_error(before, after):
             }));
             const [a, b] = images.sort((x, y) => x.height - y.height);
             const stride = 4 * a.width;
+            if (a.height === b.height) {
+                const rows = new Map();
+                for (let i = 0; i < a.data.length; i += 4) {
+                    const delta = Math.max(...[0, 1, 2].map(c => Math.abs(a.data[i+c] - b.data[i+c])));
+                    if (!delta) continue;
+                    const y = Math.floor(i / stride / 100) * 100, x = (i % stride) / 4;
+                    const box = rows.get(y) || [a.width, 0, 0, 0];
+                    rows.set(y, [Math.min(x, box[0]), Math.max(x, box[1]), box[2]+1, Math.max(delta, box[3])]);
+                }
+                return [...rows];
+            }
             let total = 0;
             for (let top = 0; top < a.height; top += 64) {
                 const end = Math.min(top + 64, a.height) * stride;
@@ -171,6 +182,11 @@ class OfflineReleaseTests(unittest.TestCase):
                     width, height = unpack(">II", before[16:24])
                     new_width, new_height = unpack(">II", after[16:24])
                     self.assertEqual(new_width, width, message)
+                    if height == new_height:
+                        # PNG encoding may differ. Require every RGB pixel to match.
+                        bands = example_pixel_error(before, after)
+                        self.assertFalse(bands, f"{message} y:[left,right,count,maxDelta] {bands}")
+                        continue
                     self.assertIn(abs(new_height - height), range(1, 5), message)
                     error = example_pixel_error(before, after)
                     print(f"{name}: {width}x{height} vs {new_width}x{new_height}, RGB MAE {error:.4f}")
@@ -194,7 +210,7 @@ class OfflineReleaseTests(unittest.TestCase):
                 with self.subTest(file=row["file"]):
                     footer = row["layout"]["watermark"]
                     self.assertEqual(footer["leftText"], "Made with GitHub · PoE2 Strategy Analyzer")
-                    self.assertEqual(footer["rightText"], "墨客 MOK3 · 整理製作" if "zh-TW" in row["file"] else "墨客 MOK3 · 整理制作")
+                    self.assertEqual(footer["rightText"], "墨客 Mok3 · 整理製作" if "zh-TW" in row["file"] else "墨客 Mok3 · 整理制作")
                     self.assertTrue(footer["textOnly"] and footer["singleLine"] and footer["fits"])
                     self.assertEqual(footer["leftInset"], 40)
                     self.assertEqual(footer["rightInset"], 40)
