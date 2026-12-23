@@ -19,7 +19,8 @@ modules.trees 数组的一项如下。f2 必须在 facts 中存在。
 ```
 
 - 主树用 atlas。子树用 mechanic，treeId 可选 purple、blue、grey、red、green、triangle。大师天赋用 rune，可选 doryani、hilda、jado。后两类的 mechanicId 与 treeId 相同，并在顶层 mechanics 中声明。
-- 主树和子树用 registry/1.0/atlas.json 内的数字字符串，须从起点连通，起点本身不填。缺少译名时显示编号和待核实。大师天赋用包中列出的标识，例如 DoryaniKeystone1。只列已选项，每项 rank 为 1。图中显示对应树的完整结构，亮框表示重要节点。图例编号按位置排列，仅用于读图。
+- 主树和子树使用 `registry/1.0/atlas.json` 中的数字字符串，须从起点连通，起点本身不填。图例缺少译名时显示节点编号和待核实提示。亮框标出重要节点，圆内数字的含义见下文的 `choice` 规则。
+- 大师天赋使用包中列出的标识，例如 `DoryaniKeystone1`。`selections` 只列已选项，每项 `rank` 为 1。面板显示全部格位的本地化名称，只有已选格亮框。无法确认名称时显示「待核实」或「待核實」。
 - 同一棵树的多套方案分项填写，id 唯一，各填简繁对象 activity 和 condition 说明活动与条件。
 - 适用但缺资料用 not_provided，明确不适用用 not_applicable。两者 treeId 和 version 填 null，selections 填 []。刷图策略省略主树或未提供主树点法时，地图天赋标题下只显示一行「作者未展示地图天赋，点法未知」，省略重复的小标题和图例。无天赋玩法无需声明天赋，显式不适用时不占版面。
 - 1.0 大师天赋通过 rune 填写，旧大师选择模块设 not_applicable。已登记的裂隙石板可用 tablets.status=provided 和 tabletIds=["BreachAugment"]。未核实的碑牌用 tablets.factIds 描述已知事实，暂不填 tabletIds。
@@ -34,7 +35,7 @@ modules.trees 数组的一项如下。f2 必须在 facts 中存在。
 
 - 主树仅能核对零散选项时，设置 partial=true，selections 只填实际观察到的选项，factIds 列出相关事实。图中不推断路径或总点数，暗色不代表一定未点。仅讲解的节点写入事实，注明是否点亮待核实，不放入 selections。
 - 大师天赋名称与亮格分别可辨、对应关系未核实时，使用 observedSlots 数组，按从左至右、从上至下从 1 编号。亮格数须与 selections 数一致。已掌握对应关系时，另填 slotNodeIds，与 observedSlots 逐项对应，包含所有已选节点各一次。此时亮格显示天赋名。
-- 每个大师面板显示四排、每排三格，亮框只标已选。按画面记录时，可用 inactiveSlots 指定已核实的未点格。显式记录优先，其余未点格按本版注册表补名，缺译名、位置冲突或亮格对应关系不明时写待核实。
+- 大师面板为四行三列。用 `inactiveSlots` 指定已核实的未点格。显式记录优先，其余未点格按本版注册表补名。
 
 ## 详细图的排版字段
 
