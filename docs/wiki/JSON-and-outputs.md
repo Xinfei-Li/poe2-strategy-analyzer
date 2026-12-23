@@ -18,11 +18,11 @@ modules.trees 数组的一项如下。f2 必须在 facts 中存在。
 {"id":"a","kind":"atlas","mechanicId":null,"status":"provided","treeId":"main","version":"atlas-1","selections":[{"nodeId":"10745","rank":1,"factId":"f2"}],"factIds":["f2"]}
 ```
 
-- 主树用 atlas。子树用 mechanic，treeId 可选 purple、blue、grey、red、green、triangle。符文用 rune，可选 doryani、hilda、jado。后两类的 mechanicId 与 treeId 相同，并在顶层 mechanics 中声明。
-- 主树和子树用 registry/1.0/atlas.json 内的数字字符串，须从起点连通，起点本身不填。缺少译名时显示编号和待核实。符文用包中列出的标识，例如 DoryaniKeystone1。只列已选项，每项 rank 为 1。图中显示对应树的完整结构，亮框表示重要节点。图例编号按位置排列，仅用于读图。
+- 主树用 atlas。子树用 mechanic，treeId 可选 purple、blue、grey、red、green、triangle。大师天赋用 rune，可选 doryani、hilda、jado。后两类的 mechanicId 与 treeId 相同，并在顶层 mechanics 中声明。
+- 主树和子树用 registry/1.0/atlas.json 内的数字字符串，须从起点连通，起点本身不填。缺少译名时显示编号和待核实。大师天赋用包中列出的标识，例如 DoryaniKeystone1。只列已选项，每项 rank 为 1。图中显示对应树的完整结构，亮框表示重要节点。图例编号按位置排列，仅用于读图。
 - 同一棵树的多套方案分项填写，id 唯一，各填简繁对象 activity 和 condition 说明活动与条件。
-- 适用但缺资料用 not_provided，明确不适用用 not_applicable。两者 treeId 和 version 填 null，selections 填 []。刷图省略主树时显示未知。无天赋玩法无需声明天赋，显式不适用时不占版面。
-- 1.0 大师符文通过 rune 填写，旧大师选择模块设 not_applicable。已登记的裂隙石板可用 tablets.status=provided 和 tabletIds=["BreachAugment"]。未核实的碑牌用 tablets.factIds 描述已知事实，暂不填 tabletIds。
+- 适用但缺资料用 not_provided，明确不适用用 not_applicable。两者 treeId 和 version 填 null，selections 填 []。刷图策略省略主树或未提供主树点法时，地图天赋标题下只显示一行「作者未展示地图天赋，点法未知」，省略重复的小标题和图例。无天赋玩法无需声明天赋，显式不适用时不占版面。
+- 1.0 大师天赋通过 rune 填写，旧大师选择模块设 not_applicable。已登记的裂隙石板可用 tablets.status=provided 和 tabletIds=["BreachAugment"]。未核实的碑牌用 tablets.factIds 描述已知事实，暂不填 tabletIds。
 
 默认输出 standard-full 简繁两张 PNG、strategy.public.json 和 manifest.json。清单记录各输出的 SHA-256、加载的通货图标哈希和源码提交号（安装包无 Git 信息时为 null）。两张图和两个 JSON 一起交付。内部证据和来源 URL 不进入公开字段，展示文字仍需自行脱敏。
 
@@ -33,7 +33,8 @@ modules.trees 数组的一项如下。f2 必须在 facts 中存在。
 视频作者填入 `attribution.author`。图头将简繁 `sourceLabel` 或哔哩哔哩视频链接中的 BV 号显示为 `作者名 · BV1234567890`，不显示完整链接和查询参数。视频缺少作者名或仅填平台名（如 Bilibili）时，`validate` 会警告，仍可出图。作者未知时可用 `attribution.sourceLabel` 提供简繁来源文字。
 
 - 主树仅能核对零散选项时，设置 partial=true，selections 只填实际观察到的选项，factIds 列出相关事实。图中不推断路径或总点数，暗色不代表一定未点。仅讲解的节点写入事实，注明是否点亮待核实，不放入 selections。
-- 符文名与亮格分别可辨、对应关系未核实时，使用 observedSlots 数组，按从左至右、从上至下从 1 编号。亮格数须与 selections 数一致。已掌握对应关系时，另填 slotNodeIds，与 observedSlots 逐项对应，包含所有已选节点各一次。此时亮格显示技能名。用 factIds 分别说明选项来源。两种局部记录均使用 provided 状态，保留节点 ID 和预算校验。
+- 大师天赋名称与亮格分别可辨、对应关系未核实时，使用 observedSlots 数组，按从左至右、从上至下从 1 编号。亮格数须与 selections 数一致。已掌握对应关系时，另填 slotNodeIds，与 observedSlots 逐项对应，包含所有已选节点各一次。此时亮格显示天赋名。用 factIds 分别说明选项来源。两种局部记录均使用 provided 状态，保留节点 ID 和预算校验。
+- 大师面板只有已点格亮框，未点格的名称用暗色显示。普通面板缺少译名时显示「#节点ID · 待核实」。按画面记录格位时，用 `inactiveSlots` 补充已核实的未点格，例如 `{"3":"HildaKeystone2"}` 表示第 3 格对应这个未点节点。未点格不消耗点数，不能重复使用节点，也不能与已点位置或节点重合。无法显示名称时，已点格标「第 N 格」，未点格留空。
 
 ## 详细图的排版字段
 
@@ -44,7 +45,7 @@ modules.trees 数组的一项如下。f2 必须在 facts 中存在。
 
 ### v2 卡片
 
-章节由 templates/badges.html 按类型选择实心 SVG，所有大师共用中性群像，未知类型使用菱形。章节使用 38 px 粗体无衬线，区块使用 30 px 常规体且不配图标，石板序号为 24 px 粗体纯数字。标题暖白、正文暖灰、辅助信息暗金，亮金仅用于必选项、重要节点、关键数字和警示。天赋详情中有说明文字的 not_provided 条目独立成框。石板 observed 省略剩余次数。同一掉落的价格与风险写在一条事实里。
+章节由 templates/badges.html 按类型选择实心 SVG，所有大师共用中性群像，未知类型使用菱形。章节使用 38 px 粗体无衬线，区块使用 30 px 常规体且不配图标，石板序号为亮金圆底上的 24 px 深色粗体数字。标题暖白、正文暖灰、辅助信息暗金，亮金仅用于必选项、重要节点、关键数字和警示。天赋详情中有说明文字的 not_provided 条目独立成框。石板 observed 省略剩余次数。同一掉落的价格与风险写在一条事实里。
 
 以 fixtures/atlas.json 为完整样例。guide 可省略，文字都用 zh-CN 和 zh-TW 对象。
 
