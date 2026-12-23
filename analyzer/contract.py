@@ -245,6 +245,8 @@ def validate(raw):
     unique(facts, "facts: duplicate_fact")
     evidence = data.get("internal", {}).get("evidence", {})
     for fact in data["facts"]:
+        if "amountMax" in fact:
+            require(fact["amountMax"] > fact["amount"], "facts: invalid_amount_range")
         require(all(ref in evidence for ref in fact["evidenceIds"]),
                 f"facts.{fact['id']}.evidenceIds: unknown_evidence_reference")
     known_facts = set(facts)

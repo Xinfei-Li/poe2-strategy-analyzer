@@ -1,14 +1,14 @@
 {
-  "productCommit": "110a4b726be55119f387e1e408747b18f8247c3e",
+  "productCommit": "936d5cc27eac8d176ba100c7f84b6928bfb6fc3c",
   "iconSha256": {},
-  "rendererVersion": "1.2.7",
+  "rendererVersion": "1.2.9",
   "strategySchemaVersion": "1.1.0",
   "registryVersion": "atlas-1",
   "demo": true,
   "reviewStatus": "not_reviewed",
   "analysisCalls": 0,
   "networkRequests": 0,
-  "exportedAt": "2026-12-23T11:13:32.965328+00:00",
+  "exportedAt": "2026-12-23T14:17:58.642065+00:00",
   "environment": {
     "python": "3.13.3",
     "chromium": "153.0.8010.12",
@@ -17,7 +17,7 @@
   },
   "publicStrategy": {
     "file": "strategy.public.json",
-    "sha256": "0f51edb16178f6de2efc6a6c2196d74fd837d22760a6fe659d60a98b766048b5"
+    "sha256": "b20a44693e026d5aa3804ec17a6d49ab9d88768bd86da80aa65e016091c71b97"
   },
   "outputs": [
     {
@@ -25,10 +25,10 @@
       "template": "standard-full",
       "locale": "zh-CN",
       "width": 1080,
-      "height": 5989,
-      "sha256": "8d86e3bd4fe2838f1075fc5b684c57af16ab3c10ec91ba6735fddbc1f0088f24",
+      "height": 5947,
+      "sha256": "92db9fc5874911bfd6878930f754f1b3532fc0be766ee2f45f1e4688ed8eb26e",
       "layout": {
-        "height": 5989,
+        "height": 5947,
         "width": 1080,
         "watermark": {
           "baselineDelta": 0,
@@ -53,10 +53,10 @@
       "template": "standard-full",
       "locale": "zh-TW",
       "width": 1080,
-      "height": 5995,
-      "sha256": "898c3e3b8b48a5cb9c56e56dd3f15990cbc8d63cc02f3d43df46a64fd7652b72",
+      "height": 5954,
+      "sha256": "b940b5ae74f86c2b33871599d07ce68ebbe01fad5dc147e50298423819dd5586",
       "layout": {
-        "height": 5995,
+        "height": 5954,
         "width": 1080,
         "watermark": {
           "baselineDelta": 0,

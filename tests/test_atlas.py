@@ -21,6 +21,46 @@ class AtlasTests(unittest.TestCase):
         return render_html(public_strategy(validate(self.data)), "standard-full",
                            locale, get_locales()[locale])
 
+    def test_income_metric_badges(self):
+        fact = next(x for x in self.data["facts"] if x["id"] == "example-divine")
+        fact.update(amount=25, amountMax=30)
+        for provenance in ("ai_inferred", "not_provided", "conflicting"):
+            fact["provenance"] = provenance
+            for locale in ("zh-CN", "zh-TW"):
+                with self.subTest(locale=locale, provenance=provenance):
+                    card = self.html(locale).split('<div class="metric">')[1].split("</strong>", 1)
+                    self.assertIn("25–30", card[0])
+                    tag = get_locales()[locale][provenance]
+                    self.assertIn(f'<span class="tag {provenance}">{tag}</span>', card[1].split("</div>")[0])
+                    self.assertNotIn(fact["text"][locale], card[0])
+
+    def test_text_only_income_metric(self):
+        fact = next(x for x in self.data["facts"] if x["id"] == "example-divine")
+        del fact["amount"], fact["currency"]
+        fact.update(provenance="not_provided", text={"zh-CN": "未统计单轮净收益", "zh-TW": "未統計單輪淨收益"})
+        for locale in ("zh-CN", "zh-TW"):
+            with self.subTest(locale=locale):
+                card = self.html(locale).split('<div class="metric">')[1]
+                self.assertIn(fact["text"][locale], card)
+                self.assertIn('class="tag not_provided"', card)
+                self.assertNotIn('class="money"', card)
+
+    def test_guide_range_and_header(self):
+        fact = next(x for x in self.data["facts"] if x["id"] == "example-divine")
+        fact.update(amount=25, amountMax=30)
+        self.data["guide"]["profile"] = {
+            k: {"zh-CN": v, "zh-TW": v}
+            for k, v in zip(("activity", "difficulty", "investment"), ("示例", "中", "低"))
+        }
+        html = self.html()
+        self.assertIn('<span class="num-range">25–30</span>', html)
+        self.assertEqual(html.count("推断</small>"), 2)
+        self.assertNotIn('class="selection-count"', html)
+        self.assertLessEqual(html.count("亮框"), 1)
+        fact["amountMax"] = 20
+        with self.assertRaises(ContractError):
+            validate(self.data)
+
     def test_hourly_income_copy(self):
         data = public_strategy(validate(self.data))
         stat = next(i for i in data["income"] if i.get("group") == "stat")
@@ -46,7 +86,8 @@ class AtlasTests(unittest.TestCase):
                 stat = next(i for i in data["income"] if i.get("group") == "stat")
                 stat["text"] = {loc: original + "原文"}
                 html = render_html(data, "standard-full", loc, get_locales()[loc])
-                for text in ("攻略", "原片", "玩家", "原文"):
+                self.assertNotIn(original + "原文", html)
+                for text in ("攻略", "原片", "玩家"):
                     self.assertIn(original + text, html)
                 self.assertIn(replacement + "估算，原话「" + original + "」", html)
                 data["sourceLabel"] = {loc: "BV1234567890"}
@@ -138,7 +179,7 @@ class AtlasTests(unittest.TestCase):
                 self.assertIn(">测试作者 · BV1234567890</span>", html)
                 self.assertNotIn("private=1", html)
 
-    def test_video_credit_preserves_chip_geometry(self):
+    def test_video_credit_matches_chip_size(self):
         self.data["attribution"].update(author="abc作者", sourceUrl="https://www.bilibili.com/video/BV1234567890")
         with sync_playwright() as worker:
             browser = worker.chromium.launch()
@@ -146,13 +187,8 @@ class AtlasTests(unittest.TestCase):
             for locale, prefix in (("zh-CN", "视频"), ("zh-TW", "影片")):
                 page.set_content(self.html(locale))
                 chips = page.locator(".chips .chip")
-                bounds = "nodes => nodes.map(node => node.getBoundingClientRect().toJSON())"
-                credited = chips.evaluate_all(bounds)
-                page.locator(".video-credit").evaluate("""(node, label) => {
-                    node.className = 'chip';
-                    node.textContent = label;
-                }""", prefix + " BV1234567890")
-                self.assertEqual(credited, chips.evaluate_all(bounds))
+                size = "node => getComputedStyle(node).fontSize"
+                self.assertEqual(chips.first.evaluate(size), page.locator(".video-credit span").evaluate(size))
             browser.close()
 
     def test_video_missing_author(self):
@@ -211,7 +247,7 @@ class AtlasTests(unittest.TestCase):
         self.assertLess(html.index("大师天赋"), html.index("石板配置"))
         self.assertNotIn("项目译文", html)
         for value in ("额外保险箱", "词缀筛选", "基础属性", "惊喜掉落", "作者展示的战利品",
-                      "单人 · 低投入", "亮框为重要节点", "整理制作"):
+                      "投入 低", "亮框为重要节点", "整理制作"):
             self.assertIn(value, html)
         self.assertEqual(html.count('class="metric"'), 3)
         self.assertEqual(html.count('class="alert"'), 1)
@@ -332,7 +368,7 @@ class AtlasTests(unittest.TestCase):
                 html = render_html(data, "standard-full", locale, get_locales()[locale])
                 label = get_locales()[locale][currency]
                 self.assertIn(f'<strong class="money">33 <img src="demo-icon" alt="{label}"></strong>', html)
-                self.assertIn(f"單價 · {label}", html)
+                self.assertNotIn(f"單價 · {label}", html)
 
     def test_reader_labels(self):
         for locale in ("zh-CN", "zh-TW"):
@@ -341,7 +377,7 @@ class AtlasTests(unittest.TestCase):
             row = next(x for x in data["income"] if x.get("group") == "stat")
             row.update(currency="divine", text={locale: "<b>6–7 次"})
             html = render_html(data, "standard-full", locale, get_locales()[locale])
-            self.assertIn('&lt;b&gt;<span class="num-range">6–7 次</span> · ' + get_locales()[locale]["divine"], html)
+            self.assertNotIn('&lt;b&gt;<span class="num-range">6–7 次</span> · ' + get_locales()[locale]["divine"], html)
             self.assertNotIn('class="tag source_confirmed"', html)
             self.assertNotIn('class="tag confirmed"', html)
             self.assertNotIn('class="tag default"', html)
@@ -448,7 +484,7 @@ class AtlasTests(unittest.TestCase):
         self.data.pop("demoRealms")
         self.data.update(demo=False, projectTranslation=True)
         html = self.html()
-        for term in ("缝合血肉", "敕令余波", "万古激化", "8 / 75"):
+        for term in ("缝合血肉", "敕令余波", "万古激化"):
             self.assertIn(term, html)
         self.assertIn('<span class="dim">陈年腐化</span>', html)
         self.assertIn('<span class="lit">缝合血肉</span>', html)

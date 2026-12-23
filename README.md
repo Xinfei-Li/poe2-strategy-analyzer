@@ -107,3 +107,9 @@ python -m analyzer render my-strategy.json --icon-dir ./my-icons --out guide
 复现时使用同一版本、字体环境、策略文件和同一批图标。核对清单中的 `iconSha256` 后，比较简繁 PNG 的文件哈希。
 
 原尺寸像素检查在不缩放图片的情况下测量字高、字宽和圆心偏移，哈希核对则要求文件逐字节一致。示例图回归检查先逐字节比对，考虑到繁体标题等文字使用的系统字体可能导致换行或行高差异，仅当繁体图宽度相同且高度相差 1–4 px 时，才允许垂直对齐后按像素误差判定。
+
+### 攻略标签与收益区间
+
+新攻略按策略内容填写 `guide.profile`，其中 `activity` 为玩法名，`difficulty` 和 `investment` 分别为推断的难度和投入。三项均为本地化文本，见 `fixtures/atlas.json`。渲染时自动标明推断。旧数据没有 profile 时保留 chips。阶级和做图要求写入 maps 引用的事实。
+
+每个收益区间使用一条 `group: stat` 收益事实，填 `amount` 为下限、`amountMax` 为严格大于下限的上限，通货共用 `currency`。将估算依据、单位和时间范围写入 `guide.disclosure`。有金额时卡片保留推断、未提供或冲突徽章，说明原文保存在公开 JSON 中。没有金额的 stat 卡片直接显示说明文字。
