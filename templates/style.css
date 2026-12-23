@@ -180,6 +180,7 @@ body .signature .tiny,body .watermark .watermark-project{font-size:24px;color:#e
 .amount span:not(.num-range),.update p,.update div,.hourly small,.notice{font-size:26px;color:#e4dece}
 .update h3{color:var(--gold);font-size:38px;margin:14px 0}
 .update div{border-top:1px solid #856743;padding-top:14px}
-.update div{white-space:pre-line}
+.update h2::before{content:none}
+.update div{white-space:pre-line;text-wrap:balance}
 .hourly .money{font-size:68px;white-space:nowrap}
 .hourly .amount{flex-wrap:wrap}

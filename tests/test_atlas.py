@@ -61,6 +61,14 @@ class AtlasTests(unittest.TestCase):
         with self.assertRaises(ContractError):
             validate(self.data)
 
+    def test_author_update_before_sections(self):
+        label = {"zh-CN": "作者更正", "zh-TW": "作者更正"}
+        self.data["guide"]["authorUpdate"] = dict.fromkeys(
+            ("notice", "date", "headline", "detail", "replaced", "quote"), label)
+        html = self.html()
+        self.assertLess(html.index('<aside class="update">'), html.index("<section"))
+        self.assertIn(".update h2::before{content:none}", html)
+
     def test_hourly_scenario(self):
         label = {"zh-CN": "仅示例", "zh-TW": "僅範例"}
         scenario = dict(minutes=6, unitsPerMap=1, priceMin=2.5, priceMax=3.5, currency="divine")
