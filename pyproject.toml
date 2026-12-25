@@ -8,7 +8,7 @@ version = "1.2.1"
 description = "Offline JSON validation and multilingual PoE2 infographic rendering"
 readme = "README.md"
 authors = [{ name = "墨客 Mok3" }]
-license = "MIT"
+license = "GPL-3.0-only"
 license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
 requires-python = ">=3.13,<3.14"
 dynamic = ["dependencies"]
