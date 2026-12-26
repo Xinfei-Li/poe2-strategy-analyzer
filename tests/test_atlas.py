@@ -417,6 +417,18 @@ class AtlasTests(unittest.TestCase):
                 self.assertIn(f'<span class="{css}">{node["label"]["zh-CN"]}</span>',
                               self.html("zh-CN"))
 
+    def test_master_slots_follow_in_game_panels(self):
+        # ??????????????????????
+        rows = {
+            "jado": ((3, 2, 1), (5, 6, 4), (7, 9, 8), (12, 10, 11)),
+            "doryani": ((3, 1, 2), (5, 4, 6), (8, 9, 7), (12, 10, 11)),
+            "hilda": ((1, 2, 3), (5, 4, 6), (9, 7, 8), (11, 12, 10)),
+        }
+        for master, panel in rows.items():
+            with self.subTest(master=master):
+                expected = [f"{master.title()}Keystone{n}" for row in panel for n in row]
+                self.assertEqual(registry_for(self.data)["trees"][master]["slotOrder"], expected)
+
     def test_partial_grid_uses_localized_registry_order(self):
         panel = self.trees[-1]
         panel.update(observedSlots=[1, 8], slotNodeIds=["HildaKeystone1", "HildaKeystone7"])
