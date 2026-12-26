@@ -4381,11 +4381,11 @@
             }
           },
           {
-            "id": "HildaKeystone8",
+            "id": "HildaKeystone9",
             "selected": false,
             "label": {
-              "zh-CN": "远古铭文",
-              "zh-TW": "遠古銘文"
+              "zh-CN": "致命适应",
+              "zh-TW": "致命適應"
             }
           },
           {
@@ -4397,11 +4397,11 @@
             }
           },
           {
-            "id": "HildaKeystone9",
+            "id": "HildaKeystone8",
             "selected": false,
             "label": {
-              "zh-CN": "致命适应",
-              "zh-TW": "致命適應"
+              "zh-CN": "远古铭文",
+              "zh-TW": "遠古銘文"
             }
           },
           {

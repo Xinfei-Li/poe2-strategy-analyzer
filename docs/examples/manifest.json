@@ -1,5 +1,5 @@
 {
-  "productCommit": "d4e3c32b543180d11b80407317e78a438766fb9c",
+  "productCommit": "7819675e891089bc936307d7fbbf66ddbf94bc80",
   "iconSha256": {},
   "rendererVersion": "1.2.9",
   "strategySchemaVersion": "1.1.0",
@@ -8,7 +8,7 @@
   "reviewStatus": "not_reviewed",
   "analysisCalls": 0,
   "networkRequests": 0,
-  "exportedAt": "2026-12-23T17:26:05.659178+00:00",
+  "exportedAt": "2026-12-26T06:46:45.817977+00:00",
   "environment": {
     "python": "3.13.3",
     "chromium": "153.0.8010.12",
@@ -17,7 +17,7 @@
   },
   "publicStrategy": {
     "file": "strategy.public.json",
-    "sha256": "e903c685e1214cbac4b8d951d2d2066da40f923d85fdabc1989d869868bd47e7"
+    "sha256": "dd41a690d9b01969b8d99df7bc7cfaad891f269b981546ce0562c98aae97077b"
   },
   "outputs": [
     {
@@ -26,7 +26,7 @@
       "locale": "zh-CN",
       "width": 1080,
       "height": 6628,
-      "sha256": "40080617bd45b22f3f5da562aa17b80259cc4cf4caf9cd1ad1491125cd64a4d8",
+      "sha256": "bcb956f5164900ec40f117756913315b9999a545bef194727e122bf0d6d33f01",
       "layout": {
         "height": 6628,
         "width": 1080,
@@ -54,7 +54,7 @@
       "locale": "zh-TW",
       "width": 1080,
       "height": 6628,
-      "sha256": "675abc3670583ac050e7101df77287abaa801f1d622d178d14120d5ac687ba82",
+      "sha256": "d987ad2e286f44c6a160f4163138800f465d36e8b96b1bb385bed43c88c988a8",
       "layout": {
         "height": 6628,
         "width": 1080,
