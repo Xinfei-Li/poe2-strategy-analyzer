@@ -22,7 +22,11 @@
               {% if steps %}
                 {% set counter.step = counter.step + 1 %}
                 <span class="order">{{ counter.step }}</span>
-                {% if not loop.first %}<i class="arrow">{{ '↓' if vertical else '→' }}</i>{% endif %}
+                {% if not loop.first %}
+                  {% if vertical %}
+                    <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1V17M3 10L10 17L17 10"/></svg>
+                  {% else %}<i class="arrow">→</i>{% endif %}
+                {% endif %}
               {% elif options and not loop.first %}<span class="either">或</span>{% endif %}
               <div class="cap">
                 {% if steps or card.icon is defined %}<img alt="" src="{{ badge_uri(card.icon|default('route')) }}">{% endif %}

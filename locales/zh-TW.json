@@ -148,5 +148,6 @@
   "choice_hint": "圈裡數字是選第幾項",
   "estimate": "估算",
   "origin": "來源",
-  "references": "參考資料"
+  "references": "參考資料",
+  "tablet_count": "{count} 塊"
 }

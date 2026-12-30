@@ -16,7 +16,9 @@
 | `supply one operator per gap` | 小格之间少了或多了符号。N 格需要 N−1 个符号。 |
 | `remove sequence arrow` / `step_arrow` | 选项与情况卡不写箭头。先后动作使用 steps。 |
 | `remove trailing punctuation` / `trailing_punctuation` | 去掉居中步骤每行末尾的逗号或句号，自动换行处也要核对。 |
-| `tree_leader` | 说明连线交叉或穿过数字。减少右侧说明，用 ringOnly 保留金圈，或改用树下 tip。 |
+| `tree_leader` / `leader_text_overlap` | 节点连线交叉、穿过数字或压住说明。程序会尝试上下移动和调换顺序。仍排不下时，缩短说明，用 `ringOnly` 保留金圈，或改用树下 `tip`。 |
+| `split_modifier` / `short_line` | 增减词与数值被拆开，或换行后有一行只有一至三个字。去掉手动换行，缩短或改写对应语言的句子。 |
+| `arrow_spacing` | 纵向步骤箭头大小或间距异常。检查模板是否保留 20 像素的箭头和上下等宽的留白。 |
 | `card_alignment` / `step_alignment` / `choice_marker` | 核对卡片标题长度和图标，恢复随包样式，重新渲染。 |
 | 缺成本或时长 | 保持 null；净收益或每小时收益会显示未知。 |
 | 是否官方项目？ | 独立社区工具，不代表 Grinding Gear Games 或 GitHub 的认可。 |

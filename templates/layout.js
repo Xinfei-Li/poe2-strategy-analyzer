@@ -28,60 +28,147 @@ prepare => {
           'tree_geometry');
     if (prepare) {
       layer.replaceChildren();
+      for (const row of rows) row.style.marginTop = '';
       chart.style.setProperty('--map-w', rect(map).width + 'px');
       chart.style.setProperty('--map-h', rect(map).height + 'px');
     }
-    let free = Math.max(0, rect(map).height - rect(chart.querySelector('.node-key')).height);
-    const gap = free / Math.max(rows.length, 1);
-    for (const [index, row] of rows.entries()) {
-      const point = points.get(row.dataset.node);
-      const mark = row.querySelector('.node-mark');
-      const x = midX(point), y = midY(point), right = midX(mark);
-      const valid = line => lines.every(prev => {
-        const start = Math.max(prev.x, x);
+    const list = chart.querySelector('.node-key');
+    const dots = circles.map(c => ({x:midX(c), y:midY(c), node:c.parentElement}));
+    function valid(line, earlier) {
+      return earlier.every(prev => {
+        const start = Math.max(prev.x, line.x);
         return at(prev, start) < at(line, start);
-      }) && circles.every(c => c.parentElement === point || midX(c) <= x ||
-          Math.abs(at(line, midX(c)) - midY(c)) > 5);
-      if (prepare) {
-        const preferred = Math.min(free, Math.max(0, rows.length >= 4 ?
-          (index ? gap : gap/2) : y - midY(mark)));
-        const offsets = [preferred, 0, free];
-        for (let k = 4; k < free; k += 4) offsets.push(k);
-        offsets.sort((a,b) => Math.abs(a-preferred) - Math.abs(b-preferred));
-        const offset = offsets.find(d => valid({x,y,right,end:midY(mark)+d})) ?? preferred;
+      }) && dots.every(c => c.node === line.point || c.x <= line.x || Math.abs(at(line, c.x)-c.y) > 5);
+    }
+    // Measure each rendered fragment, including text inside number wrappers.
+    function textBoxes(row) {
+      const range = document.createRange(), boxes = [];
+      const walker = document.createTreeWalker(row, NodeFilter.SHOW_TEXT);
+      for (let node; (node = walker.nextNode());) {
+        if (!node.data.trim() || node.parentElement.closest('svg')) continue;
+        range.selectNodeContents(node);
+        boxes.push(...range.getClientRects());
+      }
+      return boxes;
+    }
+    function hits(line, boxes, dy=0) {
+      return boxes.some(box => {
+        const left = Math.max(line.x, box.left-2), right = Math.min(line.right, box.right+2);
+        if (left > right) return false;
+        const a = at(line, left), b = at(line, right);
+        return Math.min(a,b) <= box.bottom+dy+2 && Math.max(a,b) >= box.top+dy-2;
+      });
+    }
+    function target(row) {
+      const point = points.get(row.dataset.node), mark = row.querySelector('.node-mark');
+      return {point, x:midX(point), y:midY(point), right:midX(mark), end:midY(mark)};
+    }
+    if (prepare) {
+      const free = Math.max(0, rect(map).height - rect(list).height);
+      const gap = free / Math.max(rows.length, 1);
+      const rowGap = parseFloat(getComputedStyle(list).rowGap);
+      const entries = rows.map(row => {
+        const {top,height} = rect(row);
+        return {row, base:target(row), boxes:textBoxes(row), top, height};
+      });
+      // Try nearby heights first. Keep enough space for all remaining rows.
+      function plan(order) {
+        const placed = [];
+        let next = rect(list).top, remaining = free;
+        for (const item of order) {
+          const {base, boxes, top, height} = item;
+          const ideal = order.length >= 4 ? (placed.length ? gap : gap/2) : base.y-base.end+top-next;
+          const offsets = [Math.max(0, Math.min(remaining,ideal)), 0, remaining];
+          for (let k=4; k<remaining; k+=4) offsets.push(k);
+          offsets.sort((a,b) => Math.abs(a-ideal)-Math.abs(b-ideal));
+          const offset = offsets.find(d => {
+            const dy = next+d-top, line = {...base,end:base.end+dy};
+            return valid(line,placed) && !hits(line,boxes,dy) &&
+              placed.every(prev => !hits(prev,boxes,dy) && !hits(line,prev.boxes,prev.dy));
+          });
+          if (offset === undefined) return null;
+          const dy = next+offset-top;
+          placed.push({...base, end:base.end+dy, row:item.row, boxes, dy, offset});
+          next += offset + height + rowGap;
+          remaining -= offset;
+        }
+        return placed;
+      }
+      let placement = plan(entries);
+      for (let i=1; !placement && i<entries.length; i++) {
+        const swapped = entries.slice();
+        [swapped[i-1],swapped[i]] = [swapped[i],swapped[i-1]];
+        placement = plan(swapped);
+      }
+      if (!placement) { errors.add('tree_leader'); continue; }
+      for (const {row,offset} of placement) {
         row.style.marginTop = offset + 'px';
-        free -= offset;
+        list.append(row);
+      }
+      for (const row of list.children) {
+        const {x,y,right,end} = target(row);
         const line = document.createElementNS('http://www.w3.org/2000/svg','line');
         for (const [name,value] of Object.entries({x1:x-origin.x, y1:y-origin.y,
-            x2:right-origin.x, y2:midY(mark)-origin.y})) line.setAttribute(name, value);
+            x2:right-origin.x, y2:end-origin.y})) line.setAttribute(name, value);
         layer.append(line);
       }
-      const segment = layer.children[index];
-      const target = {x,y,right,end:midY(mark)};
-      check(segment?.tagName === 'line' && getComputedStyle(segment).strokeDasharray === '8px, 6px' &&
-        close(segment.x1.baseVal.value, x-origin.x) && close(segment.y1.baseVal.value, y-origin.y) &&
-        close(segment.x2.baseVal.value, right-origin.x) && close(segment.y2.baseVal.value, target.end-origin.y) &&
-        valid(target), 'tree_leader');
-      lines.push(target);
+    }
+    const labels = rows.flatMap(textBoxes);
+    for (const [index,row] of [...list.children].entries()) {
+      const segment = layer.children[index], line = target(row);
+      if (segment?.tagName !== 'line') { errors.add('tree_leader'); continue; }
+      const matrix = segment.getScreenCTM();
+      const start = new DOMPoint(segment.x1.baseVal.value,segment.y1.baseVal.value).matrixTransform(matrix);
+      const end = new DOMPoint(segment.x2.baseVal.value,segment.y2.baseVal.value).matrixTransform(matrix);
+      check(getComputedStyle(segment).strokeDasharray === '8px, 6px' &&
+        close(start.x,line.x) && close(start.y,line.y) && close(end.x,line.right) && close(end.y,line.end) &&
+        valid(line,lines), 'tree_leader');
+      check(!hits({x:start.x,y:start.y,right:end.x,end:end.y}, labels), 'leader_text_overlap');
+      lines.push(line);
     }
     check(layer.children.length === rows.length, 'tree_leader');
   }
-  // Examine glyph positions so a soft wrap is checked like an explicit newline.
-  function trailingMark(el) {
+  // Use the same character positions for punctuation, phrase and line-length checks.
+  function checkLines(el, centered=false) {
     const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
     const range = document.createRange();
-    let previous;
+    const lines = [];
+    let top, hardBreak = false;
+    const explicit = new Set([0]);
+    const preLine = getComputedStyle(el).whiteSpace === 'pre-line';
     for (let node; (node = walker.nextNode());) {
-      for (let i = 0; i < node.length; i++) {
+      for (let i=0; i<node.length; i++) {
+        if (preLine && node.data[i] === '\n') hardBreak = true;
         if (!node.data[i].trim()) continue;
         range.setStart(node, i);
         range.setEnd(node, i+1);
-        const top = range.getBoundingClientRect().top;
-        if (previous !== undefined && top > previous + 12) return true;
-        previous = '，。,.'.includes(node.data[i]) ? top : undefined;
+        const y = range.getBoundingClientRect().top;
+        if (!lines.length || y > top + 12) {
+          top = y;
+          if (hardBreak) explicit.add(lines.length);
+          lines.push('');
+        }
+        hardBreak = false;
+        lines[lines.length-1] += node.data[i];
       }
     }
-    return previous !== undefined;
+    if (centered) check(lines.every(line => !/[，。,.]$/.test(line)), 'trailing_punctuation');
+    if (lines.length < 2) return;
+    const text = lines.join('');
+    let boundary = 0;
+    const phrases = Array.from(text.matchAll(/(?:提高|降低|增加|减少|減少)[+−-]?\d+(?:[.,]\d+)*[%％]?/g));
+    explicit.add(lines.length);
+    for (const [i,line] of lines.entries()) {
+      boundary += line.length;
+      check(phrases.every(m => boundary <= m.index || boundary >= m.index+m[0].length), 'split_modifier');
+      if (!explicit.has(i) || !explicit.has(i+1)) {
+        const chars = line.replace(/\p{P}/gu, '');
+        check(!/[\u3400-\u9fff]/.test(chars) || chars.length > 3, 'short_line');
+      }
+    }
+  }
+  for (const el of all('.val,.effects span,.tree-note,.reminder:not(:has(.val)),.alert,.notice,.update p,.update>div,.lede,.answer,.rate-notes small')) {
+    if (el.offsetHeight > 50) checkLines(el);
   }
   for (const group of all('.cards')) {
     const cards = all('.tile', group);
@@ -98,9 +185,16 @@ prepare => {
     }
     for (const [i,card] of cards.entries()) {
       if (steps) {
-        check(card.querySelector('.arrow')?.textContent === (i ? (vertical ? '↓' : '→') : undefined),
-              'step_arrow');
+        const arrow = card.querySelector('.arrow');
+        check(i ? (vertical ? arrow?.tagName === 'svg' : arrow?.textContent === '→') : !arrow, 'step_arrow');
+        if (vertical && i && arrow) {
+          const upper = rect(arrow).top - rect(cards[i-1]).bottom;
+          const lower = rect(card).top - rect(arrow).bottom;
+          check(upper >= 2 && lower >= 2 && close(upper, lower) && rect(arrow).height === 20 &&
+                rect(arrow).width === 20 && getComputedStyle(arrow).strokeWidth === '3px', 'arrow_spacing');
+        }
       }
+      for (const line of all('.actions>div',card)) checkLines(line, steps && !vertical);
       const box = rect(card);
       const title = card.querySelector('.cap strong');
       check(getComputedStyle(card).borderLeftWidth === '1px', 'card_border');
@@ -111,9 +205,7 @@ prepare => {
           const num = rect(card.querySelector('.order'));
           check(close(num.left-box.left-1,20) && close(num.top-box.top-1,16) &&
                 close(midX(title),midX(card)), 'step_alignment');
-          for (const line of all('.actions>div,.cap strong',card)) {
-            check(!trailingMark(line), 'trailing_punctuation');
-          }
+          checkLines(title, true);
         }
       }
       if (choice && i) {

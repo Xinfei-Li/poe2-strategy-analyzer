@@ -31,12 +31,12 @@
 {% set overview = data.guide.get('overview', {}) %}
 <div class="overview">
   {% if overview %}
-    <div class="flow">{% for phrase in overview.flow %}<span>{% if not loop.first %}<i>→</i>{% endif %}{{ phrase[locale] }}</span>{% endfor %}</div>
+    <div class="flow">{% for phrase in overview.flow %}<span>{% if not loop.first %}<i>→</i>{% endif %}{{ phrase[locale] | ranges }}</span>{% endfor %}</div>
   {% endif %}
   {% if data.guide.summary is defined %}<div class="lede">{{ editorial(data.guide.summary[locale]) | ranges }}</div>{% endif %}
   <div class="brief">
     {% for key in ['profit','location','supplies'] %}
-      <div><strong>{{ t(key) }}</strong><div class="answer">{{ overview[key][locale] if overview else t('not_provided') }}</div></div>
+      <div><strong>{{ t(key) }}</strong><div class="answer">{{ overview[key][locale] | ranges if overview else t('not_provided') }}</div></div>
     {% endfor %}
     <div><strong>{{ t('rate') }}</strong>
       {% if data.rate is defined %}
@@ -47,16 +47,16 @@
     </div>
   </div>
 </div>
-{% if data.guide.authorUpdate is defined %}<p class="notice">{{ data.guide.authorUpdate.notice[locale] }}</p>{% endif %}
+{% if data.guide.authorUpdate is defined %}<p class="notice">{{ data.guide.authorUpdate.notice[locale] | ranges }}</p>{% endif %}
 </header>
 {% if data.guide.authorUpdate is defined %}
 {% set u = data.guide.authorUpdate %}
 <aside class="update">
   <span>{{ u.date[locale] }}</span><h2>{{ t('author_update') }}</h2>
   <h3>{{ u.headline[locale] }}</h3>
-  <p>{{ u.detail[locale] }}</p>
-  <p><b>{{ t('no_longer_used') }}</b>　{{ u.replaced[locale] }}</p>
-  <div>{{ u.quote[locale] }}</div>
+  <p>{{ u.detail[locale] | ranges }}</p>
+  <p><b>{{ t('no_longer_used') }}</b>　{{ u.replaced[locale] | ranges }}</p>
+  <div>{{ u.quote[locale] | ranges }}</div>
 </aside>
 {% endif %}
 {% block modules %}{% endblock %}

@@ -45,7 +45,7 @@ h3{color:#d7b77f;font-size:30px;line-height:40px;margin:0}
 .key,.val{min-width:0}
 .key{font-weight:bold;color:var(--gold)}
 .line>.key,.step>.key{width:170px;flex-shrink:0}
-.val{flex:1;text-wrap:pretty}
+.val{flex:1;text-wrap:balance}
 .step{background:var(--card);border:var(--frame);border-radius:8px;padding:22px}
 .step+.step{padding-top:22px;margin-top:24px}
 .step>b,.serial,.order,.effects b{color:var(--dim);font-size:22px}
@@ -58,7 +58,6 @@ h3{color:#d7b77f;font-size:30px;line-height:40px;margin:0}
 .num-range,.price{white-space:nowrap}
 .alert,.reminder,.notice,.tree-note{margin:28px 0 0;background:#25231c;border-left:4px solid var(--gold);border-radius:6px;padding:13px 20px}
 .section-head+.reminder{margin-top:0}
-.avoid{border-color:#dabaad}
 .tree-note{border:1px solid #665538}
 .notice{margin:12px auto 0;background:transparent;border:0;padding:0;color:var(--dim);font-size:23px}
 .update{counter-increment:none}
@@ -126,7 +125,7 @@ h3{color:#d7b77f;font-size:30px;line-height:40px;margin:0}
 .vertical .order{position:static}
 .vertical .cap{margin:0;padding-right:16px}
 .vertical .actions{border-left:var(--line);text-align:left;padding:0 22px 0 32px}
-.vertical .arrow{top:-13px;left:37px;font-size:23px}
+.vertical .arrow{top:-13px;left:37px;width:20px;height:20px;fill:none;stroke:#c5ad80;stroke-width:3}
 .cells{align-items:center;gap:12px}
 .cells span{flex:1;text-align:center;border-radius:8px;background:#292a24;padding:12px 6px}
 .cells b{color:var(--gold)}
@@ -151,4 +150,11 @@ dd{margin:0}
 .sources strong{grid-column:1/-1;color:var(--gold);font-size:25px}
 .panel.base{display:grid;grid-template-columns:112px 1fr;align-items:center;gap:28px}
 .stone-art{width:112px;height:112px}
+.panel.base.compact{grid-template-columns:52px 1fr;gap:16px}
+.compact .stone-art{width:52px;height:52px}
+.compact>div,.compact .line{display:flex;align-items:center;gap:20px}
+.compact .subheading{margin:0;flex:none}
+.compact .line>.key{width:auto}
+.compact .line{flex:1;gap:12px}
+.tree-note,.effects span,.reminder,.alert,.notice,.rate-notes,.update p,.update>div,.lede,.brief .answer{text-wrap:balance}
 .footer{border-top:1px solid #6a5736;margin-top:24px;padding-top:20px}

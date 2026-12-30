@@ -146,5 +146,6 @@
   "choice_hint": "Numbers indicate options",
   "estimate": "Estimate",
   "origin": "Source",
-  "references": "References"
+  "references": "References",
+  "tablet_count": "× {count}"
 }

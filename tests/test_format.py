@@ -81,6 +81,15 @@ class FormatTests(unittest.TestCase):
                 ("choice_title", "get('.options').previousElementSibling.textContent='路线'"),
                 ("step_arrow", "get('.options article').append(get('.arrow').cloneNode(true))"),
                 ("step_arrow", "get('.vertical .arrow').remove()"),
+                ("arrow_spacing", "get('.vertical .arrow').style.translate='0 3px'"),
+                ("split_modifier", "get('.node-key .val').innerHTML='怪物的数量提<br>高 15% 时继续'"),
+                ("split_modifier", "get('.node-key .val').innerHTML='怪物的數量增<br>加 100% 時繼續'"),
+                ("split_modifier", "get('.node-key .val').innerHTML='怪物的數量減少<br>15% 時繼續'"),
+                ("short_line", "const el=get('.node-key .val');el.style.cssText='text-wrap:wrap;width:205px';"
+                               "el.textContent='清理通道预先留好退路。'"),
+                ("short_line", "get('.node-key .val').innerHTML='先確認四周再<br>開裂痕。'"),
+                ("leader_text_overlap", "get('.node-key li').style.translate='0 -125px';"
+                                        "get('.leaders line').y2.baseVal.value-=125"),
                 ("step_alignment", "get('.order').style.left='50%'"),
                 ("step_alignment", "get('.steps strong').style.translate='14px'"),
                 ("cell_separator", "get('.cells b').remove()"),

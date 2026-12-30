@@ -25,7 +25,7 @@ TEMPLATES = {
 MAX_HEIGHT = 24_000
 MAX_PIXELS = 34_560_000
 PUBLIC_VERSION = "1.0.0"
-RENDERER_VERSION = "1.3.0"
+RENDERER_VERSION = "1.3.1"
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 
 ENV = Environment(loader=FileSystemLoader(ROOT / "templates"),
@@ -122,9 +122,12 @@ ENV.globals["badge_uri"] = badge_uri
 
 
 def protect_ranges(text):
-    pattern = r"(?<![\d.])\d+(?:\.\d+)?%?\s*[–—~～至-]\s*\d+(?:\.\d+)?%?(?: ?(?:次|枚|块|塊|级|級|个|個|混沌石|神圣石|神聖石))?"
+    number = r"[+−-]?\d+(?:[.,]\d+)*[%％]?"
+    units = r"(?: ?(?:次|枚|块|塊|级|級|个|個|混沌石|神圣石|神聖石))?"
+    pattern = rf"(?:提高|降低|增加|减少|減少) *{number}(?: *[–—~～至-] *{number})?" + units
+    pattern += r"|(?<![\d.])\d+(?:\.\d+)?%?\s*[–—~～至-]\s*\d+(?:\.\d+)?%?" + units
     # Keep short CJK terms and signed modifiers together at line breaks.
-    pattern += r"|怪物|每[颗顆]|[等阶階][级級]|[几機]率|[词詞][缀綴]|稀有度|深[渊淵]|[+−]\d+(?:\.\d+)?%?"
+    pattern += r"|位置|掉落|怪物|每[颗顆]|[等阶階][级級]|[几機]率|[词詞][缀綴]|稀有度|深[渊淵]|[+−]\d+(?:\.\d+)?%?"
     return Markup(re.sub(pattern, r'<span class="num-range">\g<0></span>', str(escape(text))))
 
 

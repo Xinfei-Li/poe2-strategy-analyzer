@@ -31,7 +31,7 @@
         <div class="grid">
           {% for key in ['base','filter'] if grouped | selectattr('group','equalto',key) | list %}
             {% set rows = grouped | selectattr('group','equalto',key) | list %}
-            {% if rows %}<div class="panel {{ key }}">
+            {% if rows %}<div class="panel {{ key }}{{ ' compact' if key == 'base' and rows|length == 1 else '' }}">
               {% if key == 'base' %}<img class="stone-art" alt="" src="{{ badge_uri('waystone') }}">{% endif %}
               <div>{{ subheading(t(key)) }}{{ facts(grouped_filters(rows) if key == 'filter' else rows) }}</div>
             </div>{% endif %}
@@ -53,9 +53,7 @@
             {{ stone(loop.index) }}
             <div><h3>{{ card.name[locale] }}</h3>
               {% set rarity = card.rarity[locale] if card.rarity is defined else '' %}
-              {% if card.quantity != 1 or has_value(rarity) %}
-                <p class="muted">{{ t('quantity') }} × {{ card.quantity }}{% if has_value(rarity) %} · {{ t('rarity') }} {{ rarity }}{% endif %}</p>
-              {% endif %}
+              <p class="muted">{{ t('tablet_count', count=card.quantity) }}{% if has_value(rarity) %} · {{ rarity }}{% endif %}</p>
             </div>
             {% if card.usage != 'used' %}<span class="muted">{{ t(card.usage) }}</span>{% endif %}
           </div>

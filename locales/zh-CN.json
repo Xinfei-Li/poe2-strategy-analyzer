@@ -148,5 +148,6 @@
   "choice_hint": "圈里数字是选第几项",
   "estimate": "估算",
   "origin": "来源",
-  "references": "参考资料"
+  "references": "参考资料",
+  "tablet_count": "{count} 块"
 }
