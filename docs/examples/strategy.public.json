@@ -129,7 +129,7 @@
       },
       "supplies": {
         "zh-CN": "15 阶引路石\n1 块霸主石板",
-        "zh-TW": "15 階換界石\n1 塊總督碑牌"
+        "zh-TW": "階級 15 換界石\n1 塊總督碑牌"
       }
     },
     "blocks": {
@@ -798,8 +798,8 @@
             "important": true,
             "note": {
               "text": {
-                "zh-CN": "选林地图时，把第 1 处空地留作退路。",
-                "zh-TW": "選林地地圖時，把第 1 處空地當作退路。"
+                "zh-CN": "进入森林地图后，留出第 1 片空地，方便撤退。",
+                "zh-TW": "進入森林地圖後，保留第 1 塊空地，方便撤退。"
               },
               "provenance": "source_confirmed"
             }
@@ -884,7 +884,7 @@
             "major": true,
             "label": {
               "zh-CN": "霸主影响",
-              "zh-TW": "總督影響"
+              "zh-TW": "領主影響"
             },
             "number": 2,
             "important": false
@@ -897,7 +897,7 @@
             "major": true,
             "label": {
               "zh-CN": "霸主领域",
-              "zh-TW": "總督界域"
+              "zh-TW": "領主界域"
             },
             "number": 1,
             "important": true,
@@ -2118,8 +2118,8 @@
             "important": true,
             "note": {
               "text": {
-                "zh-CN": "选林地图时，把第 1 处空地留作退路。",
-                "zh-TW": "選林地地圖時，把第 1 處空地當作退路。"
+                "zh-CN": "进入森林地图后，留出第 1 片空地，方便撤退。",
+                "zh-TW": "進入森林地圖後，保留第 1 塊空地，方便撤退。"
               },
               "provenance": "source_confirmed"
             }
@@ -2204,7 +2204,7 @@
             "major": true,
             "label": {
               "zh-CN": "霸主影响",
-              "zh-TW": "總督影響"
+              "zh-TW": "領主影響"
             },
             "number": 2,
             "important": false
@@ -2217,7 +2217,7 @@
             "major": true,
             "label": {
               "zh-CN": "霸主领域",
-              "zh-TW": "總督界域"
+              "zh-TW": "領主界域"
             },
             "number": 1,
             "important": true,
@@ -3075,7 +3075,7 @@
           "id": "32649",
           "label": {
             "zh-CN": "霸主领域",
-            "zh-TW": "總督界域"
+            "zh-TW": "領主界域"
           },
           "rank": 1
         },
@@ -3123,7 +3123,7 @@
           "id": "36527",
           "label": {
             "zh-CN": "霸主影响",
-            "zh-TW": "總督影響"
+            "zh-TW": "領主影響"
           },
           "rank": 1
         },
@@ -4829,7 +4829,7 @@
         {
           "text": {
             "zh-CN": "15 阶",
-            "zh-TW": "15 階"
+            "zh-TW": "階級 15"
           },
           "provenance": "source_confirmed",
           "label": {
