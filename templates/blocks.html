@@ -1,0 +1,38 @@
+{% macro blocks(entries) %}
+  {% set counter = namespace(step=0) %}
+  {% for item in entries %}
+    {% if item.kind in ['note','avoid'] %}
+      <aside class="reminder {{ item.kind }}">{{ item.body[locale] | claim_numbers }}</aside>
+    {% else %}
+      {% set options = item.kind == 'options' %}
+      {% set steps = item.kind == 'steps' %}
+      <h3 class="block-title">{{ item.title[locale] }}{% if options %} · {{ t('choose' ~ item.cards|length) }}{% endif %}</h3>
+      {% if item.kind == 'cells' %}
+        <div class="cells">
+          {% for label in item.labels %}
+            {% if not loop.first %}<b>{{ item.symbols[loop.index0-1] }}</b>{% endif %}
+            <span>{{ label[locale] }}</span>
+          {% endfor %}
+        </div>
+      {% else %}
+        {% set vertical = steps and item.cards|length > 3 %}
+        <div class="cards {{ item.kind }}{{ ' vertical' if vertical else '' }}">
+          {% for card in item.cards %}
+            <article class="tile">
+              {% if steps %}
+                {% set counter.step = counter.step + 1 %}
+                <span class="order">{{ counter.step }}</span>
+                {% if not loop.first %}<i class="arrow">{{ '↓' if vertical else '→' }}</i>{% endif %}
+              {% elif options and not loop.first %}<span class="either">或</span>{% endif %}
+              <div class="cap">
+                {% if steps or card.icon is defined %}<img alt="" src="{{ badge_uri(card.icon|default('route')) }}">{% endif %}
+                <strong>{{ card.title[locale] }}</strong>
+              </div>
+              <div class="actions">{% for action in card.actions %}<div>{{ action[locale] | claim_numbers }}</div>{% endfor %}</div>
+            </article>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+{% endmacro %}

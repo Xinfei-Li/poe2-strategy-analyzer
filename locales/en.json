@@ -62,7 +62,7 @@
   "net_regular": "Net, regular drops",
   "net_jackpot": "Net with jackpot drops",
   "author_hourly_floor": "Author-reported minimum hourly income",
-  "hourly_ai": "AI estimate",
+  "hourly_ai": "Estimate",
   "hourly_author": "Author estimate",
   "hourly_floor": "Author-reported minimum",
   "hourly_assumption": "Estimated at {minutes} minutes per map (not measured). ",
@@ -133,5 +133,18 @@
   "unused": "Unused",
   "base": "Base",
   "filter": "Filters",
-  "loot": "Loot"
+  "loot": "Loot",
+  "profit": "Profit source",
+  "location": "Where",
+  "supplies": "Bring",
+  "rate": "Value",
+  "start": "Requirements",
+  "prepare": "Preparation",
+  "play": "Route",
+  "choose2": "Choose one of two",
+  "choose3": "Choose one of three",
+  "choice_hint": "Numbers indicate options",
+  "estimate": "Estimate",
+  "origin": "Source",
+  "references": "References"
 }

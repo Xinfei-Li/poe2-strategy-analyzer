@@ -14,10 +14,10 @@
     "zh-TW": "多玩法刷圖範例"
   },
   "attribution": {
-    "author": "Atlas Demo",
+    "author": "DEMO",
     "sourceUrl": null
   },
-  "sourcePublishedAt": null,
+  "sourcePublishedAt": "2026-12-22T10:00:00-07:00",
   "generatedAt": "2026-12-23T10:00:00-07:00",
   "strategyType": "mapping",
   "mechanics": [
@@ -63,8 +63,8 @@
     {
       "id": "f4",
       "text": {
-        "zh-CN": "先清路口，留出撤退空间再开启裂隙。",
-        "zh-TW": "先清路口，留出撤退空間再開啟裂痕。"
+        "zh-CN": "先清路口的远程怪，留好位移技能。",
+        "zh-TW": "先清路口的遠程怪，留好位移技能。"
       },
       "provenance": "source_confirmed",
       "confidence": null,
@@ -264,20 +264,20 @@
       "evidenceIds": []
     },
     {
-      "id": "effect-54341",
+      "id": "effect-32649",
       "text": {
-        "zh-CN": "2 群随机怪物守卫召唤法阵的符文。",
-        "zh-TW": "2 群隨機怪物看守召喚法陣的符文。"
+        "zh-CN": "先确认 1 个法阵的位置，再找周围的裂隙。",
+        "zh-TW": "先確認 1 座法陣的位置，再找周圍的裂痕。"
       },
       "provenance": "source_confirmed",
       "confidence": null,
       "evidenceIds": []
     },
     {
-      "id": "effect-1242",
+      "id": "effect-5401",
       "text": {
-        "zh-CN": "盗贼流放者使用智慧装备的几率提高 100%。智慧型盗贼流放者的掉落物品稀有度提高 20%。",
-        "zh-TW": "盜賊流亡者使用智慧裝備的機率增加 100%。智慧型盜賊流亡者的掉落物品稀有度增加 20%。"
+        "zh-CN": "选林地图时，把第 1 处空地留作退路。",
+        "zh-TW": "選林地地圖時，把第 1 處空地當作退路。"
       },
       "provenance": "source_confirmed",
       "confidence": null,
@@ -401,8 +401,8 @@
           {
             "nodeId": "1242",
             "rank": 1,
-            "factId": "effect-1242",
-            "important": true,
+            "factId": "f2",
+            "important": false,
             "choice": 3
           },
           {
@@ -420,8 +420,8 @@
           {
             "nodeId": "54341",
             "rank": 1,
-            "factId": "effect-54341",
-            "important": true,
+            "factId": "f2",
+            "important": false,
             "choice": 2
           },
           {
@@ -447,8 +447,8 @@
           {
             "nodeId": "5401",
             "rank": 1,
-            "factId": "f2",
-            "important": false,
+            "factId": "effect-5401",
+            "important": true,
             "choice": 2
           },
           {
@@ -592,8 +592,8 @@
           {
             "nodeId": "32649",
             "rank": 1,
-            "factId": "f2",
-            "important": false,
+            "factId": "effect-32649",
+            "important": true,
             "choice": 1
           },
           {
@@ -812,11 +812,15 @@
           }
         ],
         "factIds": [
-          "effect-1242",
+          "effect-5401",
           "effect-39487",
-          "effect-54341",
+          "effect-32649",
           "effect-63810"
-        ]
+        ],
+        "tip": {
+          "zh-CN": "点数不够时，先点通往法阵的路线。金圈标出本例关注的节点。",
+          "zh-TW": "點數不足時，先點通往法陣的路線。金圈標出本例關注的節點。"
+        }
       },
       {
         "id": "purple",
@@ -1040,12 +1044,20 @@
           {
             "nodeId": "DoryaniKeystone1",
             "rank": 1,
-            "factId": "f2"
+            "factId": "f2",
+            "effect": {
+              "zh-CN": "直路上用这一格，缩短清怪时间",
+              "zh-TW": "走直路時用這一格，縮短清怪時間"
+            }
           },
           {
             "nodeId": "DoryaniKeystone4",
             "rank": 1,
-            "factId": "f2"
+            "factId": "f2",
+            "effect": {
+              "zh-CN": "打完第一群后，沿空地继续推进",
+              "zh-TW": "打完第一群後，沿空地繼續前進"
+            }
           }
         ],
         "factIds": [
@@ -1063,12 +1075,20 @@
           {
             "nodeId": "HildaKeystone1",
             "rank": 1,
-            "factId": "f2"
+            "factId": "f2",
+            "effect": {
+              "zh-CN": "改走开阔路线时换这一组",
+              "zh-TW": "改走開闊路線時換這一組"
+            }
           },
           {
             "nodeId": "HildaKeystone7",
             "rank": 1,
-            "factId": "f2"
+            "factId": "f2",
+            "effect": {
+              "zh-CN": "留意路口，优先处理靠近退路的怪物",
+              "zh-TW": "留意路口，優先處理靠近退路的怪物"
+            }
           }
         ],
         "factIds": [
@@ -1142,14 +1162,10 @@
     "zh-TW": "合成賽季"
   },
   "guide": {
-    "summary": {
-      "zh-CN": "沿主路开启裂隙，清完附近怪群再进召唤法阵挑战首领。",
-      "zh-TW": "沿主路開啟裂痕，清完附近怪群再進召喚法陣挑戰頭目。"
-    },
     "profile": {
       "activity": {
-        "zh-CN": "召唤法阵 + 裂隙",
-        "zh-TW": "召喚法陣 + 裂痕"
+        "zh-CN": "法阵与裂隙试跑",
+        "zh-TW": "法陣與裂痕試跑"
       },
       "difficulty": {
         "zh-CN": "中",
@@ -1199,8 +1215,8 @@
       }
     ],
     "disclosure": {
-      "zh-CN": "合成示例，价格与掉落均为虚构。未计交易时间和石板费用，实际收益会随市场变化。",
-      "zh-TW": "合成範例，價格與掉落均為虛構。未計交易時間和碑牌費用，實際收益會隨市場變化。"
+      "zh-CN": "掉落与价格均为虚构。上方估算未扣石板和加工费用，也未计入交易时间。",
+      "zh-TW": "掉落與價格均為虛構。上方估算未扣碑牌和加工費用，也未計入交易時間。"
     },
     "authorUpdate": {
       "notice": {
@@ -1241,9 +1257,353 @@
         "zh-TW": "只計算未扣成本的基底收入。"
       },
       "note": {
-        "zh-CN": "每图按 2 件底材计算。每件值 1–1.4 神圣石。",
-        "zh-TW": "每張地圖按 2 件基底計算。每件值 1–1.4 神聖石。"
+        "zh-CN": "按 12 月 23 日的模拟价格，每图 2 件底材，每件 1–1.4 神圣石。",
+        "zh-TW": "按 12 月 23 日的模擬價格，每張地圖 2 件基底，每件 1–1.4 神聖石。"
       }
-    }
+    },
+    "overview": {
+      "flow": [
+        {
+          "zh-CN": "沿主路找裂隙",
+          "zh-TW": "沿主路找裂痕"
+        },
+        {
+          "zh-CN": "清出退路",
+          "zh-TW": "清出退路"
+        },
+        {
+          "zh-CN": "进法阵打首领",
+          "zh-TW": "進法陣打頭目"
+        },
+        {
+          "zh-CN": "带回装备底材",
+          "zh-TW": "帶回裝備基底"
+        }
+      ],
+      "profit": {
+        "zh-CN": "捡高阶装备底材\n回城后出售",
+        "zh-TW": "撿高階裝備基底\n回城後出售"
+      },
+      "location": {
+        "zh-CN": "路口开阔的地图\n只打主路上的裂隙",
+        "zh-TW": "路口開闊的地圖\n只打主路上的裂痕"
+      },
+      "supplies": {
+        "zh-CN": "15 阶引路石\n1 块霸主石板",
+        "zh-TW": "15 階換界石\n1 塊總督碑牌"
+      }
+    },
+    "blocks": {
+      "start": [
+        {
+          "kind": "note",
+          "body": {
+            "zh-CN": "先试跑 1 张图。清不出安全的退路，就先换低阶地图练习。",
+            "zh-TW": "先試跑 1 張地圖。清不出安全的退路，就先換低階地圖練習。"
+          }
+        }
+      ],
+      "maps": [
+        {
+          "kind": "options",
+          "title": {
+            "zh-CN": "选路线",
+            "zh-TW": "選路線"
+          },
+          "cards": [
+            {
+              "icon": "route",
+              "title": {
+                "zh-CN": "练习路线",
+                "zh-TW": "練習路線"
+              },
+              "actions": [
+                {
+                  "zh-CN": "选一条直路，只开第一个裂隙",
+                  "zh-TW": "選一條直路，只開第一道裂痕"
+                }
+              ]
+            },
+            {
+              "icon": "target",
+              "title": {
+                "zh-CN": "完整路线",
+                "zh-TW": "完整路線"
+              },
+              "actions": [
+                {
+                  "zh-CN": "选开阔的路口，打完沿途裂隙",
+                  "zh-TW": "選開闊的路口，打完沿途裂痕"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "tablets": [
+        {
+          "kind": "cells",
+          "title": {
+            "zh-CN": "词缀优先级",
+            "zh-TW": "詞綴優先順序"
+          },
+          "labels": [
+            {
+              "zh-CN": "物品稀有度",
+              "zh-TW": "物品稀有度"
+            },
+            {
+              "zh-CN": "经验加成",
+              "zh-TW": "經驗加成"
+            },
+            {
+              "zh-CN": "金币数量",
+              "zh-TW": "金幣數量"
+            }
+          ],
+          "symbols": [
+            ">",
+            "="
+          ]
+        },
+        {
+          "kind": "options",
+          "title": {
+            "zh-CN": "选择副词缀",
+            "zh-TW": "選擇副詞綴"
+          },
+          "cards": [
+            {
+              "title": {
+                "zh-CN": "找底材",
+                "zh-TW": "找基底"
+              },
+              "actions": [
+                {
+                  "zh-CN": "优先物品稀有度",
+                  "zh-TW": "優先物品稀有度"
+                }
+              ]
+            },
+            {
+              "title": {
+                "zh-CN": "练级",
+                "zh-TW": "練等"
+              },
+              "actions": [
+                {
+                  "zh-CN": "优先经验加成",
+                  "zh-TW": "優先經驗加成"
+                }
+              ]
+            },
+            {
+              "title": {
+                "zh-CN": "攒金币",
+                "zh-TW": "存金幣"
+              },
+              "actions": [
+                {
+                  "zh-CN": "优先金币数量",
+                  "zh-TW": "優先金幣數量"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "prepare": [
+        {
+          "kind": "steps",
+          "title": {
+            "zh-CN": "整理背包",
+            "zh-TW": "整理背包"
+          },
+          "cards": [
+            {
+              "icon": "pack",
+              "title": {
+                "zh-CN": "清空背包",
+                "zh-TW": "清空背包"
+              },
+              "actions": [
+                {
+                  "zh-CN": "给底材留出空间",
+                  "zh-TW": "替基底留空間"
+                }
+              ]
+            },
+            {
+              "icon": "target",
+              "title": {
+                "zh-CN": "设好筛选",
+                "zh-TW": "設定篩選"
+              },
+              "actions": [
+                {
+                  "zh-CN": "标出要捡的底材",
+                  "zh-TW": "標出要撿的基底"
+                }
+              ]
+            },
+            {
+              "icon": "check",
+              "title": {
+                "zh-CN": "检查补给",
+                "zh-TW": "檢查補給"
+              },
+              "actions": [
+                {
+                  "zh-CN": "补满药剂再出发",
+                  "zh-TW": "補滿藥劑再出發"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "play": [
+        {
+          "kind": "steps",
+          "title": {
+            "zh-CN": "从入口到法阵",
+            "zh-TW": "從入口到法陣"
+          },
+          "cards": [
+            {
+              "icon": "route",
+              "title": {
+                "zh-CN": "认准主路",
+                "zh-TW": "認準主路"
+              },
+              "actions": [
+                {
+                  "zh-CN": "沿主路前进，看到岔路也不折返",
+                  "zh-TW": "沿主路前進，遇到岔路也不折返"
+                }
+              ]
+            },
+            {
+              "icon": "target",
+              "title": {
+                "zh-CN": "找到裂隙",
+                "zh-TW": "找到裂痕"
+              },
+              "actions": [
+                {
+                  "zh-CN": "先看周围有没有能退回去的空地",
+                  "zh-TW": "先看周圍有沒有能退回去的空地"
+                }
+              ]
+            },
+            {
+              "icon": "highlights",
+              "title": {
+                "zh-CN": "开启裂隙",
+                "zh-TW": "開啟裂痕"
+              },
+              "actions": [
+                {
+                  "zh-CN": "先把退路上的怪群清掉",
+                  "zh-TW": "先把退路上的怪群清掉"
+                },
+                {
+                  "zh-CN": "站在空地边缘开启裂隙",
+                  "zh-TW": "站在空地邊緣開啟裂痕"
+                }
+              ]
+            },
+            {
+              "icon": "check",
+              "title": {
+                "zh-CN": "进入法阵",
+                "zh-TW": "進入法陣"
+              },
+              "actions": [
+                {
+                  "zh-CN": "等怪群散开后再进法阵，留意首领的动作",
+                  "zh-TW": "等怪群散開後再進法陣，留意頭目的動作"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "cases",
+          "title": {
+            "zh-CN": "路口被堵时",
+            "zh-TW": "路口被堵時"
+          },
+          "cards": [
+            {
+              "icon": "route",
+              "title": {
+                "zh-CN": "还留有退路",
+                "zh-TW": "還有退路"
+              },
+              "actions": [
+                {
+                  "zh-CN": "退到空地，把怪群分开打",
+                  "zh-TW": "退到空地，把怪群分開打"
+                }
+              ]
+            },
+            {
+              "icon": "cautions",
+              "title": {
+                "zh-CN": "退路也被堵住",
+                "zh-TW": "退路也被堵住"
+              },
+              "actions": [
+                {
+                  "zh-CN": "先用位移技能离开包围",
+                  "zh-TW": "先用位移技能離開包圍"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "avoid",
+          "body": {
+            "zh-CN": "不要为了补打支路上的裂隙折返。",
+            "zh-TW": "別為了補打支路上的裂痕折返。"
+          }
+        }
+      ],
+      "income": [
+        {
+          "kind": "cells",
+          "title": {
+            "zh-CN": "结算时要扣的两笔支出",
+            "zh-TW": "結算時要扣的兩筆支出"
+          },
+          "labels": [
+            {
+              "zh-CN": "石板成本",
+              "zh-TW": "碑牌成本"
+            },
+            {
+              "zh-CN": "加工费用",
+              "zh-TW": "加工費用"
+            }
+          ],
+          "symbols": [
+            "+"
+          ]
+        }
+      ]
+    },
+    "tabletSlots": 1,
+    "references": [
+      {
+        "zh-CN": "路线记录 · 第 1 轮模拟试跑",
+        "zh-TW": "路線紀錄 · 第 1 輪模擬試跑"
+      },
+      {
+        "zh-CN": "估价表 · 12 月 23 日模拟报价",
+        "zh-TW": "估價表 · 12 月 23 日模擬報價"
+      }
+    ]
   }
 }

@@ -16,6 +16,7 @@
       </div>
     </div>
   {% endif %}
+  {{ blocks(groups.get('income', [])) }}
   {% set grouped = income | selectattr('group','defined') | selectattr('group','in',['claim','stat','loot','jackpot']) | list %}
   {% set other = income | reject('in',grouped) | list %}
   {% for item in grouped | selectattr('group','equalto','claim') %}
@@ -74,4 +75,5 @@
       {% if economy.runCount %}<p>{{ t('run_count') }} · {{ number(economy.runCount) }}</p>{% endif %}
     {% endif %}
   {% endif %}
+  {% if data.guide.disclosure is defined %}<div class="alert">{{ editorial(data.guide.disclosure[locale]) | ranges }}</div>{% endif %}
 </section>

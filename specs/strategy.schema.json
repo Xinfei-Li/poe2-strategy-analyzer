@@ -52,7 +52,10 @@
       "additionalProperties": false,
       "properties": {
         "author": {
-          "type": ["string", "null"]
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "sourceUrl": {
           "type": [
@@ -532,9 +535,18 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "zh-CN": {"type": "string", "minLength": 1},
-        "zh-TW": {"type": "string", "minLength": 1},
-        "en": {"type": "string", "minLength": 1}
+        "zh-CN": {
+          "type": "string",
+          "minLength": 1
+        },
+        "zh-TW": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
+        }
       },
       "minProperties": 1
     },
@@ -650,11 +662,21 @@
         "profile": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["activity", "difficulty", "investment"],
+          "required": [
+            "activity",
+            "difficulty",
+            "investment"
+          ],
           "properties": {
-            "activity": {"$ref": "#/$defs/localized"},
-            "difficulty": {"$ref": "#/$defs/localized"},
-            "investment": {"$ref": "#/$defs/localized"}
+            "activity": {
+              "$ref": "#/$defs/localized"
+            },
+            "difficulty": {
+              "$ref": "#/$defs/localized"
+            },
+            "investment": {
+              "$ref": "#/$defs/localized"
+            }
           }
         },
         "chips": {
@@ -716,7 +738,100 @@
         },
         "disclosure": {
           "$ref": "#/$defs/localized"
+        },
+        "overview": {
+          "type": "object",
+          "properties": {
+            "flow": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/localized"
+              },
+              "minItems": 3,
+              "maxItems": 5
+            },
+            "profit": {
+              "$ref": "#/$defs/localized"
+            },
+            "location": {
+              "$ref": "#/$defs/localized"
+            },
+            "supplies": {
+              "$ref": "#/$defs/localized"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "flow",
+            "profit",
+            "location",
+            "supplies"
+          ]
+        },
+        "blocks": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "start": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/guideBlock"
+              },
+              "minItems": 1
+            },
+            "maps": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/guideBlock"
+              },
+              "minItems": 1
+            },
+            "tablets": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/guideBlock"
+              },
+              "minItems": 1
+            },
+            "prepare": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/guideBlock"
+              },
+              "minItems": 1
+            },
+            "play": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/guideBlock"
+              },
+              "minItems": 1
+            },
+            "income": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/guideBlock"
+              },
+              "minItems": 1
+            }
+          }
+        },
+        "tabletSlots": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "references": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/localized"
+          }
         }
+      },
+      "dependentRequired": {
+        "tabletSlots": [
+          "tablets"
+        ]
       }
     }
   },
@@ -800,7 +915,10 @@
         "label": {
           "$ref": "#/$defs/localized"
         },
-        "amountMax": {"type": "number", "minimum": 0},
+        "amountMax": {
+          "type": "number",
+          "minimum": 0
+        },
         "amount": {
           "type": "number",
           "minimum": 0
@@ -834,7 +952,9 @@
         "evidenceIds"
       ],
       "dependentRequired": {
-        "amountMax": ["amount"],
+        "amountMax": [
+          "amount"
+        ],
         "amount": [
           "currency"
         ],
@@ -865,6 +985,12 @@
           "maximum": 99
         },
         "important": {
+          "type": "boolean"
+        },
+        "effect": {
+          "$ref": "#/$defs/localized"
+        },
+        "ringOnly": {
           "type": "boolean"
         }
       },
@@ -939,13 +1065,20 @@
         },
         "inactiveSlots": {
           "type": "object",
-          "propertyNames": {"pattern": "^[1-9][0-9]{0,2}$"},
-          "additionalProperties": {"type": "string", "minLength": 1},
+          "propertyNames": {
+            "pattern": "^[1-9][0-9]{0,2}$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          },
           "minProperties": 1
         },
         "slotNodeIds": {
           "type": "array",
-          "items": {"type": "string"},
+          "items": {
+            "type": "string"
+          },
           "uniqueItems": true,
           "minItems": 1
         },
@@ -957,6 +1090,9 @@
           },
           "uniqueItems": true,
           "minItems": 1
+        },
+        "tip": {
+          "$ref": "#/$defs/localized"
         }
       },
       "required": [
@@ -1215,6 +1351,154 @@
         "amountDivine",
         "allocationNote",
         "factId"
+      ]
+    },
+    "guideCard": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "$ref": "#/$defs/localized"
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/localized"
+          },
+          "minItems": 1
+        },
+        "icon": {
+          "enum": [
+            "route",
+            "target",
+            "check",
+            "pack",
+            "waystone",
+            "tablet",
+            "loot",
+            "build",
+            "cautions",
+            "highlights"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "actions"
+      ]
+    },
+    "guideBlock": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "steps"
+            },
+            "title": {
+              "$ref": "#/$defs/localized"
+            },
+            "cards": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/guideCard"
+              },
+              "minItems": 1
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "title",
+            "cards"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "enum": [
+                "options",
+                "cases"
+              ]
+            },
+            "title": {
+              "$ref": "#/$defs/localized"
+            },
+            "cards": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/guideCard"
+              },
+              "minItems": 2,
+              "maxItems": 3
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "title",
+            "cards"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "cells"
+            },
+            "title": {
+              "$ref": "#/$defs/localized"
+            },
+            "labels": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/localized"
+              },
+              "minItems": 2,
+              "maxItems": 5
+            },
+            "symbols": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  ">",
+                  "=",
+                  "+",
+                  "或"
+                ]
+              },
+              "minItems": 1,
+              "maxItems": 4
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "title",
+            "labels",
+            "symbols"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "enum": [
+                "note",
+                "avoid"
+              ]
+            },
+            "body": {
+              "$ref": "#/$defs/localized"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "body"
+          ]
+        }
       ]
     }
   }

@@ -23,11 +23,14 @@ def atlas_diagram(graph, selections, tree):
         for node in graph["nodes"]
     ]
     if graph["kind"] == "rune":
+        for node in nodes:
+            selection = selections.get(node["id"], {})
+            if "effect" in selection:
+                node["effect"] = selection["effect"]
         by_id = {node["id"]: node for node in nodes}
         order = graph.get("slotOrder", list(by_id))
         if "observedSlots" in tree:
             # Older observations identify lit positions without identifying their skills.
-            labels = {node["id"]: node["label"] for node in nodes}
             known = {int(pos): node for pos, node in tree.get("inactiveSlots", {}).items()}
             known.update(zip(tree["observedSlots"], tree.get("slotNodeIds", [])))
             # An explicit observation wins. Never assign an unverified name to a
@@ -36,7 +39,8 @@ def atlas_diagram(graph, selections, tree):
                 if i not in tree["observedSlots"] and node_id not in selections and node_id not in known.values():
                     known.setdefault(i, node_id)
             return {"slots": [{"position": i, "selected": i in tree["observedSlots"],
-                               **({"label": labels[known[i]]} if i in known else {})}
+                               **({key: by_id[known[i]][key] for key in ("label", "effect")
+                                   if key in by_id[known[i]]} if i in known else {})}
                               for i in range(1, len(nodes) + 1)]}
         return {"slots": [by_id[node_id] for node_id in order]}
 
@@ -52,6 +56,8 @@ def atlas_diagram(graph, selections, tree):
         elif node.get("major") and node["selected"]:
             node["number"] = "?"
         node["important"] = selection.get("important", node["selected"])
+        if selection.get("ringOnly"):
+            node["ringOnly"] = True
 
     x, y = graph["origin"]
     nodes.append({"id": graph["start"], "x": x, "y": y, "selected": not tree.get("partial"), "start": True})
@@ -60,7 +66,7 @@ def atlas_diagram(graph, selections, tree):
         coords = [node[axis] for node in nodes]
         bounds.append((min(coords) - 135, max(coords) - min(coords) + 270))
     (left, width), (top, height) = bounds
-    return {"partial": tree.get("partial", False), "points": nodes, "edges": graph["edges"], "legend": legend,
+    return {"choices": choices, "partial": tree.get("partial", False), "points": nodes, "edges": graph["edges"], "legend": legend,
             "viewBox": f"{left} {top} {width} {height}"}
 
 
@@ -112,7 +118,7 @@ def public_strategy(data):
             described = set()
             if annotated:
                 for node in diagram["legend"]:
-                    if node["important"]:
+                    if node["important"] and not node.get("ringOnly"):
                         ref = selections[node["id"]]["factId"]
                         if ref not in described:
                             node["note"] = facts[ref]
@@ -121,6 +127,7 @@ def public_strategy(data):
                 "kind": tree["kind"], "mechanic": graph["label"], "status": tree["status"],
                 "tags": tags(refs), "activity": tree.get("activity"), "condition": tree.get("condition"),
                 "diagram": diagram,
+                **({"tip": tree["tip"]} if "tip" in tree else {}),
                 **({"badgeKind": tree["treeId"]} if tree["kind"] == "rune" else {}),
                 "partial": tree.get("partial", False),
                 "details": [facts[ref] for ref in tree["factIds"] if ref not in described]

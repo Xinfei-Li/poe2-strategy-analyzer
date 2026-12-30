@@ -199,7 +199,7 @@
       "DEMO_PRIVATE_QUOTE"
     ],
     "privatePaths": [
-      "C:/DEMO_PRIVATE_PATH/input.txt"
+      "DEMO_PRIVATE_PATH/input.txt"
     ],
     "modelRecords": [
       "DEMO_PRIVATE_MODEL"

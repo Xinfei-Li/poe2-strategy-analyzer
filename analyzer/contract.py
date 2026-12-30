@@ -154,6 +154,11 @@ def validate_tree(tree, strategy, registry):
     for selection in tree["selections"]:
         require(selection["nodeId"] in ranks and selection["rank"] <= ranks[selection["nodeId"]],
                 "invalid_node_or_rank")
+        if "effect" in selection:
+            require(tree["kind"] == "rune", "effect requires rune")
+        if selection.get("ringOnly"):
+            require(tree["kind"] != "rune" and selection.get("important", True),
+                    "ringOnly requires an important tree node")
     if "inactiveSlots" in tree:
         inactive = tree["inactiveSlots"]
         unique(list(inactive.values()), "duplicate_inactive_node")
@@ -218,6 +223,27 @@ def video_source(attribution):
     return video or bool(re.search(r"视频|視頻|影片|\bvideo\b", labels, re.I) or "/video/" in url.path), None
 
 
+def validate_guide(guide):
+    if "tabletSlots" in guide:
+        require(sum(card["quantity"] for card in guide["tablets"]) <= guide["tabletSlots"],
+                "guide.tablets: quantity exceeds tabletSlots")
+    for chapter, blocks in guide.get("blocks", {}).items():
+        for i, block in enumerate(blocks):
+            path = f"guide.blocks.{chapter}[{i}]"
+            if block["kind"] == "cells":
+                require(len(block["symbols"]) == len(block["labels"]) - 1,
+                        path + ".symbols: supply one operator per gap")
+            for j, card in enumerate(block.get("cards", [])):
+                for text in [card["title"], *card["actions"]]:
+                    for lang in LANGUAGES:
+                        field = f"{path}.cards[{j}].{lang}"
+                        if block["kind"] != "steps":
+                            require(not re.search("[→↓]", text[lang]), field + ": remove sequence arrow")
+                        elif len(block["cards"]) <= 3:
+                            require(not re.search(r"[，。,\.]\s*$", text[lang], re.MULTILINE),
+                                    field + ": remove trailing punctuation")
+
+
 def validate(raw):
     data = migrate(raw)
     check_schema(VALIDATOR, data)
@@ -243,7 +269,9 @@ def validate(raw):
 
     facts = [fact["id"] for fact in data["facts"]]
     unique(facts, "facts: duplicate_fact")
-    hourly = data.get("guide", {}).get("hourly", {})
+    guide = data.get("guide", {})
+    validate_guide(guide)
+    hourly = guide.get("hourly", {})
     if hourly.get("floor"):
         source = next((f for f in data["facts"] if f["id"] == hourly.get("factId")), None)
         require(source is not None and "amountMax" not in source, "invalid_hourly_floor")
