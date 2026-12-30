@@ -9,6 +9,47 @@ prepare => {
   const close = (a, b) => Math.abs(a - b) <= 1;
   const at = (line, x) => line.y + (line.end - line.y) * (x - line.x) / (line.right - line.x);
 
+  // Keep balanced lines unless the browser actually split a Chinese word.
+  if (prepare) {
+    const segmenter = new Intl.Segmenter('zh', {granularity:'word'});
+    const range = document.createRange();
+    for (const el of all('.node-key .val')) {
+      for (const node of [...el.childNodes]) {
+        if (node.nodeType !== Node.TEXT_NODE || !/\p{Script=Han}/u.test(node.data)) continue;
+        const words = Array.from(segmenter.segment(node.data));
+        const split = words.some(({segment,index,isWordLike}) => {
+          if (!isWordLike || segment.length < 2 || !/\p{Script=Han}/u.test(segment)) return false;
+          range.setStart(node,index);
+          range.setEnd(node,index+segment.length);
+          return range.getClientRects().length > 1;
+        });
+        if (!split) continue;
+
+        // Prefer clause boundaries. Fall back to individual words in tight columns.
+        const clauses = [];
+        for (const {segment} of words) {
+          if (!clauses.length || /^(和|与|與|或)$/.test(segment) || /[的，。；、]$/.test(clauses.at(-1)))
+            clauses.push('');
+          clauses[clauses.length-1] += segment;
+        }
+        const height = el.offsetHeight;
+        const trial = document.createElement('span');
+        node.replaceWith(trial);
+        for (const parts of [clauses, words.map(w => w.segment)]) {
+          trial.replaceChildren(...parts.map(text => {
+            const span = document.createElement('span');
+            span.className = 'num-range';
+            span.textContent = text;
+            return span;
+          }));
+          if (el.scrollWidth <= el.clientWidth && el.offsetHeight <= height && !measureLines(el).short) break;
+          trial.replaceChildren();
+        }
+        if (!trial.childNodes.length) trial.replaceWith(node);
+      }
+    }
+  }
+
   for (const chart of all('.atlas-chart')) {
     const map = chart.querySelector('.atlas-map');
     const layer = chart.querySelector('.leaders');
@@ -129,7 +170,7 @@ prepare => {
     check(layer.children.length === rows.length, 'tree_leader');
   }
   // Use the same character positions for punctuation, phrase and line-length checks.
-  function checkLines(el, centered=false) {
+  function measureLines(el) {
     const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
     const range = document.createRange();
     const lines = [];
@@ -152,19 +193,25 @@ prepare => {
         lines[lines.length-1] += node.data[i];
       }
     }
+    explicit.add(lines.length);
+    const short = lines.some((line,i) => {
+      if (explicit.has(i) && explicit.has(i+1)) return false;
+      const chars = line.replace(/\p{P}/gu, '');
+      return /[\u3400-\u9fff]/.test(chars) && chars.length <= 3;
+    });
+    return {lines, short};
+  }
+  function checkLines(el, centered=false) {
+    const {lines, short} = measureLines(el);
+    check(!short, 'short_line');
     if (centered) check(lines.every(line => !/[，。,.]$/.test(line)), 'trailing_punctuation');
     if (lines.length < 2) return;
     const text = lines.join('');
     let boundary = 0;
     const phrases = Array.from(text.matchAll(/(?:提高|降低|增加|减少|減少)[+−-]?\d+(?:[.,]\d+)*[%％]?/g));
-    explicit.add(lines.length);
-    for (const [i,line] of lines.entries()) {
+    for (const line of lines) {
       boundary += line.length;
       check(phrases.every(m => boundary <= m.index || boundary >= m.index+m[0].length), 'split_modifier');
-      if (!explicit.has(i) || !explicit.has(i+1)) {
-        const chars = line.replace(/\p{P}/gu, '');
-        check(!/[\u3400-\u9fff]/.test(chars) || chars.length > 3, 'short_line');
-      }
     }
   }
   for (const el of all('.val,.effects span,.tree-note,.reminder:not(:has(.val)),.alert,.notice,.update p,.update>div,.lede,.answer,.rate-notes small')) {
