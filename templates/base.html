@@ -12,7 +12,6 @@
 <body><main>
 <header class="hero"><div class="eyebrow">PATH OF EXILE II / STRATEGY ANALYZER</div>
 <h1>{{ data.guide.profile.activity[locale] if data.guide.profile is defined else data.title[locale] }}</h1>
-{% if data.guide.authorUpdate is defined %}<p class="notice">{{ data.guide.authorUpdate.notice[locale] }}</p>{% endif %}
 <div class="chips">
   {% set league = (data.leagueLabel or data.game.league).get(locale) %}
   <span class="chip">{{ t('patch') }} {{ data.patchLabel or data.game.patch[locale] }}{% if league and league != t('pending_node') %} · {{ league }}{% endif %}</span>
@@ -23,27 +22,49 @@
   {% else %}
     {% for chip in data.guide.chips|default([]) %}<span class="chip">{{ editorial(chip[locale]) | ranges }}</span>{% endfor %}
   {% endif %}
-  {% set source = data.sourceLabel[locale] if data.sourceLabel else '' %}
-  {% if data.author and source.startswith('BV') %}
-  <span class="chip video-credit" data-reference="{{ t('video_reference') }} {{ source }}"><span>{{ data.author }} · {{ source }}</span></span>
-  {% elif source or data.author %}
-  <span class="chip{{ ' video-credit' if data.demo else '' }}">{{ data.author }}{% if data.author and source %} · {% endif %}{{ source }}</span>
-  {% endif %}
 </div>
-{% if data.demo %}<div class="demo">{{ t('data_demo') }}</div>{% endif %}
-{% if data.guide.summary is defined %}<p class="lede">{{ editorial(data.guide.summary[locale]) | ranges }}</p>{% endif %}
+{% set source = data.sourceLabel[locale] if data.sourceLabel else '' %}
+<div class="video-credit">
+  {% if data.demo %}<small class="demo">{{ t('data_demo') }}</small> · {% endif %}
+  {{ t('origin') }} <span>{{ data.author }}{% if data.author and source %} · {% endif %}{{ source }}</span>
+</div>
+{% set overview = data.guide.get('overview', {}) %}
+<div class="overview">
+  {% if overview %}
+    <div class="flow">{% for phrase in overview.flow %}<span>{% if not loop.first %}<i>→</i>{% endif %}{{ phrase[locale] | ranges }}</span>{% endfor %}</div>
+  {% endif %}
+  {% if data.guide.summary is defined %}<div class="lede">{{ editorial(data.guide.summary[locale]) | ranges }}</div>{% endif %}
+  <div class="brief">
+    {% for key in ['profit','location','supplies'] %}
+      <div><strong>{{ t(key) }}</strong><div class="answer">{{ overview[key][locale] | ranges if overview else t('not_provided') }}</div></div>
+    {% endfor %}
+    <div><strong>{{ t('rate') }}</strong>
+      {% if data.rate is defined %}
+        {% set rate = data.rate %}
+        <div class="quick-rate">{% if data.guide.hourly.floor|default(false) %}≥{% endif %}{{ number(rate.amount) }}{% if rate.amountMax is defined %}–{{ number(rate.amountMax) }}{% endif %}</div>
+        <small>{{ t(rate.currency) }} / {{ t('hour_unit') }} · {{ t('estimate') if data.guide.hourly.scenario is defined else t('hourly_author') }}</small>
+      {% else %}{{ t('not_provided') }}{% endif %}
+    </div>
+  </div>
+</div>
+{% if data.guide.authorUpdate is defined %}<p class="notice">{{ data.guide.authorUpdate.notice[locale] | ranges }}</p>{% endif %}
 </header>
 {% if data.guide.authorUpdate is defined %}
 {% set u = data.guide.authorUpdate %}
 <aside class="update">
   <span>{{ u.date[locale] }}</span><h2>{{ t('author_update') }}</h2>
   <h3>{{ u.headline[locale] }}</h3>
-  <p>{{ u.detail[locale] }}</p>
-  <p><b>{{ t('no_longer_used') }}</b>　{{ u.replaced[locale] }}</p>
-  <div>{{ u.quote[locale] }}</div>
+  <p>{{ u.detail[locale] | ranges }}</p>
+  <p><b>{{ t('no_longer_used') }}</b>　{{ u.replaced[locale] | ranges }}</p>
+  <div>{{ u.quote[locale] | ranges }}</div>
 </aside>
 {% endif %}
 {% block modules %}{% endblock %}
+{% if data.guide.references is defined %}
+  <div class="sources"><strong>{{ t('references') }}</strong>
+    {% for reference in data.guide.references %}<span>{{ reference[locale] }}</span>{% endfor %}
+  </div>
+{% endif %}
 <footer class="footer">
   {% include 'shared/watermark.html' %}
 </footer>

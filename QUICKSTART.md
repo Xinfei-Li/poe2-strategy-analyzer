@@ -9,6 +9,9 @@
 | 字段 | 可编辑内容 |
 |---|---|
 | `title.zh-CN / zh-TW` | 简繁两版的攻略标题，均不得留空 |
+| `guide.profile.activity` | 设置 profile 时，简繁图优先用这里的标题 |
+| `guide.overview` | flow 填 3–5 步，另填 profit、location、supplies，收益复用 hourly |
+| `guide.blocks` | [格式 1 部件](docs/wiki/JSON-and-outputs.md#格式-1-部件)支持步骤、互斥选择、情况、优先级和提醒 |
 | `attribution.author` | 公开显示的作者名 |
 | `facts[].text.zh-CN / zh-TW` | 各条配置、操作、收益或提醒的简繁文字 |
 | `modules.*.factIds`、`highlights`、`cautions` | 引用同一文件中存在的 fact ID |
@@ -32,7 +35,7 @@ python -m analyzer export-public my-strategy.json --out strategy.public.json
 
 默认输出 `standard-full` 简繁两张，英文暂缓。可用 `--languages zh-TW` 单独渲染繁体，或用 `--width 1440` 放大默认 1080 像素画布。
 
-水印固定一行，左为 `Made with GitHub · PoE2 Strategy Analyzer`，右为 `by 墨客 Mok3`。简繁两版都使用这一固定文字。渲染会检查边界、单行、基线、文字完整性及布局溢出。
+水印固定一行，左为 `Made with GitHub · PoE2 Strategy Analyzer`，右为「墨客 Mok3 · 整理制作」或「墨客 Mok3 · 整理製作」。渲染会检查边界、单行、基线、文字完整性及布局溢出。
 
 ## 导出后自检
 

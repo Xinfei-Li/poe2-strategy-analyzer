@@ -9,6 +9,8 @@
 {% macro marker(point, radius) -%}
   {% if point.start is defined %}
     <circle r="64"/><path d="M0 -43 L34 0 0 43 -34 0Z"/>
+  {% elif point.get('major') and not point.selected and point.number is not defined %}
+    <circle r="{{ radius }}"/>
   {% elif point.number is defined %}
     <circle r="{{ radius }}"/>
     <text text-anchor="middle" dominant-baseline="central">{{ point.number }}</text>
@@ -21,20 +23,21 @@
   {% set radius = 85 if tree_kind == 'atlas' else 75 %}
   {% set points = diagram.points | index_by_id %}
   <div class="atlas-chart">
-    <svg class="atlas-map" viewBox="{{ diagram.viewBox }}" role="img" aria-label="{{ t('passives') }}">
+    <svg class="leaders" aria-hidden="true"></svg>
+    <svg class="atlas-map" data-points="{{ diagram.points|length }}" data-edges="{{ diagram.edges|length }}" viewBox="{{ diagram.viewBox }}" role="img" aria-label="{{ t('passives') }}">
       {% for a, b in diagram.edges %}
         <line x1="{{ points[a].x }}" y1="{{ points[a].y }}" x2="{{ points[b].x }}" y2="{{ points[b].y }}"
               class="{{ 'lit' if not diagram.partial and points[a].selected and points[b].selected else 'dim' }}"/>
       {% endfor %}
       {% for point in diagram.points %}
-        <g class="atlas-dot{{ ' lit' if point.important | default(false) else '' }}" transform="translate({{ point.x }} {{ point.y }})">
+        <g class="atlas-dot{{ ' lit' if point.important | default(false) else (' inactive' if point.get('major') and not point.selected and not diagram.partial else '') }}" data-node="{{ point.id }}" transform="translate({{ point.x }} {{ point.y }})">
           {{ marker(point, radius) }}
         </g>
       {% endfor %}
     </svg>
     <div><ol class="node-key">
-      {% for point in diagram.legend if point.important %}
-        <li>
+      {% for point in diagram.legend if point.important and not point.get("ringOnly") %}
+        <li data-node="{{ point.id }}">
           <div class="key">
             <svg class="node-mark atlas-dot" viewBox="-92 -92 184 184">{{ marker(point, radius) }}</svg>
             <span class="node-name">{{ label(point) }}</span>
@@ -50,7 +53,10 @@
 
 <section class="card tree-section">
   <div class="section-head"><h2>{{ badge({'atlas':'atlas','mechanic':'season','rune':'master'}[applicable[0].kind]) }}{{ t({'atlas':'atlas','mechanic':'season','rune':'master'}[applicable[0].kind]) }}</h2>
-    {% if (applicable[0].kind == 'atlas' or (applicable[0].kind == 'mechanic' and not data.trees | selectattr('kind','equalto','atlas') | selectattr('nodes') | list)) and applicable | selectattr('nodes') | list %}<span class="muted">{{ t('importance') }}</span>{% endif %}
+    {% if applicable[0].kind != 'rune' and applicable | selectattr('nodes') | list %}
+      <span class="muted">{% if applicable[0].kind == 'atlas' %}{{ t('importance') }}{% if applicable[0].get('diagram', {}).get('choices') %}，{% endif %}{% endif %}{{ t('choice_hint') if applicable[0].get('diagram', {}).get('choices') else '' }}
+      </span>
+    {% endif %}
   </div>
   <div class="allocations">
     {% for kind in ['atlas', 'mechanic', 'rune'] %}
@@ -73,6 +79,14 @@
             </div>
           {% else %}
             {{ chart(tree.diagram, kind) }}
+          {% endif %}
+          {% if tree.tip is defined %}<aside class="tree-note">{{ tree.tip[locale] | ranges }}</aside>{% endif %}
+          {% if kind == 'rune' and tree.nodes %}
+            <div class="effects">
+              {% for slot in tree.diagram.slots if slot.selected %}
+                {% if slot.effect is defined %}<div><b>{{ loop.index }}</b><span>{{ slot.effect[locale] | claim_numbers }}</span></div>{% endif %}
+              {% endfor %}
+            </div>
           {% endif %}
           {% if tree.details is defined and tree.details and (tree.nodes or kind != 'atlas') %}
             {{ facts(tree.details | rejectattr('provenance', 'equalto', 'not_provided')) }}

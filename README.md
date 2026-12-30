@@ -2,12 +2,9 @@
 
 给想把已整理好的刷图路线做成攻略长图的玩家和作者。先复制合成样例，填入自己的配置和收益依据，再从策略 JSON 离线生成详细一图流。默认输出简体和繁体两张 PNG，英文暂缓。安装后无需账号或密钥。请自行填写简繁字段，程序不自动翻译或解析视频。
 
-游戏 1.0 支持主树竖条、子树和大师天赋面板。主树节点按游戏坐标排布，亮框标出重要节点，选项数字直接写在图上。地图、赛季和大师天赋按出现顺序编号。主树与图例贴顶对齐，起点菱形用普通节点的暗色。图例第一行放暗色圆章和节点名，说明另起一行占满列宽。缺项仅列与策略有关的天赋，分写在对应模块下。旧版演示数据仍可校验。
+**格式 1** 先列路线与四格摘要，再按起步条件、地图天赋、赛季节点、大师天赋、引路石、石板、其他准备、打法和收益排列。适用章节自动编号。没有点法的刷图策略保留缺项提示，明确不适用的模块跳过。
 
-- **地图天赋**　刷图策略未提供主树点法时，标题下只显示一行缺项提示，省略图例。明确不适用的模块不显示。
-- **大师天赋**　每个面板三列四行，每格显示对应语言的官方名称，只有已点格亮框。已核实的格位记录优先，其余未点格按本版注册表补名。无法确认名称或对应关系的格位写「待核实」。
-
-参阅[版本升级手册](docs/wiki/Upgrade.md)。
+[简体示例](docs/examples/standard-full.zh-CN.png) · [繁體範例](docs/examples/standard-full.zh-TW.png) · [可编辑 JSON](fixtures/atlas.json) · [字段与部件](docs/wiki/JSON-and-outputs.md) · [版本升级](docs/wiki/Upgrade.md)
 
 ## 安装
 
@@ -22,7 +19,7 @@ py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m pip check
 ```
 
-如另有同版本 wheel，可用 `python -m pip install <wheel路径>` 代替源码安装；仍需安装 Chromium。依赖版本固定在 [requirements.txt](requirements.txt)。标签、对应正文和节点说明使用包内的 Noto Sans SC / TC 常规体。标题、数字和生僻字仍可能使用系统字体，跨机器复现请保持字体环境一致。
+如另有同版本 wheel，可用 `python -m pip install <wheel路径>` 代替源码安装；仍需安装 Chromium。依赖版本固定在 [requirements.txt](requirements.txt)。标签、对应正文和节点说明使用包内的 Noto Sans SC / TC 常规体。粗体由浏览器合成，中点和缺字可能回退到系统字体，跨机器复现请保持字体环境一致。
 
 ## 断网运行
 
@@ -39,7 +36,7 @@ Set-Location $work
 & $python -m analyzer example --name atlas --out my-strategy.json
 ```
 
-用文本编辑器修改 `my-strategy.json` 的 `title.zh-CN`、`title.zh-TW` 和自己的配置，再运行：
+用文本编辑器修改 `my-strategy.json` 的 `title` 和 `guide.profile.activity` 两个简繁标题，再填自己的配置，再运行：
 
 ```powershell
 & $python -m analyzer validate my-strategy.json
@@ -48,21 +45,18 @@ Set-Location $work
 
 打开 `detailed` 中两张 PNG。图上会保留合成数据标签。完整字段说明、支持范围和失败处理见 [QUICKSTART.md](QUICKSTART.md)。安装后的 `poe2-strategy` 命令与 `python -m analyzer` 等价。
 
-## v2 模板与数据来源
+## 格式 1 和旧 JSON
 
-视频作者填入 `attribution.author`。图头将简繁 `sourceLabel` 或哔哩哔哩视频链接中的 BV 号显示为 `作者名 · BV1234567890`，不显示完整链接和查询参数。视频缺少作者名或仅填平台名（如 Bilibili）时，`validate` 会警告，仍可出图。作者未知时可用 `attribution.sourceLabel` 提供简繁来源文字。
+输入仍支持 1.0.0 和 1.1.0，旧文件无需增加新字段。旧版校验时自动迁移，也可用 `python -m analyzer migrate old.json --out upgraded.json` 保存升级副本。遇到 `unsupported_schema_version` 请对照 [Schema](specs/strategy.schema.json) 迁移字段，单改版本号不会转换数据。
 
-[原始 v2 HTML](templates/poe2-full-guide-template-v2.html) 保留设计样稿和占位内容。离线渲染使用从样稿拆出的 base.html、style.css 和分节模板，按输入生成摘要、石板卡片、引路石双栏和收益统计。字段见 [JSON 与输出](docs/wiki/JSON-and-outputs.md)。
+- 标题优先用 `guide.profile.activity`，省略 profile 时使用 `title` 和旧 `chips`。新示例用 `guide.overview.flow` 写 3–5 步，`profit`、`location`、`supplies` 填前三格。第四格与文末大卡共用 `guide.hourly`。旧 `summary` 仍显示，缺少的概览值标为未提供。
+- `guide.blocks` 按章节放 `steps`、`options`、`cases`、`cells`、`note` 或 `avoid`。只有先后步骤带箭头，主动选择带「或」，条件分支并列。旧配置和事实照常显示，避免在两处重复填写。详见[逐字段示例](docs/wiki/JSON-and-outputs.md#格式-1-部件)。
+- 地图天赋和赛季节点按随包坐标绘制。重要点用金圈，直虚线通向右侧说明。大师面板四行三列，已点格编号与格下效果对应。游戏 1.0 包已校正贾多第 4、5 格与希尔达第 7、9 格。缺少名称或对应关系时写「待核实」。
+- `schema_validation_failed` 会指出位置。检查该块的类型、必填字段和简繁文本。`remove trailing punctuation` 请去掉居中步骤短句行尾的逗号或句号。`layout: tree_leader` 请减少同时解说的节点，用 `ringOnly: true` 只圈重点，或把全树说明放到 `tip`。更多错误见 [FAQ](docs/wiki/FAQ.md)。
 
-感谢 [PoE2DB](https://poe2db.tw/tw/atlas-skill-tree/) 提供 1.0 地图天赋的坐标、连线和简繁名称。公开规则包 [atlas.json](registry/1.0/atlas.json) 的 sources 列出数据地址。游戏内容权利归其权利人，项目与 GGG 无隶属关系。
+来源填 `attribution.author` 和可选的简繁 `sourceLabel`。视频链接只显示提取出的公开编号。页尾显示制图署名和输入文件中的日期，固定字样与实际审核状态分开。审核状态以清单的 `reviewStatus` 为准，详见[审核记录](docs/wiki/JSON-and-outputs.md#人工审核)。
 
-[简体示例](docs/examples/standard-full.zh-CN.png) · [繁體範例](docs/examples/standard-full.zh-TW.png) 使用 `python -m analyzer render fixtures/atlas.json --out example-output` 生成。这是一套覆盖 v2 全部模块的合成示例。先读作者更新卡，核对路线变化，再看每小时收益大卡下的假设，最后对照天赋、配置、攻坚和收益明细。每小时收益居中，假设和依据在分隔线下左对齐。合成示例的主树和裂隙子树分别标出 30 个和 4 个多选节点的选项。亮框对应图例中的重要节点，名称下方列出该选项的效果。示例采用默认配置，以文字显示通货。
-
-只有合成示例（`demo=true`）的中文标题和正文统一使用内置字体。真实攻略的标题和部分正文使用系统字体，字形和换行可能与示例不同。
-
-渲染器改动后，请将新生成的两张图、公开 JSON 和清单同步到 `docs/examples/`，并运行 `python -m unittest discover -s tests -v` 检查。交付时请将两张图与同批生成的 `manifest.json`、`strategy.public.json` 一起保存。
-
-章节统一用粗体标题、序号和实心暗金图标。区块标题不配图标，石板保留两位纯数字。亮金用于必选项、重点节点、关键数字与警示。石板示范省略剩余使用次数，天赋缺项说明单独成框。制图署名为「墨客 Mok3」，原攻略作者另列在图头。页尾固定写「AI 整理 · 人工审核」或「AI 整理 · 人工審核」，日期沿用生成日期。修改内容无需重新审核即可保留署名。实际审核状态见 `manifest.json` 的 `reviewStatus`。详见[审核记录](docs/wiki/JSON-and-outputs.md#人工审核)。
+感谢 [PoE2DB](https://poe2db.tw/tw/atlas-skill-tree/) 提供 1.0 天赋坐标、连线和名称。数据来源列于 [atlas.json](registry/1.0/atlas.json)，游戏内容权利归其权利人。示例路线、掉落与报价均为模拟，仅展示排版。项目与 GGG 无隶属关系。
 
 ## 自备通货图标
 
@@ -90,7 +84,7 @@ Set-Location $work
 - **离线安装也能一步完成吗？** 普通源码包不捆绑 Python、依赖或浏览器；先联网准备运行环境。准备完成后的执行已按离线模式验证。
 - **报 `missing_translation` 或字段错误？** 按错误路径补齐简繁字段或修正选择，详见 [错误说明](docs/wiki/FAQ.md)。
 - **输出目录已存在？** 用新的 `--out` 目录；工具不会覆盖已有结果。
-- **中文出现方框？** 标签、对应正文和节点说明使用包内按 SIL OFL 授权的 Noto Sans SC / TC 常规体。标题、数字和生僻字仍可能回退到系统字体，请安装支持中文的系统字体后重新生成。
+- **中文出现方框？** 标签、对应正文和节点说明使用包内按 SIL OFL 授权的 Noto Sans SC / TC 常规体。缺字可能回退到系统字体，请安装支持中文的系统字体后重新生成。
 - **是否是游戏或 GitHub 官方产品？** 不是。这是独立的社区工具。
 - **可以修改或商用吗？** 可以。你可以自由使用、修改本工具，也可以用于商业用途。
 - **可以分发修改版吗？** 可以。分发修改版时，须沿用 [GPL-3.0-only](LICENSE)，并按协议向接收者提供对应的完整源码。
@@ -106,11 +100,15 @@ Copyright (C) 2026 墨客 Mok3
 
 在公开源码根目录运行 `python -m unittest discover -s tests -v`。构建前安装 `setuptools==80.7.1 wheel==0.45.1`，再运行 `python -m pip wheel . --no-deps --no-build-isolation --wheel-dir dist`。构建只接受带公开白名单的源码。
 
+### 重建合成示例
+
+在源码目录执行 `python -m analyzer render fixtures/atlas.json --out example-output`，用默认 1080 宽、默认双语和文字通货。比较两张 PNG、公开 JSON 及清单中的 SHA-256。导出时间和源码提交号随环境变化。模板变更时同步替换 `docs/examples/` 的四个输出文件。
+
 ### 可选的联网准备步骤
 
 确认用途符合 [GGG 使用条款](https://www.pathofexile.com/legal/terms-of-use-and-privacy-policy) 和 [PoE2DB 声明](https://poe2db.tw/us/General_disclaimer) 后，可在源码目录用 `python scripts/download_icons.py ./my-icons` 单独下载三张 WebP 到本机。脚本需要 curl，通过 HTTPS 访问 cdn.poe2db.tw，跳过已有文件。请将素材放在仓库外或忽略目录中。脚本不随渲染运行，下载也不授予再分发许可。
 
-正式交付含报价的攻略时，先准备图标，再使用默认语言和宽度渲染。大字金额旁显示图标，小字保留通货全称。
+只有自备素材时才需要这一步。大字金额旁显示图标，小字保留通货全称。
 
 ```powershell
 python scripts/download_icons.py ./my-icons
@@ -127,6 +125,6 @@ python -m analyzer render my-strategy.json --icon-dir ./my-icons --out guide
 
 每个收益区间使用一条 `group: stat` 收益事实，填 `amount` 为下限、`amountMax` 为严格大于下限的上限，通货共用 `currency`。将估算依据、单位和时间范围写入 `guide.disclosure`。有金额时卡片保留推断、未提供或冲突徽章，说明原文保存在公开 JSON 中。没有金额的 stat 卡片直接显示说明文字。
 
-玩法名作为居中标题。用 `guide.summary` 写具体路线。可选 `guide.authorUpdate` 在首节之前呈现更正，原始配置仍按原样展示。
+玩法名作为居中标题。新图用 `guide.overview.flow` 写路线。可选 `guide.authorUpdate` 在首节之前呈现更正，原始配置仍按原样展示。
 
 可选 `guide.hourly` 用大卡展示每小时收益。`scope` 写明范围及成本，`note` 写一行依据。作者提供时用 `factId` 指向有金额的收益事实，来源仅允许 `source_confirmed` 或 `author_supplement`。仅作者提供的单一金额可设 `floor: true` 表示下限，不能与区间或情景同时使用。缺少直接报价时可提供 `scenario`，用同一配置、同日同服单价 `priceMin`、`priceMax`，平均每图数量 `unitsPerMap`，币种 `currency` 和假设每图分钟 `minutes`。每小时毛值按数量乘单价乘 60 除以分钟，向外保留一位小数。缺少取价依据时不要填情景数字。

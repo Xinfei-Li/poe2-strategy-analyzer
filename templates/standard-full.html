@@ -1,7 +1,17 @@
 {% extends 'base.html' %}
 {% from 'badges.html' import badge %}
 {% from 'components.html' import master, trees, setup, notes, facts, tags, stone, subheading with context %}
+{% from 'blocks.html' import blocks with context %}
 {% block modules %}
+  {% set groups = data.guide.get('blocks', {}) %}
+  {% if groups.start is defined %}
+    <section><header class="section-head"><h2>{{ badge('build') }}{{ t('start') }}</h2></header>
+      {% if data.setups.build.status != 'not_applicable' %}{{ facts(data.setups.build.facts) }}{% endif %}
+      {{ blocks(groups.start) }}
+    </section>
+  {% else %}
+    {{ setup('build', data.setups.build, true) }}
+  {% endif %}
   {% for kind in ['atlas','mechanic','rune'] %}
     {% set group = data.trees | selectattr('kind','equalto',kind) | list %}
     {% if kind == 'mechanic' and data.vertical %}
@@ -11,19 +21,39 @@
   {% endfor %}
   {{ master(data.master) }}
 
+  {% set maps = data.setups.maps %}
+  {% if maps.status != 'not_applicable' or groups.maps is defined %}
+    <section>
+      <div class="section-head"><h2>{{ badge('waystone') }}{{ t('maps') }}</h2></div>
+      {{ blocks(groups.get('maps', [])) }}
+      {% set grouped = visible_rows(maps.facts) | selectattr('group','defined') | selectattr('group','in',['base','filter']) | list %}
+      {% if grouped %}
+        <div class="grid">
+          {% for key in ['base','filter'] if grouped | selectattr('group','equalto',key) | list %}
+            {% set rows = grouped | selectattr('group','equalto',key) | list %}
+            {% if rows %}<div class="panel {{ key }}{{ ' compact' if key == 'base' and rows|length == 1 else '' }}">
+              {% if key == 'base' %}<img class="stone-art" alt="" src="{{ badge_uri('waystone') }}">{% endif %}
+              <div>{{ subheading(t(key)) }}{{ facts(grouped_filters(rows) if key == 'filter' else rows) }}</div>
+            </div>{% endif %}
+          {% endfor %}
+        </div>
+      {% endif %}
+      {{ facts(maps.facts | reject('in',grouped)) }}
+      {% if maps.status == 'not_provided' %}{{ tags([maps.status]) }}{% endif %}
+    </section>
+  {% endif %}
   {% set tablets = data.setups.tablets %}
-  {% if tablets.status != 'not_applicable' %}
+  {% if tablets.status != 'not_applicable' or groups.tablets is defined %}
     <section>
       <div class="section-head"><h2>{{ badge('tablet') }}{{ t('tablets') }}</h2></div>
+      {{ blocks(groups.get('tablets', [])) }}
       {% for card in data.guide.tablets | default([]) %}
         <div class="panel tablet">
           <div class="tablet-title">
             {{ stone(loop.index) }}
             <div><h3>{{ card.name[locale] }}</h3>
               {% set rarity = card.rarity[locale] if card.rarity is defined else '' %}
-              {% if card.quantity != 1 or has_value(rarity) %}
-                <p class="muted">{{ t('quantity') }} × {{ card.quantity }}{% if has_value(rarity) %} · {{ t('rarity') }} {{ rarity }}{% endif %}</p>
-              {% endif %}
+              <p class="muted">{{ t('tablet_count', count=card.quantity) }}{% if has_value(rarity) %} · {{ rarity }}{% endif %}</p>
             </div>
             {% if card.usage != 'used' %}<span class="muted">{{ t(card.usage) }}</span>{% endif %}
           </div>
@@ -39,30 +69,20 @@
       {% endfor %}
       {% for label in tablets.labels %}<p>{{ label[locale] }}</p>{% endfor %}
       {{ facts(tablets.facts) }}
-      {% if tablets.status != 'provided' and not visible_rows(tablets.facts) %}{{ tags([tablets.status]) }}{% endif %}
+      {% if tablets.status == 'not_provided' and not visible_rows(tablets.facts) %}{{ tags([tablets.status]) }}{% endif %}
     </section>
   {% endif %}
 
-  {% set maps = data.setups.maps %}
-  {% if maps.status != 'not_applicable' %}
-    <section>
-      <div class="section-head"><h2>{{ badge('waystone') }}{{ t('maps') }}</h2></div>
-      {% set grouped = visible_rows(maps.facts) | selectattr('group','defined') | selectattr('group','in',['base','filter']) | list %}
-      {% if grouped %}
-        <div class="grid">
-          {% for key in ['base','filter'] if grouped | selectattr('group','equalto',key) | list %}
-            {% set rows = grouped | selectattr('group','equalto',key) | list %}
-            {% if rows %}<div class="panel">{{ subheading(t(key)) }}{{ facts(grouped_filters(rows) if key == 'filter' else rows) }}</div>{% endif %}
-          {% endfor %}
-        </div>
-      {% endif %}
-      {{ facts(maps.facts | reject('in',grouped)) }}
-      {% if maps.status != 'provided' %}{{ tags([maps.status]) }}{% endif %}
+  {% for chapter, icon in [('prepare','pack'), ('play','highlights')] if chapter in groups %}
+    <section><header class="section-head"><h2>{{ badge(icon) }}{{ t(chapter) }}</h2></header>
+      {{ blocks(groups[chapter]) }}
+    </section>
+  {% endfor %}
+  {{ notes('highlights', data.highlights) }}
+  {% if visible_rows(data.cautions) %}
+    <section><header class="section-head"><h2>{{ badge('cautions') }}{{ t('cautions') }}</h2></header>
+      {% for caution in visible_rows(data.cautions) %}<aside class="reminder">{{ facts([caution]) }}</aside>{% endfor %}
     </section>
   {% endif %}
-  {{ setup('build', data.setups.build, true) }}
-  {{ notes('highlights', data.highlights) }}
   {% include 'economy.html' %}
-  {{ notes('cautions', data.cautions) }}
-  {% if data.guide.disclosure is defined %}<div class="alert">{{ editorial(data.guide.disclosure[locale]) | ranges }}</div>{% endif %}
 {% endblock %}

@@ -25,7 +25,7 @@ TEMPLATES = {
 MAX_HEIGHT = 24_000
 MAX_PIXELS = 34_560_000
 PUBLIC_VERSION = "1.0.0"
-RENDERER_VERSION = "1.2.9"
+RENDERER_VERSION = "1.3.2"
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 
 ENV = Environment(loader=FileSystemLoader(ROOT / "templates"),
@@ -106,7 +106,7 @@ def tablet_observation(text):
 ENV.filters["tablet_observation"] = tablet_observation
 
 
-BADGE_KEYS = frozenset("atlas master tablet waystone build highlights loot season cautions generic".split())
+BADGE_KEYS = frozenset("atlas master tablet waystone build highlights loot route target check pack season cautions generic".split())
 
 
 @lru_cache(maxsize=32)
@@ -122,9 +122,12 @@ ENV.globals["badge_uri"] = badge_uri
 
 
 def protect_ranges(text):
-    pattern = r"(?<![\d.])\d+(?:\.\d+)?%?\s*[–—~～至-]\s*\d+(?:\.\d+)?%?(?: ?(?:次|枚|块|塊|级|級|个|個|混沌石|神圣石|神聖石))?"
+    number = r"[+−-]?\d+(?:[.,]\d+)*[%％]?"
+    units = r"(?: ?(?:次|枚|块|塊|级|級|个|個|混沌石|神圣石|神聖石))?"
+    pattern = rf"(?:提高|降低|增加|减少|減少) *{number}(?: *[–—~～至-] *{number})?" + units
+    pattern += r"|(?<![\d.])\d+(?:\.\d+)?%?\s*[–—~～至-]\s*\d+(?:\.\d+)?%?" + units
     # Keep short CJK terms and signed modifiers together at line breaks.
-    pattern += r"|怪物|每[颗顆]|[等阶階][级級]|[几機]率|[词詞][缀綴]|稀有度|深[渊淵]|[+−]\d+(?:\.\d+)?%?"
+    pattern += r"|位置|掉落|怪物|每[颗顆]|[等阶階][级級]|[几機]率|[词詞][缀綴]|稀有度|深[渊淵]|[+−]\d+(?:\.\d+)?%?"
     return Markup(re.sub(pattern, r'<span class="num-range">\g<0></span>', str(escape(text))))
 
 
@@ -208,6 +211,9 @@ def render_html(data, template_name, locale, messages):
     )
 
 
+LAYOUT = (ROOT / "templates/layout.js").read_text(encoding="utf-8")
+
+
 MEASURE = r"""
 () => {
   const by = selector => document.querySelector(selector);
@@ -258,7 +264,10 @@ MEASURE = r"""
 """
 
 
-def layout(page, width, messages):
+def layout(page, width, messages, prepare=False):
+    issues = page.evaluate(LAYOUT, prepare)
+    if issues:
+        raise ContractError("layout: " + ", ".join(issues))
     measures = page.evaluate(MEASURE)
     height = math.ceil(measures["height"])
     require(measures["width"] == width and measures["contentFits"], "layout_overflow")
@@ -269,7 +278,7 @@ def layout(page, width, messages):
             and footer["leftText"] == "Made with GitHub · PoE2 Strategy Analyzer"
             and footer["rightText"] == messages["watermark_credit"] and footer["baselineDelta"] <= 1
             and footer["gap"] >= 24 and footer["height"] <= 84
-            and footer["leftInset"] == footer["rightInset"] == 40, "watermark_geometry")
+            and footer["leftInset"] == footer["rightInset"] == 46, "watermark_geometry")
     minimum = measures["minNodeFontPx"]
     require(minimum is None or minimum >= 22, "node_text_too_small")
     return height, measures
@@ -308,7 +317,7 @@ def draw(page, stage, data, template, locale, messages, width):
     page.evaluate("document.fonts.ready")
     require(page.evaluate("Array.from(document.images).every(img => img.naturalWidth > 0)"),
             "invalid_currency_icon")
-    height, measures = layout(page, width, messages)
+    height, measures = layout(page, width, messages, prepare=True)
     page.set_viewport_size({"width": width, "height": height})
     require(layout(page, width, messages)[0] == height, "unstable_layout")
     path = stage / f"{template}.{locale}.png"

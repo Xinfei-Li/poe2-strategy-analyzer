@@ -9,7 +9,7 @@ py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m analyzer example --out my-strategy.json
 ```
 
-编辑 JSON 的简繁标题和配置，再运行：
+编辑 JSON 的简繁标题和配置。样例用 `guide.profile.activity` 作为图上标题，`guide.overview` 和 `guide.blocks` 控制格式 1 的摘要与卡片，再运行：
 
 ```powershell
 .\.venv\Scripts\python.exe -m analyzer validate my-strategy.json

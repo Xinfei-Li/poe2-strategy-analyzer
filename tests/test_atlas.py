@@ -12,6 +12,9 @@ from analyzer.public import public_strategy
 from analyzer.render import get_locales, render_html, TEMPLATES
 
 
+DEMO_VIDEO = "BV" + "0" * 10
+
+
 class AtlasTests(unittest.TestCase):
     def setUp(self):
         self.data = read_json(ROOT / "fixtures/atlas.json")
@@ -160,9 +163,9 @@ class AtlasTests(unittest.TestCase):
                 for text in ("攻略", "原片", "玩家"):
                     self.assertIn(original + text, html)
                 self.assertIn(replacement + "估算，原话「" + original + "」", html)
-                data["sourceLabel"] = {loc: "BV1234567890"}
+                data["sourceLabel"] = {loc: DEMO_VIDEO}
                 html = render_html(data, "standard-full", loc, get_locales()[loc])
-                self.assertIn(original + "玩家 · BV1234567890", html)
+                self.assertIn(original + f"玩家 · {DEMO_VIDEO}", html)
 
     def test_missing_atlas_omits_empty_chart_legend(self):
         self.trees[0].update(status="not_provided", selections=[], factIds=[],
@@ -214,7 +217,7 @@ class AtlasTests(unittest.TestCase):
                         const title = mark.nextElementSibling.getBoundingClientRect();
                         const dim = document.querySelector('.atlas-map .atlas-dot:not(.lit) circle');
                         return row && mark.parentElement.matches('.key') && mark.matches('svg.atlas-dot:not(.lit)') &&
-                            getComputedStyle(mark.querySelector('circle')).stroke === getComputedStyle(dim).stroke &&
+                            getComputedStyle(mark.querySelector('circle')).stroke === getComputedStyle(mark.nextElementSibling).color &&
                             (!digit || (digit.getAttribute('text-anchor') === 'middle' &&
                                         digit.getAttribute('dominant-baseline') === 'central')) &&
                             mark.nextElementSibling.matches('.node-name') &&
@@ -261,17 +264,17 @@ class AtlasTests(unittest.TestCase):
 
     def test_video_credit(self):
         attribution = self.data["attribution"]
-        attribution.update(author="测试作者", sourceUrl="https://www.bilibili.com/video/BV1234567890?private=1")
-        for label in (None, {"zh-CN": "视频 BV1234567890", "zh-TW": "影片 BV1234567890"}):
+        attribution.update(author="测试作者", sourceUrl=f"https://www.bilibili.com/video/{DEMO_VIDEO}?private=1")
+        for label in (None, {"zh-CN": f"视频 {DEMO_VIDEO}", "zh-TW": f"影片 {DEMO_VIDEO}"}):
             if label:
                 attribution.update(sourceLabel=label, sourceUrl=None)
             for locale in ("zh-CN", "zh-TW"):
                 html = self.html(locale)
-                self.assertIn(">测试作者 · BV1234567890</span>", html)
+                self.assertIn(f">测试作者 · {DEMO_VIDEO}</span>", html)
                 self.assertNotIn("private=1", html)
 
     def test_video_credit_matches_chip_size(self):
-        self.data["attribution"].update(author="abc作者", sourceUrl="https://www.bilibili.com/video/BV1234567890")
+        self.data["attribution"].update(author="abc作者", sourceUrl=f"https://www.bilibili.com/video/{DEMO_VIDEO}")
         with sync_playwright() as worker:
             browser = worker.chromium.launch()
             page = browser.new_page(viewport={"width": 1080, "height": 720})
@@ -284,7 +287,7 @@ class AtlasTests(unittest.TestCase):
 
     def test_video_missing_author(self):
         attribution = self.data["attribution"]
-        attribution.update(sourceUrl="https://www.bilibili.com/video/BV1234567890")
+        attribution.update(sourceUrl=f"https://www.bilibili.com/video/{DEMO_VIDEO}")
         attribution.pop("author")
         for value in (None, "", "  ", "Bilibili"):
             if value is not None:
@@ -293,7 +296,7 @@ class AtlasTests(unittest.TestCase):
             with patch("analyzer.offline.read_json", return_value=self.data), redirect_stderr(errors):
                 self.assertEqual(main(["validate", "example.json"]), 0)
             self.assertIn("WARNING: 视频来源缺少作者名", errors.getvalue())
-            self.assertIn(">BV1234567890</span>", self.html())
+            self.assertIn(f">{DEMO_VIDEO}</span>", self.html())
         attribution.update(sourceUrl=None, author="")
         with self.assertRaises(ContractError):
             validate(self.data)
@@ -416,6 +419,18 @@ class AtlasTests(unittest.TestCase):
                               self.html("zh-TW"))
                 self.assertIn(f'<span class="{css}">{node["label"]["zh-CN"]}</span>',
                               self.html("zh-CN"))
+
+    def test_master_slots_follow_in_game_panels(self):
+        # ??????????????????????
+        rows = {
+            "jado": ((3, 2, 1), (5, 6, 4), (7, 9, 8), (12, 10, 11)),
+            "doryani": ((3, 1, 2), (5, 4, 6), (8, 9, 7), (12, 10, 11)),
+            "hilda": ((1, 2, 3), (5, 4, 6), (9, 7, 8), (11, 12, 10)),
+        }
+        for master, panel in rows.items():
+            with self.subTest(master=master):
+                expected = [f"{master.title()}Keystone{n}" for row in panel for n in row]
+                self.assertEqual(registry_for(self.data)["trees"][master]["slotOrder"], expected)
 
     def test_partial_grid_uses_localized_registry_order(self):
         panel = self.trees[-1]

@@ -427,7 +427,7 @@
         {
           "id": "32649",
           "label": {
-            "zh-TW": "總督界域",
+            "zh-TW": "領主界域",
             "zh-CN": "霸主领域"
           },
           "maxRank": 1,
@@ -496,7 +496,7 @@
         {
           "id": "36527",
           "label": {
-            "zh-TW": "總督影響",
+            "zh-TW": "領主影響",
             "zh-CN": "霸主影响"
           },
           "maxRank": 1,
@@ -4177,7 +4177,7 @@
     },
     "jado": {
       "kind": "rune",
-      "slotOrder": ["JadoKeystone3", "JadoKeystone2", "JadoKeystone1", "JadoKeystone6", "JadoKeystone5", "JadoKeystone4", "JadoKeystone7", "JadoKeystone9", "JadoKeystone8", "JadoKeystone12", "JadoKeystone10", "JadoKeystone11"],
+      "slotOrder": ["JadoKeystone3", "JadoKeystone2", "JadoKeystone1", "JadoKeystone5", "JadoKeystone6", "JadoKeystone4", "JadoKeystone7", "JadoKeystone9", "JadoKeystone8", "JadoKeystone12", "JadoKeystone10", "JadoKeystone11"],
       "mechanicId": "jado",
       "budget": 4,
       "nodes": [
@@ -4417,7 +4417,7 @@
     },
     "hilda": {
       "kind": "rune",
-      "slotOrder": ["HildaKeystone1", "HildaKeystone2", "HildaKeystone3", "HildaKeystone5", "HildaKeystone4", "HildaKeystone6", "HildaKeystone8", "HildaKeystone7", "HildaKeystone9", "HildaKeystone11", "HildaKeystone12", "HildaKeystone10"],
+      "slotOrder": ["HildaKeystone1", "HildaKeystone2", "HildaKeystone3", "HildaKeystone5", "HildaKeystone4", "HildaKeystone6", "HildaKeystone9", "HildaKeystone7", "HildaKeystone8", "HildaKeystone11", "HildaKeystone12", "HildaKeystone10"],
       "mechanicId": "hilda",
       "budget": 4,
       "nodes": [

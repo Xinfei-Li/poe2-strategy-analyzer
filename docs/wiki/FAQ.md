@@ -11,7 +11,15 @@
 | `output_directory_exists` / `output_already_exists` | 指定新的文件或目录，保留原输出。 |
 | `browser_render_failed` | 在安装环境执行 `python -m playwright install chromium`，再运行；安装阶段需要网络。 |
 | `layout_overflow` / `watermark_geometry` | 缩短过长文字或改用 `--width 1440`；不要忽略错误而发布残缺图片。 |
-| 中文方框或不同机器排版不同 | 合成示例的中文标题和正文使用内置 Noto Sans SC / TC。真实攻略的标题、部分正文以及缺字回退会用到系统字体，请安装支持中文的系统字体后重新验图。 |
+| 中文方框或不同机器排版不同 | 简繁使用内置 Noto Sans SC / TC 常规体，缺字回退和中点会用到系统字体。请确认依赖和字体环境。 |
+| `quantity exceeds tabletSlots` | 单套清单的数量超出槽数。核对 quantity，互斥方案另用 options。 |
+| `supply one operator per gap` | 小格之间少了或多了符号。N 格需要 N−1 个符号。 |
+| `remove sequence arrow` / `step_arrow` | 选项与情况卡不写箭头。先后动作使用 steps。 |
+| `remove trailing punctuation` / `trailing_punctuation` | 去掉居中步骤每行末尾的逗号或句号，自动换行处也要核对。 |
+| `tree_leader` / `leader_text_overlap` | 节点连线交叉、穿过数字或压住说明。程序会尝试上下移动和调换顺序。仍排不下时，缩短说明，用 `ringOnly` 保留金圈，或改用树下 `tip`。 |
+| `split_modifier` / `short_line` | 增减词与数值被拆开，或换行后有一行只有一至三个字。去掉手动换行，缩短或改写对应语言的句子。 |
+| `arrow_spacing` | 纵向步骤箭头大小或间距异常。检查模板是否保留 20 像素的箭头和上下等宽的留白。 |
+| `card_alignment` / `step_alignment` / `choice_marker` | 核对卡片标题长度和图标，恢复随包样式，重新渲染。 |
 | 缺成本或时长 | 保持 null；净收益或每小时收益会显示未知。 |
 | 是否官方项目？ | 独立社区工具，不代表 Grinding Gear Games 或 GitHub 的认可。 |
 
